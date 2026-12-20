@@ -1,6 +1,7 @@
 import { inRange, moveBudget, squareDistance, canMove } from "../logic/map.mjs";
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { shipTargetable } from "./actions.mjs";
+import { hasPilot } from "./crew.mjs";
 
 const scene = () => canvas?.scene ?? game.scenes.current;
 
@@ -70,6 +71,10 @@ export function registerMapHooks() {
     if (!("x" in changes || "y" in changes) || userId !== game.user.id || game.user.isGM) return;
     const ship = token.actor;
     if (ship?.type !== "ship") return;
+    if (!hasPilot(ship)) {
+      ui.notifications.warn(game.i18n.localize("PRAZAN.NoPilot"));
+      return false;
+    }
     const size = token.parent.grid.size;
     const from = { x: Math.round(token.x / size), y: Math.round(token.y / size) };
     const to = { x: Math.round((changes.x ?? token.x) / size), y: Math.round((changes.y ?? token.y) / size) };

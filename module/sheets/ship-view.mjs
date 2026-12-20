@@ -59,6 +59,10 @@ export function buildShipView(actor) {
       return { x, y, col: x + 1, row: y + 1, void: hull ? !hull.has(`${x},${y}`) : false };
     }),
     rooms,
+    crew: system.crew.map((c) => ({
+      id: c.id, actorId: c.actorId, name: c.name, initial: (c.name || "?")[0].toUpperCase(), x: c.x, y: c.y, col: c.x + 1, row: c.y + 1,
+      boarder: c.home !== actor.id, acted: c.acted, moved: c.moved
+    })),
     energy: { available, used: usedPower(placements, defs) },
     evasion: shipEvasion(system.evasion, placements, defs) + (system.boost.evasion ? 5 : 0),
     placed: new Set(placements.map((pl) => pl.roomId))

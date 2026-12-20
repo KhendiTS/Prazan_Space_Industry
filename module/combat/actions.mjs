@@ -2,6 +2,7 @@ import { applyDamage, boostedRoll, burnTurn, damageOf, ENGINEER_ACTIONS, extingu
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { canToggleDrone, isTargetable } from "../logic/drone.mjs";
 import { distanceBetween, setDroneToken, weaponInRange } from "./map.mjs";
+import { crewTurn, isAtPost, resolveBoard, resolveCrewMove, resolveRepel } from "./crew.mjs";
 
 const SOCKET = "system.prazan";
 const copy = (pl) => ({ ...pl });
@@ -22,6 +23,11 @@ export async function resolveFire({ attackerId, placementId, targetId, targetPla
   const aView = buildShipView(attacker);
   const weaponRoom = aView.rooms.find((r) => r.id === placementId);
   if (!weaponRoom?.ready) return null;
+  // le tireur doit être dans la salle de l'arme (un drone se pilote à distance, l'ennemi automatique n'a pas de tireur)
+  if (shooterId && !attacker.system.drone.isDrone && !isAtPost(attacker, shooterId, placementId, 0)) {
+    ui.notifications.warn(t("PRAZAN.NotAtPost", { room: weaponRoom.name }));
+    return null;
+  }
 
   if (!weaponInRange(distanceBetween(attacker, target), weaponRoom.weapon.range)) {
     ui.notifications.warn(t("PRAZAN.OutOfRange"));
@@ -86,6 +92,15 @@ export async function resolveEngineer({ shipId, kind, placementId, engineerId })
   const ship = game.actors.get(shipId);
   if (!ship || ship.system.hull.value <= 0 || ship.system.actions.engineer >= ENGINEER_ACTIONS) return null;
   const skill = game.actors.get(engineerId)?.system.skills?.engineering ?? DEFAULT_SKILL;
+  // l'ingénieur doit être à bord; pour réparer ou éteindre, dans la salle ou juste à côté
+  if (engineerId && !ship.system.drone.isDrone) {
+    const aboard = !!ship.system.crew.find((c) => c.actorId === engineerId);
+    const near = placementId ? isAtPost(ship, engineerId, placementId, 1) : aboard;
+    if (!near) {
+      ui.notifications.warn(t("PRAZAN.EngineerNotNear"));
+      return null;
+    }
+  }
   const update = { "system.actions.engineer": ship.system.actions.engineer + 1 };
   const lines = [];
 
@@ -129,9 +144,9 @@ export async function resolveDrone({ shipId, droneId, deploy }) {
   return true;
 }
 
-const HANDLERS = { fire: resolveFire, engineer: resolveEngineer, drone: resolveDrone };
+const HANDLERS = { fire: resolveFire, engineer: resolveEngineer, drone: resolveDrone, crewMove: resolveCrewMove, board: resolveBoard, repel: resolveRepel };
 // quel acteur un joueur doit posséder pour demander chaque action
-const OWNED = { fire: (p) => p.attackerId, engineer: (p) => p.shipId, drone: (p) => p.shipId };
+const OWNED = { fire: (p) => p.attackerId, engineer: (p) => p.shipId, drone: (p) => p.shipId, crewMove: (p) => p.actorId, board: (p) => p.actorId, repel: (p) => p.actorId };
 
 /** Demande une action: le MJ la résout directement, un joueur l'envoie au MJ par socket. */
 export function requestAction(type, payload) {
@@ -142,15 +157,31 @@ export const requestFire = (payload) => requestAction("fire", payload);
 export const requestEngineer = (payload) => requestAction("engineer", payload);
 
 export const requestDrone = (payload) => requestAction("drone", payload);
+export const requestCrewMove = (payload) => requestAction("crewMove", payload);
+export const requestBoard = (payload) => requestAction("board", payload);
+export const requestRepel = (payload) => requestAction("repel", payload);
 
 export function registerSocket() {
   game.socket.on(SOCKET, async (message, userId) => {
+    if (message.type === "notice") {
+      if (message.to === game.user.id) message.messages.forEach((m) => ui.notifications.warn(m));
+      return;
+    }
     if (!HANDLERS[message.type] || game.users.activeGM?.id !== game.user.id) return;
     // un joueur ne peut agir qu'avec un vaisseau qu'il possède
     const actor = game.actors.get(OWNED[message.type](message.payload));
     const sender = game.users.get(userId);
     if (!actor || !sender || !actor.testUserPermission(sender, "OWNER")) return;
-    await HANDLERS[message.type](message.payload);
+    // les avertissements de la résolution (poste, portée…) sont aussi renvoyés au joueur qui a fait la demande
+    const warn = ui.notifications.warn;
+    const warnings = [];
+    ui.notifications.warn = (m, ...rest) => { warnings.push(m); return warn.call(ui.notifications, m, ...rest); };
+    try {
+      await HANDLERS[message.type](message.payload);
+    } finally {
+      ui.notifications.warn = warn;
+    }
+    if (warnings.length) game.socket.emit(SOCKET, { type: "notice", to: userId, messages: warnings });
   });
 }
 
@@ -173,7 +204,9 @@ export async function endTurn() {
     }
     const placements = burned.placements;
     placements.forEach((p) => { p.cooldown = Math.max(0, p.cooldown - 1); });
-    await ship.update({ "system.placements": placements, "system.moved": 0, "system.actions.engineer": 0, "system.boost.aim": false, "system.boost.evasion": false });
+    const crew = crewTurn(ship, placements);
+    burnLines.push(...crew.lines);
+    await ship.update({ "system.placements": placements, "system.crew": crew.crew, "system.moved": 0, "system.actions.engineer": 0, "system.boost.aim": false, "system.boost.evasion": false });
   }
   const round = getRound() + 1;
   await game.settings.set("prazan", "round", round);
