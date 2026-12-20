@@ -88,16 +88,16 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 .map-grid .ship-room-cell { cursor: default; }
 .map-grid .ship-room-cell.reach { cursor: pointer; }
 .map-grid .ship-room-cell .room-name { font-size: 0.7rem; }
-.map-token { z-index: 3; position: relative; align-self: center; justify-self: center; width: 4.6rem; height: 5rem; display: flex; flex-direction: column;
+.map-token { z-index: 3; position: relative; align-self: end; justify-self: center; width: 4.6rem; height: 4.3rem; display: flex; flex-direction: column;
   align-items: center; gap: 1px; cursor: default; pointer-events: auto; }
 .map-token.mine { cursor: grab; }
-.map-token .portrait { width: 3.2rem; height: 3.2rem; border-radius: 50%; overflow: hidden; background: #2b6cb0; border: 3px solid #4aa3ff;
+.map-token .portrait { width: 2.6rem; height: 2.6rem; border-radius: 50%; overflow: hidden; background: #2b6cb0; border: 3px solid #4aa3ff;
   display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.4rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); }
 .map-token .portrait img { width: 100%; height: 100%; object-fit: cover; border: 0; }
 .map-token.boarder .portrait { border-color: #e04b3a; background: #8a2a20; cursor: crosshair; }
 .map-token.selected .portrait { border-color: #ffd24a; box-shadow: 0 0 0 3px rgba(255, 210, 74, 0.5), 0 2px 6px rgba(0, 0, 0, 0.7); }
 .map-token.acted { opacity: 0.7; }
-.map-token .post { position: absolute; top: 0; right: 0.3rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #1c2733; border: 1px solid #ffd24a;
+.map-token .post { position: absolute; top: -0.2rem; right: 0.3rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #1c2733; border: 1px solid #ffd24a;
   color: #ffd24a; font-size: 0.65rem; display: flex; align-items: center; justify-content: center; }
 .map-token .foe { position: absolute; top: 0; left: 0.3rem; color: #ff8a7a; text-shadow: 0 0 3px #000; }
 .map-token .hp-bar { width: 3.4rem; height: 0.45rem; background: #111; border: 1px solid #000; border-radius: 3px; overflow: hidden; }
