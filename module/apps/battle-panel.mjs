@@ -1,7 +1,8 @@
 import { buildShipView } from "../sheets/ship-view.mjs";
-import { endTurn, getRound, requestDrone, requestEngineer, requestFire, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
+import { endTurn, getRound, requestBoard, requestCrewMove, requestDrone, requestEngineer, requestFire, requestRepel, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
 import { ENGINEER_ACTIONS } from "../logic/combat.mjs";
 import { budgetOf, distanceBetween, placeAllTokens, weaponInRange } from "../combat/map.mjs";
+import { crewOf, speedOf } from "../combat/crew.mjs";
 import { PREFABS, createPrefab } from "../prefabs.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
@@ -18,6 +19,10 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       fire: BattlePanel.#onFire,
       engineer: BattlePanel.#onEngineer,
       toggleDrone: BattlePanel.#onToggleDrone,
+      moveCrew: BattlePanel.#onMoveCrew,
+      crewToken: BattlePanel.#onCrewToken,
+      board: BattlePanel.#onBoard,
+      sendBoarder: BattlePanel.#onSendBoarder,
       placeTokens: BattlePanel.#onPlaceTokens,
       pilotDrone: BattlePanel.#onPilotDrone,
       endTurn: BattlePanel.#onEndTurn,
@@ -52,8 +57,15 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       for (const r of targetView.rooms) r.targeted = r.id === this.targetPlacementId;
     }
     const targetRoom = targetView?.rooms.find((r) => r.targeted);
+    const me = attacker ? crewOf(attacker, this.shooterId) : null;
+    const crewInfo = me
+      ? { aboard: true, x: me.x + 1, y: me.y + 1, used: me.moved, speed: speedOf(me), acted: me.acted }
+      : { aboard: false };
     return {
       isGM: game.user.isGM,
+      crewInfo,
+      canBoard: !!me && !!target,
+      myCrewId: me?.id,
       round: getRound(),
       attacker, attackerView,
       distance,
@@ -104,6 +116,30 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       attackerId: this.attackerId, placementId: target.dataset.placementId,
       targetId: this.targetId, targetPlacementId: this.targetPlacementId, shooterId: this.shooterId
     });
+  }
+
+  static async #onMoveCrew(event, target) {
+    if (!this.shooterId) return;
+    await requestCrewMove({ shipId: this.attackerId, actorId: this.shooterId, x: Number(target.dataset.x), y: Number(target.dataset.y) });
+  }
+
+  // clic sur un jeton: un abordeur est attaqué par le personnage choisi, un personnage devient le personnage actif
+  static async #onCrewToken(event, target) {
+    event.stopPropagation();
+    if (target.dataset.boarder === "true") {
+      await requestRepel({ shipId: this.attackerId, actorId: this.shooterId, targetCrewId: target.dataset.crewId });
+    } else if (target.dataset.actorId) {
+      this.shooterId = target.dataset.actorId;
+      this.render();
+    }
+  }
+
+  static async #onBoard() {
+    await requestBoard({ fromId: this.attackerId, toId: this.targetId, actorId: this.shooterId });
+  }
+
+  static async #onSendBoarder() {
+    await requestBoard({ fromId: this.attackerId, toId: this.targetId });
   }
 
   static async #onPlaceTokens() {

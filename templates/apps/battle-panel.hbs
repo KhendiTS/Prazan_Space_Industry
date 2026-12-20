@@ -16,6 +16,23 @@
         <label>{{localize "PRAZAN.EvasionTotal"}}</label><span>{{attackerView.evasion}}</span></div>
       {{#if move}}<div class="stat"><label>{{localize "PRAZAN.MoveBudget"}}</label><span>{{move.used}} / {{move.budget}}</span>
         {{#if distance}}<label>{{localize "PRAZAN.Distance"}}</label><span>{{distance}}</span>{{/if}}</div>{{/if}}
+      <h4>{{localize "PRAZAN.Crew"}}</h4>
+      <p class="hint">{{#if crewInfo.aboard}}{{localize "PRAZAN.CrewAt"}} {{crewInfo.x}},{{crewInfo.y}} · {{localize "PRAZAN.MoveBudget"}} {{crewInfo.used}}/{{crewInfo.speed}}{{else}}{{localize "PRAZAN.CrewPlace"}}{{/if}}</p>
+      <div class="ship-grid crew-grid" style="--cols: {{attackerView.cols}}; --rows: {{attackerView.rows}};">
+        {{#each attackerView.cells}}{{#unless void}}<div class="ship-cell" data-action="moveCrew" data-x="{{x}}" data-y="{{y}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{else}}<div class="ship-cell void" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{/unless}}{{/each}}
+        {{#each attackerView.rooms}}
+        {{#each cells}}
+        <div class="ship-room-cell {{#if ../disabled}}inactive status-{{../status}}{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
+             data-action="moveCrew" data-x="{{x}}" data-y="{{y}}" data-tooltip="{{../tooltip}}" style="grid-column: {{col}}; grid-row: {{row}};">
+          {{#if anchor}}<div class="room-name">{{../name}}</div><div class="room-hp">{{../hp}}/{{../maxHp}}</div>{{/if}}
+        </div>
+        {{/each}}
+        {{/each}}
+        {{#each attackerView.crew}}
+        <div class="crew-token {{#if boarder}}boarder{{/if}}" data-action="crewToken" data-crew-id="{{id}}" data-actor-id="{{actorId}}" data-boarder="{{boarder}}" data-tooltip="{{name}}"
+             style="grid-column: {{col}}; grid-row: {{row}};">{{initial}}</div>
+        {{/each}}
+      </div>
       <h4>{{localize "PRAZAN.Weapons"}}</h4>
       {{#each weapons}}
       <div class="weapon-row {{#unless active}}off{{/unless}}">
@@ -85,6 +102,11 @@
         </div>
         {{/each}}
         {{/each}}
+        {{#each targetView.crew}}<div class="crew-token passive {{#if boarder}}boarder{{/if}}" data-tooltip="{{name}}" style="grid-column: {{col}}; grid-row: {{row}};">{{initial}}</div>{{/each}}
+      </div>
+      <div class="stat">
+        {{#if canBoard}}<button type="button" data-action="board"><i class="fa-solid fa-person-rifle"></i> {{localize "PRAZAN.Board"}}</button>{{/if}}
+        {{#if isGM}}<button type="button" data-action="sendBoarder"><i class="fa-solid fa-user-ninja"></i> {{localize "PRAZAN.SendBoarder"}}</button>{{/if}}
       </div>
       <p class="hint">{{#if targetRoom}}{{localize "PRAZAN.Targeting"}}: <strong>{{targetRoom.name}}</strong> — {{targetRoom.tooltip}}{{else}}{{localize "PRAZAN.PickTarget"}}{{/if}}</p>
       {{/if}}

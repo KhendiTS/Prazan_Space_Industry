@@ -20,6 +20,17 @@ export class ShipData extends foundry.abstract.TypeDataModel {
         carrier: new StringField({ required: true, blank: true, initial: "" }),
         deployed: new BooleanField({ initial: false })
       }),
+      // Équipage présent dans la grille du vaisseau (personnages et abordeurs). `home` = vaisseau d'origine: un autre que celui-ci = abordeur.
+      crew: new ArrayField(new SchemaField({
+        id: new StringField({ required: true }),
+        actorId: new StringField({ required: true, blank: true, initial: "" }),
+        name: new StringField({ required: true, blank: true, initial: "" }),
+        home: new StringField({ required: true, blank: true, initial: "" }),
+        x: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+        y: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+        moved: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+        acted: new BooleanField({ initial: false })
+      })),
       boost: new SchemaField({ aim: new BooleanField({ initial: false }), evasion: new BooleanField({ initial: false }) }),
       hull: new SchemaField({
         value: new NumberField({ required: true, integer: true, min: 0, initial: 20 }),
