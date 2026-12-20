@@ -54,6 +54,8 @@ export class ShipData extends foundry.abstract.TypeDataModel {
         status: new StringField({ required: true, choices: ROOM_STATUSES, initial: "ok" }),
         powered: new BooleanField({ initial: true }),
         cooldown: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+        // Énergie supplémentaire allouée à un laser (1 dégât de plus par point).
+        energy: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
         hp: new NumberField({ required: true, integer: true, min: 0, initial: 1 })
       }))
     };
@@ -69,7 +71,7 @@ export class ShipData extends foundry.abstract.TypeDataModel {
         power: s.power,
         output: s.output,
         evasion: s.evasion,
-        weapon: { damage: s.weapon.damage, accuracy: s.weapon.accuracy, cooldown: s.weapon.cooldown, range: s.weapon.range },
+        weapon: { type: s.weapon.type, damage: s.weapon.damage, accuracy: s.weapon.accuracy, cooldown: s.weapon.cooldown, range: s.weapon.range },
         role: s.role,
         hp: s.hp,
         neighborEffect: s.neighborEffect.enabled

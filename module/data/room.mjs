@@ -1,4 +1,5 @@
 import { rectShape } from "../logic/grid.mjs";
+import { WEAPON_TYPES } from "../logic/weapons.mjs";
 
 const { SchemaField, NumberField, StringField, BooleanField, ArrayField } = foundry.data.fields;
 
@@ -19,6 +20,7 @@ export class RoomData extends foundry.abstract.TypeDataModel {
       output: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
       evasion: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
       weapon: new SchemaField({
+        type: new StringField({ required: true, choices: WEAPON_TYPES, initial: "laser" }),
         damage: new NumberField({ required: true, integer: true, min: 0, initial: 3 }),
         accuracy: new NumberField({ required: true, integer: true, initial: 0 }),
         range: new NumberField({ required: true, integer: true, min: 1, initial: 6 }),

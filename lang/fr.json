@@ -142,5 +142,22 @@
   "PRAZAN.MapHint": "Glissez un jeton sur une case en surbrillance (ou cliquez le jeton puis la case) pour vous déplacer. Cliquez un abordeur rouge pour le repousser.",
   "PRAZAN.MapEmbarkHint": "Pas à bord: glissez un personnage de la liste du bas sur une case pour embarquer.",
   "PRAZAN.MapNewcomers": "Pas encore à bord",
-  "PRAZAN.PilotNone": "Aucun pilote au pont"
+  "PRAZAN.PilotNone": "Aucun pilote au pont",
+  "PRAZAN.WeaponTypeLabel": "Type d'arme",
+  "PRAZAN.WeaponType.laser": "Laser",
+  "PRAZAN.WeaponType.torpedo": "Torpille",
+  "PRAZAN.WeaponType.missile": "Missile",
+  "PRAZAN.WeaponHint.laser": "Tir rapide qui touche toujours. Le bouclier l'arrête normalement. Les dégâts montent avec l'énergie allouée.",
+  "PRAZAN.WeaponHint.torpedo": "Lourds dégâts de zone (la salle visée et ses voisines). Jet de l'artificier. La cible peut esquiver pour 1 point de mouvement.",
+  "PRAZAN.WeaponHint.missile": "Jet de l'artificier. Ignore la moitié du bouclier de la salle.",
+  "PRAZAN.LaserEnergyHint": "Énergie supplémentaire allouée à ce laser: +1 dégât par point (max 3).",
+  "PRAZAN.NoLaserEnergy": "Pas assez d'énergie libre (ou laser éteint, ou déjà au maximum).",
+  "PRAZAN.Chat.LaserHit": "touche toujours: {damage} dégâts (énergie +{energy})",
+  "PRAZAN.Chat.Splash": "Souffle sur {room}: {damage} dégâts, bouclier {absorbed}, la salle perd {lost} PV",
+  "PRAZAN.Chat.Dodge": "{name} manœuvre pour esquiver: évasion +{bonus} (coûte {cost} point de mouvement)",
+  "PRAZAN.Dodge.Title": "Torpille en approche !",
+  "PRAZAN.Dodge.Prompt": "{attacker} tire une torpille ({weapon}) sur {ship}. Esquiver (évasion +{bonus}) ?",
+  "PRAZAN.Dodge.Left": "Points de mouvement restants: {left}",
+  "PRAZAN.Dodge.Yes": "Esquiver (-{cost} mouvement)",
+  "PRAZAN.Dodge.No": "Encaisser"
 }

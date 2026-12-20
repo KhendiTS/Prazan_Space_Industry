@@ -27,6 +27,10 @@
   </div>
   <fieldset>
     <legend>{{localize "PRAZAN.Weapon"}}</legend>
+    <div class="stat"><label>{{localize "PRAZAN.WeaponTypeLabel"}}</label>
+      <select name="system.weapon.type">
+        {{#each weaponTypes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select></div>
     <div class="stat"><label>{{localize "PRAZAN.Damage"}}</label>
       <input type="number" name="system.weapon.damage" value="{{system.weapon.damage}}" min="0"></div>
     <div class="stat"><label>{{localize "PRAZAN.Accuracy"}}</label>

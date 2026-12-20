@@ -1,8 +1,11 @@
 import { applyDamage, boostedRoll, burnTurn, damageOf, ENGINEER_ACTIONS, extinguish, fireChance, outcomeOf, repairRoom, shotScore } from "../logic/combat.mjs";
+import { neighborsOf } from "../logic/grid.mjs";
+import { canDodge, effectiveShield, laserDamage, needsRoll, splashDamage, TORPEDO_DODGE_BONUS, TORPEDO_DODGE_COST, typeOf } from "../logic/weapons.mjs";
+import { canAddEnergy } from "../logic/power.mjs";
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { canToggleDrone, isTargetable } from "../logic/drone.mjs";
-import { distanceBetween, setDroneToken, weaponInRange } from "./map.mjs";
-import { crewTurn, isAtPost, resolveBoard, resolveCrewMove, resolveRepel } from "./crew.mjs";
+import { budgetOf, distanceBetween, setDroneToken, weaponInRange } from "./map.mjs";
+import { crewTurn, hasPilot, isAtPost, resolveBoard, resolveCrewMove, resolveRepel } from "./crew.mjs";
 
 const SOCKET = "system.prazan";
 const copy = (pl) => ({ ...pl });
@@ -37,20 +40,36 @@ export async function resolveFire({ attackerId, placementId, targetId, targetPla
   const targetRoom = tView.rooms.find((r) => r.id === targetPlacementId);
   if (!targetRoom) return null;
 
+  const type = typeOf(weaponRoom.weapon);
   const skill = game.actors.get(shooterId)?.system.skills?.gunnery ?? DEFAULT_SKILL;
-  const score = shotScore({ skill, accuracy: weaponRoom.weapon.accuracy, evasion: tView.evasion });
-  const rawRoll = await d100();
-  const boosted = attacker.system.boost.aim;
-  const roll = boosted ? boostedRoll(rawRoll, -10) : rawRoll;
-  const outcome = outcomeOf(roll, score);
-  const damage = damageOf(outcome, weaponRoom.weapon.damage);
-  const result = { roll, rawRoll, boosted, score, outcome, damage, absorbed: 0, hpLost: 0, overflow: 0, broken: false, fire: false };
+  // une torpille visée peut être esquivée en dépensant un point de mouvement (la cible décide)
+  const dodged = type === "torpedo" ? await askDodge({ target, attacker, weaponName: weaponRoom.name }) : false;
+  const evasion = tView.evasion + (dodged ? TORPEDO_DODGE_BONUS : 0);
+  const score = shotScore({ skill, accuracy: weaponRoom.weapon.accuracy, evasion });
+  const result = { type, dodged, roll: null, rawRoll: null, boosted: false, score, outcome: "hit", damage: 0, absorbed: 0, hpLost: 0, overflow: 0, broken: false, fire: false, splash: [] };
+  let base = weaponRoom.weapon.damage;
+  if (needsRoll(type)) {
+    const rawRoll = await d100();
+    const boosted = attacker.system.boost.aim;
+    const roll = boosted ? boostedRoll(rawRoll, -10) : rawRoll;
+    Object.assign(result, { rawRoll, roll, boosted, outcome: outcomeOf(roll, score) });
+  } else {
+    // le laser touche toujours; son énergie allouée augmente les dégâts
+    const energy = attacker.system.placements.find((p) => p.id === placementId)?.energy ?? 0;
+    base = laserDamage(base, energy);
+    result.energy = energy;
+  }
+  result.damage = damageOf(result.outcome, base);
+  const outcome = result.outcome;
+  const boosted = result.boosted;
 
   const targetPlacements = target.system.placements.map(copy);
   const tp = targetPlacements.find((p) => p.id === targetPlacementId);
-  if (damage > 0) {
-    const dmg = applyDamage({ hp: tp.hp, shield: targetRoom.shield }, damage);
+  let overflow = 0;
+  if (result.damage > 0) {
+    const dmg = applyDamage({ hp: tp.hp, shield: effectiveShield(type, targetRoom.shield) }, result.damage);
     Object.assign(result, { absorbed: dmg.absorbed, hpLost: dmg.hpLost, overflow: dmg.overflow, broken: dmg.broken });
+    overflow += dmg.overflow;
     tp.hp = dmg.hp;
     if (dmg.broken && tp.status === "ok") tp.status = "panne";
     const chance = fireChance(outcome);
@@ -58,8 +77,22 @@ export async function resolveFire({ attackerId, placementId, targetId, targetPla
       tp.status = "feu";
       result.fire = true;
     }
+    // la torpille souffle aussi les salles voisines de la salle visée
+    if (type === "torpedo") {
+      const splash = splashDamage(result.damage);
+      for (const id of neighborsOf(targetPlacementId, targetPlacements, target.system.roomDefs())) {
+        const np = targetPlacements.find((p) => p.id === id);
+        const view = tView.rooms.find((r) => r.id === id);
+        const d = applyDamage({ hp: np.hp, shield: view.shield }, splash);
+        np.hp = d.hp;
+        if (d.broken && np.status === "ok") np.status = "panne";
+        overflow += d.overflow;
+        result.splash.push({ name: view.name, damage: splash, absorbed: d.absorbed, hpLost: d.hpLost, broken: d.broken });
+      }
+    }
   }
-  const hull = Math.max(0, target.system.hull.value - result.overflow);
+  result.overflowTotal = overflow;
+  const hull = Math.max(0, target.system.hull.value - overflow);
   await target.update({ "system.placements": targetPlacements, "system.hull.value": hull });
 
   const attackerPlacements = attacker.system.placements.map(copy);
@@ -72,19 +105,97 @@ export async function resolveFire({ attackerId, placementId, targetId, targetPla
 }
 
 async function postFireMessage({ attacker, target, weaponRoom, targetRoom, result, hull }) {
+  const type = result.type;
   const outcome = t(`PRAZAN.Outcome.${result.outcome}`);
   const lines = [
-    `<strong>${attacker.name}</strong> → <strong>${target.name}</strong> (${targetRoom.name})`,
-    `${weaponRoom.name}: d100 = ${result.boosted ? `${result.rawRoll} -10 = ` : ""}<strong>${result.roll}</strong> / ${result.score} — <strong>${outcome}</strong>`
+    `<strong>${attacker.name}</strong> → <strong>${target.name}</strong> (${targetRoom.name})`
   ];
+  if (result.dodged) lines.push(`💨 ${t("PRAZAN.Chat.Dodge", { name: target.name, bonus: TORPEDO_DODGE_BONUS, cost: TORPEDO_DODGE_COST })}`);
+  const typeLabel = t(`PRAZAN.WeaponType.${type}`);
+  if (needsRoll(type)) {
+    lines.push(`${weaponRoom.name} (${typeLabel}): d100 = ${result.boosted ? `${result.rawRoll} -10 = ` : ""}<strong>${result.roll}</strong> / ${result.score} — <strong>${outcome}</strong>`);
+  } else {
+    lines.push(`${weaponRoom.name} (${typeLabel}): ${t("PRAZAN.Chat.LaserHit", { damage: result.damage, energy: result.energy })}`);
+  }
   if (result.damage) {
     lines.push(t("PRAZAN.Chat.Damage", { damage: result.damage, absorbed: result.absorbed, lost: result.hpLost }));
     if (result.broken) lines.push(`⚠ ${targetRoom.name}: ${t("PRAZAN.Status.panne")}`);
     if (result.fire) lines.push(`🔥 ${targetRoom.name}: ${t("PRAZAN.Status.feu")}`);
-    if (result.overflow) lines.push(t("PRAZAN.Chat.Hull", { damage: result.overflow, hull }));
+    for (const s of result.splash) {
+      lines.push(`💥 ${t("PRAZAN.Chat.Splash", { room: s.name, damage: s.damage, absorbed: s.absorbed, lost: s.hpLost })}${s.broken ? ` ⚠ ${t("PRAZAN.Status.panne")}` : ""}`);
+    }
+    if (result.overflowTotal) lines.push(t("PRAZAN.Chat.Hull", { damage: result.overflowTotal, hull }));
   }
   if (hull <= 0) lines.push(`💥 ${t("PRAZAN.Chat.Destroyed", { name: target.name })}`);
   await ChatMessage.create({ content: lines.join("<br>"), speaker: { alias: attacker.name } });
+}
+
+// --- Esquive d'une torpille -------------------------------------------------------------------
+const DODGE_TIMEOUT_MS = 30000;
+const pendingDodges = new Map();
+const openPrompts = new Map();
+
+async function promptDodge(data, requestId) {
+  const dialog = new foundry.applications.api.DialogV2({
+    window: { title: t("PRAZAN.Dodge.Title") },
+    content: `<p>${t("PRAZAN.Dodge.Prompt", data)}</p><p>${t("PRAZAN.Dodge.Left", { left: data.left })}</p>`,
+    buttons: [
+      { action: "yes", label: t("PRAZAN.Dodge.Yes", { cost: TORPEDO_DODGE_COST }), icon: "fa-solid fa-wind", default: true },
+      { action: "no", label: t("PRAZAN.Dodge.No"), icon: "fa-solid fa-xmark" }
+    ],
+    rejectClose: false
+  });
+  openPrompts.set(requestId, dialog);
+  const answer = await dialog.wait();
+  openPrompts.delete(requestId);
+  return answer === "yes";
+}
+
+/**
+ * Demande à la cible d'une torpille si elle esquive (à exécuter côté MJ). Elle décide: les joueurs propriétaires connectés,
+ * sinon le MJ. Pas de réponse en 30 s = pas d'esquive. Une esquive coûte 1 point de mouvement du vaisseau.
+ */
+async function askDodge({ target, attacker, weaponName }) {
+  const left = budgetOf(target) - target.system.moved;
+  if (!canDodge({ budget: budgetOf(target), moved: target.system.moved, hasPilot: hasPilot(target), hull: target.system.hull.value })) return false;
+  const data = { ship: target.name, attacker: attacker.name, weapon: weaponName, bonus: TORPEDO_DODGE_BONUS, cost: TORPEDO_DODGE_COST, left };
+  const players = game.users.filter((u) => u.active && !u.isGM && target.testUserPermission(u, "OWNER"));
+  let dodge;
+  if (!players.length) {
+    dodge = await promptDodge(data, "gm");
+  } else {
+    const requestId = foundry.utils.randomID();
+    dodge = await new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(false), DODGE_TIMEOUT_MS);
+      pendingDodges.set(requestId, { users: players.map((u) => u.id), resolve: (v) => { clearTimeout(timer); resolve(v); } });
+      game.socket.emit(SOCKET, { type: "dodgePrompt", requestId, users: players.map((u) => u.id), data });
+    });
+    pendingDodges.delete(requestId);
+    game.socket.emit(SOCKET, { type: "dodgeDone", requestId });
+  }
+  if (dodge) await target.update({ "system.moved": target.system.moved + TORPEDO_DODGE_COST });
+  return dodge;
+}
+
+/** Ajoute ou retire 1 énergie à un laser (à exécuter côté MJ). */
+export async function resolveLaserEnergy({ shipId, placementId, delta }) {
+  const ship = game.actors.get(shipId);
+  if (!ship || ship.system.hull.value <= 0) return null;
+  const defs = ship.system.roomDefs();
+  const placements = ship.system.placements.map(copy);
+  const pl = placements.find((p) => p.id === placementId);
+  if (!pl || defs[pl.roomId]?.weapon.type !== "laser") return null;
+  if (delta > 0) {
+    if (!canAddEnergy(placements, defs, placementId)) {
+      ui.notifications.warn(t("PRAZAN.NoLaserEnergy"));
+      return null;
+    }
+    pl.energy += 1;
+  } else {
+    pl.energy = Math.max(0, pl.energy - 1);
+  }
+  await ship.update({ "system.placements": placements });
+  return true;
 }
 
 /** Action de l'ingénieur (2 par tour): réparer, éteindre un feu, ou accorder un bonus (à exécuter côté MJ). */
@@ -144,9 +255,9 @@ export async function resolveDrone({ shipId, droneId, deploy }) {
   return true;
 }
 
-const HANDLERS = { fire: resolveFire, engineer: resolveEngineer, drone: resolveDrone, crewMove: resolveCrewMove, board: resolveBoard, repel: resolveRepel };
+const HANDLERS = { fire: resolveFire, laserEnergy: resolveLaserEnergy, engineer: resolveEngineer, drone: resolveDrone, crewMove: resolveCrewMove, board: resolveBoard, repel: resolveRepel };
 // quel acteur un joueur doit posséder pour demander chaque action
-const OWNED = { fire: (p) => p.attackerId, engineer: (p) => p.shipId, drone: (p) => p.shipId, crewMove: (p) => p.actorId, board: (p) => p.actorId, repel: (p) => p.actorId };
+const OWNED = { fire: (p) => p.attackerId, laserEnergy: (p) => p.shipId, engineer: (p) => p.shipId, drone: (p) => p.shipId, crewMove: (p) => p.actorId, board: (p) => p.actorId, repel: (p) => p.actorId };
 
 /** Demande une action: le MJ la résout directement, un joueur l'envoie au MJ par socket. */
 export function requestAction(type, payload) {
@@ -156,6 +267,7 @@ export function requestAction(type, payload) {
 export const requestFire = (payload) => requestAction("fire", payload);
 export const requestEngineer = (payload) => requestAction("engineer", payload);
 
+export const requestLaserEnergy = (payload) => requestAction("laserEnergy", payload);
 export const requestDrone = (payload) => requestAction("drone", payload);
 export const requestCrewMove = (payload) => requestAction("crewMove", payload);
 export const requestBoard = (payload) => requestAction("board", payload);
@@ -165,6 +277,23 @@ export function registerSocket() {
   game.socket.on(SOCKET, async (message, userId) => {
     if (message.type === "notice") {
       if (message.to === game.user.id) message.messages.forEach((m) => ui.notifications.warn(m));
+      return;
+    }
+    if (message.type === "dodgePrompt") {
+      if (message.users.includes(game.user.id)) {
+        const dodge = await promptDodge(message.data, message.requestId);
+        game.socket.emit(SOCKET, { type: "dodgeReply", requestId: message.requestId, dodge });
+      }
+      return;
+    }
+    if (message.type === "dodgeDone") {
+      openPrompts.get(message.requestId)?.close?.();
+      return;
+    }
+    if (message.type === "dodgeReply") {
+      const pending = game.user.isGM ? pendingDodges.get(message.requestId) : null;
+      // seul un joueur sollicité peut répondre; la première réponse décide
+      if (pending?.users.includes(userId)) pending.resolve(!!message.dodge);
       return;
     }
     if (!HANDLERS[message.type] || game.users.activeGM?.id !== game.user.id) return;

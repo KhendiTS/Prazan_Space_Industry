@@ -142,5 +142,22 @@
   "PRAZAN.MapHint": "Drag a token onto a highlighted cell (or click the token then the cell) to move. Click a red boarder to repel it.",
   "PRAZAN.MapEmbarkHint": "Not aboard: drag a character from the list below onto a cell to embark.",
   "PRAZAN.MapNewcomers": "Not aboard yet",
-  "PRAZAN.PilotNone": "No pilot on the bridge"
+  "PRAZAN.PilotNone": "No pilot on the bridge",
+  "PRAZAN.WeaponTypeLabel": "Weapon type",
+  "PRAZAN.WeaponType.laser": "Laser",
+  "PRAZAN.WeaponType.torpedo": "Torpedo",
+  "PRAZAN.WeaponType.missile": "Missile",
+  "PRAZAN.WeaponHint.laser": "Fast shot that always hits. Shields stop it normally. Damage grows with the allocated energy.",
+  "PRAZAN.WeaponHint.torpedo": "Heavy area damage (the targeted room and its neighbours). Gunner's roll. The target can dodge for 1 movement point.",
+  "PRAZAN.WeaponHint.missile": "Gunner's roll. Ignores half of the room's shield.",
+  "PRAZAN.LaserEnergyHint": "Extra energy allocated to this laser: +1 damage per point (max 3).",
+  "PRAZAN.NoLaserEnergy": "Not enough free energy (or laser offline, or already at maximum).",
+  "PRAZAN.Chat.LaserHit": "always hits: {damage} damage (energy +{energy})",
+  "PRAZAN.Chat.Splash": "Blast on {room}: {damage} damage, shield {absorbed}, the room loses {lost} HP",
+  "PRAZAN.Chat.Dodge": "{name} manoeuvres to dodge: evasion +{bonus} (costs {cost} movement point)",
+  "PRAZAN.Dodge.Title": "Torpedo incoming!",
+  "PRAZAN.Dodge.Prompt": "{attacker} fires a torpedo ({weapon}) at {ship}. Dodge (evasion +{bonus})?",
+  "PRAZAN.Dodge.Left": "Movement points left: {left}",
+  "PRAZAN.Dodge.Yes": "Dodge (-{cost} movement)",
+  "PRAZAN.Dodge.No": "Take the hit"
 }

@@ -1,5 +1,5 @@
 import { buildShipView } from "../sheets/ship-view.mjs";
-import { endTurn, getRound, requestBoard, requestCrewMove, requestDrone, requestEngineer, requestFire, requestRepel, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
+import { endTurn, getRound, requestBoard, requestCrewMove, requestDrone, requestEngineer, requestFire, requestLaserEnergy, requestRepel, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
 import { ENGINEER_ACTIONS } from "../logic/combat.mjs";
 import { budgetOf, distanceBetween, placeAllTokens, weaponInRange } from "../combat/map.mjs";
 import { crewOf, speedOf } from "../combat/crew.mjs";
@@ -17,6 +17,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     actions: {
       targetRoom: BattlePanel.#onTargetRoom,
       fire: BattlePanel.#onFire,
+      laserEnergy: BattlePanel.#onLaserEnergy,
       engineer: BattlePanel.#onEngineer,
       toggleDrone: BattlePanel.#onToggleDrone,
       moveCrew: BattlePanel.#onMoveCrew,
@@ -117,6 +118,10 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       attackerId: this.attackerId, placementId: target.dataset.placementId,
       targetId: this.targetId, targetPlacementId: this.targetPlacementId, shooterId: this.shooterId
     });
+  }
+
+  static async #onLaserEnergy(event, target) {
+    await requestLaserEnergy({ shipId: this.attackerId, placementId: target.dataset.placementId, delta: Number(target.dataset.delta) });
   }
 
   static async #onMoveCrew(event, target) {

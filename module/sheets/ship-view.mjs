@@ -1,7 +1,8 @@
 import { cellsOf } from "../logic/grid.mjs";
 import { neighborEffects } from "../logic/adjacency.mjs";
-import { availablePower, canPowerOn, isActive, shipEvasion, usedPower } from "../logic/power.mjs";
+import { availablePower, canAddEnergy, canPowerOn, isActive, shipEvasion, usedPower } from "../logic/power.mjs";
 import { ROOM_STATUSES } from "../data/ship.mjs";
+import { laserDamage, typeOf, WEAPON_ICONS } from "../logic/weapons.mjs";
 import { POST_ICONS } from "../logic/crew.mjs";
 
 const signed = (v) => `${v >= 0 ? "+" : ""}${v}`;
@@ -38,6 +39,10 @@ export function buildShipView(actor) {
       active, disabled: !active, powered: pl.powered, power: def.power,
       canToggle: def.power > 0 && pl.status === "ok" && (pl.powered || canPowerOn(placements, defs, pl.id)),
       isWeapon: item.system.role === "weapon", weapon: def.weapon, cooldown: pl.cooldown,
+      weaponType: typeOf(def.weapon), weaponIcon: WEAPON_ICONS[typeOf(def.weapon)], weaponLabel: label(`PRAZAN.WeaponType.${typeOf(def.weapon)}`), weaponHint: label(`PRAZAN.WeaponHint.${typeOf(def.weapon)}`), energy: pl.energy ?? 0,
+      isLaser: typeOf(def.weapon) === "laser" && item.system.role === "weapon",
+      shownDamage: typeOf(def.weapon) === "laser" ? laserDamage(def.weapon.damage, pl.energy ?? 0) : def.weapon.damage,
+      canAddEnergy: canAddEnergy(placements, defs, pl.id), canRemoveEnergy: (pl.energy ?? 0) > 0,
       ready: active && item.system.role === "weapon" && pl.cooldown === 0,
       statusOptions: ROOM_STATUSES.map((id) => ({ id, label: label(`PRAZAN.Status.${id}`), selected: id === pl.status })),
       summary: received.map((e) => `${label(`PRAZAN.Stat.${e.stat}`)} ${signed(e.value)}`),
