@@ -60,7 +60,7 @@ export function buildShipView(actor) {
     }),
     rooms,
     energy: { available, used: usedPower(placements, defs) },
-    evasion: shipEvasion(system.evasion, placements, defs),
+    evasion: shipEvasion(system.evasion, placements, defs) + (system.boost.evasion ? 5 : 0),
     placed: new Set(placements.map((pl) => pl.roomId))
   };
 }

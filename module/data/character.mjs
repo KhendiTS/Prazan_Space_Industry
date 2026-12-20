@@ -4,7 +4,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       skills: new SchemaField({
-        gunnery: new NumberField({ required: true, integer: true, min: 0, max: 100, initial: 40 })
+        gunnery: new NumberField({ required: true, integer: true, min: 0, max: 100, initial: 40 }),
+        engineering: new NumberField({ required: true, integer: true, min: 0, max: 100, initial: 40 })
       }),
       hp: new SchemaField({
         value: new NumberField({ required: true, integer: true, min: 0, initial: 10 }),

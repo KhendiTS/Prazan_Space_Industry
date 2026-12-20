@@ -80,5 +80,22 @@
   "PRAZAN.Chat.Damage": "Dégâts {damage}, bouclier {absorbed}, la salle perd {lost} PV",
   "PRAZAN.Chat.Hull": "La coque perd {damage} PV (reste {hull})",
   "PRAZAN.Chat.Destroyed": "{name} est détruit !",
-  "PRAZAN.Chat.Round": "Tour {round}"
+  "PRAZAN.Chat.Round": "Tour {round}",
+  "PRAZAN.Engineering": "Ingénierie",
+  "PRAZAN.Engineer": "Ingénieur",
+  "PRAZAN.EngineerActions": "Actions",
+  "PRAZAN.Repair": "Réparer",
+  "PRAZAN.Extinguish": "Éteindre",
+  "PRAZAN.BoostAim": "Bonus de tir (-10)",
+  "PRAZAN.BoostEvasion": "Bonus d'évasion (+5)",
+  "PRAZAN.Rooms2": "Salles du vaisseau",
+  "PRAZAN.NoActions": "Plus d'action d'ingénieur ce tour.",
+  "PRAZAN.Character": "Personnage",
+  "PRAZAN.Chat.repair": "répare {room}",
+  "PRAZAN.Chat.extinguish": "tente d'éteindre le feu dans {room}",
+  "PRAZAN.Chat.Boost.aim": "{name}: le prochain tir est à -10 au jet",
+  "PRAZAN.Chat.Boost.evasion": "{name}: évasion +5 jusqu'à la fin du tour",
+  "PRAZAN.Chat.Burn": "{room} brûle (reste {hp} PV)",
+  "PRAZAN.Chat.BurnedOut": "{room} est consumée: en panne",
+  "PRAZAN.Chat.Spread": "le feu gagne {room}"
 }

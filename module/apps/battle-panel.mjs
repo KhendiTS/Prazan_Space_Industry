@@ -1,5 +1,6 @@
 import { buildShipView } from "../sheets/ship-view.mjs";
-import { endTurn, getRound, requestFire, DEFAULT_SKILL } from "../combat/actions.mjs";
+import { endTurn, getRound, requestEngineer, requestFire, DEFAULT_SKILL } from "../combat/actions.mjs";
+import { ENGINEER_ACTIONS } from "../logic/combat.mjs";
 import { PREFABS, createPrefab } from "../prefabs.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
@@ -14,6 +15,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     actions: {
       targetRoom: BattlePanel.#onTargetRoom,
       fire: BattlePanel.#onFire,
+      engineer: BattlePanel.#onEngineer,
       endTurn: BattlePanel.#onEndTurn,
       createPrefab: BattlePanel.#onCreatePrefab
     }
@@ -56,6 +58,14 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       targetHull: target ? `${target.system.hull.value} / ${target.system.hull.max}` : "",
       shooters: characters.map((a) => ({ id: a.id, name: `${a.name} (${a.system.skills.gunnery})`, selected: a.id === this.shooterId })),
       skill: game.actors.get(this.shooterId)?.system.skills.gunnery ?? DEFAULT_SKILL,
+      engineering: game.actors.get(this.shooterId)?.system.skills.engineering ?? DEFAULT_SKILL,
+      engineerUsed: attacker?.system.actions.engineer ?? 0,
+      engineerMax: ENGINEER_ACTIONS,
+      engineerLeft: ENGINEER_ACTIONS - (attacker?.system.actions.engineer ?? 0),
+      boost: attacker?.system.boost,
+      ownRooms: (attackerView?.rooms ?? []).map((r) => ({
+        ...r, canRepair: r.hp < r.maxHp || r.status === "panne", onFire: r.status === "feu"
+      })),
       prefabs: Object.entries(PREFABS).map(([key, p]) => ({ key, name: `${p.name} (${game.i18n.localize(`PRAZAN.Side.${p.side}`)})` }))
     };
   }
@@ -83,6 +93,12 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     await requestFire({
       attackerId: this.attackerId, placementId: target.dataset.placementId,
       targetId: this.targetId, targetPlacementId: this.targetPlacementId, shooterId: this.shooterId
+    });
+  }
+
+  static async #onEngineer(event, target) {
+    await requestEngineer({
+      shipId: this.attackerId, kind: target.dataset.kind, placementId: target.dataset.placementId, engineerId: this.shooterId
     });
   }
 

@@ -1,4 +1,4 @@
-import { applyDamage, damageOf, fireChance, outcomeOf, shotScore } from "../logic/combat.mjs";
+import { applyDamage, boostedRoll, burnTurn, damageOf, ENGINEER_ACTIONS, extinguish, fireChance, outcomeOf, repairRoom, shotScore } from "../logic/combat.mjs";
 import { buildShipView } from "../sheets/ship-view.mjs";
 
 const SOCKET = "system.prazan";
@@ -26,10 +26,12 @@ export async function resolveFire({ attackerId, placementId, targetId, targetPla
 
   const skill = game.actors.get(shooterId)?.system.skills?.gunnery ?? DEFAULT_SKILL;
   const score = shotScore({ skill, accuracy: weaponRoom.weapon.accuracy, evasion: tView.evasion });
-  const roll = await d100();
+  const rawRoll = await d100();
+  const boosted = attacker.system.boost.aim;
+  const roll = boosted ? boostedRoll(rawRoll, -10) : rawRoll;
   const outcome = outcomeOf(roll, score);
   const damage = damageOf(outcome, weaponRoom.weapon.damage);
-  const result = { roll, score, outcome, damage, absorbed: 0, hpLost: 0, overflow: 0, broken: false, fire: false };
+  const result = { roll, rawRoll, boosted, score, outcome, damage, absorbed: 0, hpLost: 0, overflow: 0, broken: false, fire: false };
 
   const targetPlacements = target.system.placements.map(copy);
   const tp = targetPlacements.find((p) => p.id === targetPlacementId);
@@ -50,7 +52,7 @@ export async function resolveFire({ attackerId, placementId, targetId, targetPla
   const attackerPlacements = attacker.system.placements.map(copy);
   // la recharge baisse en fin de tour: cooldown + 1 pour que « 0 » veuille dire « tire à chaque tour »
   attackerPlacements.find((p) => p.id === placementId).cooldown = weaponRoom.weapon.cooldown + 1;
-  await attacker.update({ "system.placements": attackerPlacements });
+  await attacker.update({ "system.placements": attackerPlacements, ...(boosted ? { "system.boost.aim": false } : {}) });
 
   await postFireMessage({ attacker, target, weaponRoom, targetRoom, result, hull });
   return result;
@@ -60,7 +62,7 @@ async function postFireMessage({ attacker, target, weaponRoom, targetRoom, resul
   const outcome = t(`PRAZAN.Outcome.${result.outcome}`);
   const lines = [
     `<strong>${attacker.name}</strong> → <strong>${target.name}</strong> (${targetRoom.name})`,
-    `${weaponRoom.name}: d100 = <strong>${result.roll}</strong> / ${result.score} — <strong>${outcome}</strong>`
+    `${weaponRoom.name}: d100 = ${result.boosted ? `${result.rawRoll} -10 = ` : ""}<strong>${result.roll}</strong> / ${result.score} — <strong>${outcome}</strong>`
   ];
   if (result.damage) {
     lines.push(t("PRAZAN.Chat.Damage", { damage: result.damage, absorbed: result.absorbed, lost: result.hpLost }));
@@ -72,16 +74,50 @@ async function postFireMessage({ attacker, target, weaponRoom, targetRoom, resul
   await ChatMessage.create({ content: lines.join("<br>"), speaker: { alias: attacker.name } });
 }
 
-/** Demande un tir: le MJ le résout directement, un joueur l'envoie au MJ par socket. */
-export function requestFire(payload) {
-  if (game.user.isGM) return resolveFire(payload);
-  game.socket.emit(SOCKET, { type: "fire", payload });
+/** Action de l'ingénieur (2 par tour): réparer, éteindre un feu, ou accorder un bonus (à exécuter côté MJ). */
+export async function resolveEngineer({ shipId, kind, placementId, engineerId }) {
+  const ship = game.actors.get(shipId);
+  if (!ship || ship.system.hull.value <= 0 || ship.system.actions.engineer >= ENGINEER_ACTIONS) return null;
+  const skill = game.actors.get(engineerId)?.system.skills?.engineering ?? DEFAULT_SKILL;
+  const update = { "system.actions.engineer": ship.system.actions.engineer + 1 };
+  const lines = [];
+
+  if (kind === "boostAim" || kind === "boostEvasion") {
+    const key = kind === "boostAim" ? "aim" : "evasion";
+    update[`system.boost.${key}`] = true;
+    lines.push(t(`PRAZAN.Chat.Boost.${key}`, { name: ship.name }));
+  } else {
+    const placements = ship.system.placements.map(copy);
+    const pl = placements.find((p) => p.id === placementId);
+    const room = buildShipView(ship).rooms.find((r) => r.id === placementId);
+    if (!pl || !room) return null;
+    const roll = await d100();
+    const outcome = outcomeOf(roll, skill);
+    if (kind === "repair") Object.assign(pl, repairRoom(pl, room.maxHp, outcome));
+    else Object.assign(pl, extinguish(pl, outcome));
+    update["system.placements"] = placements;
+    lines.push(`<strong>${ship.name}</strong>: ${t(`PRAZAN.Chat.${kind}`, { room: room.name })}`,
+      `d100 = <strong>${roll}</strong> / ${skill} — <strong>${t(`PRAZAN.Outcome.${outcome}`)}</strong> (${room.name}: ${pl.hp}/${room.maxHp}, ${t(`PRAZAN.Status.${pl.status}`)})`);
+  }
+  await ship.update(update);
+  await ChatMessage.create({ content: lines.join("<br>"), speaker: { alias: ship.name } });
+  return true;
 }
+
+const HANDLERS = { fire: resolveFire, engineer: resolveEngineer };
+
+/** Demande une action: le MJ la résout directement, un joueur l'envoie au MJ par socket. */
+export function requestAction(type, payload) {
+  if (game.user.isGM) return HANDLERS[type](payload);
+  game.socket.emit(SOCKET, { type, payload });
+}
+export const requestFire = (payload) => requestAction("fire", payload);
+export const requestEngineer = (payload) => requestAction("engineer", payload);
 
 export function registerSocket() {
   game.socket.on(SOCKET, async (message) => {
-    if (message.type !== "fire" || game.users.activeGM?.id !== game.user.id) return;
-    await resolveFire(message.payload);
+    if (!HANDLERS[message.type] || game.users.activeGM?.id !== game.user.id) return;
+    await HANDLERS[message.type](message.payload);
   });
 }
 
@@ -91,16 +127,24 @@ export const getRound = () => game.settings.get("prazan", "round");
 export async function endTurn() {
   if (!game.user.isGM) return;
   const ships = game.actors.filter((a) => a.type === "ship");
+  const burnLines = [];
   for (const ship of ships) {
-    const placements = ship.system.placements.map(copy);
-    if (placements.some((p) => p.cooldown > 0)) {
-      placements.forEach((p) => { p.cooldown = Math.max(0, p.cooldown - 1); });
-      await ship.update({ "system.placements": placements });
+    // incendies: dégâts et propagation, puis recharge des armes, actions et bonus remis à zéro
+    const defs = ship.system.roomDefs();
+    const names = Object.fromEntries(ship.system.placements.map((p) => [p.id, ship.items.get(p.roomId)?.name]));
+    const burned = burnTurn(ship.system.placements.map(copy), defs, () => Math.ceil(CONFIG.Dice.randomUniform() * 100));
+    for (const e of burned.events) {
+      if (e.type === "burn") burnLines.push(`🔥 ${ship.name}: ${t("PRAZAN.Chat.Burn", { room: names[e.id], hp: e.hp })}`);
+      if (e.type === "burnedOut") burnLines.push(`⚠ ${ship.name}: ${t("PRAZAN.Chat.BurnedOut", { room: names[e.id] })}`);
+      if (e.type === "spread") burnLines.push(`🔥 ${ship.name}: ${t("PRAZAN.Chat.Spread", { room: names[e.id] })}`);
     }
+    const placements = burned.placements;
+    placements.forEach((p) => { p.cooldown = Math.max(0, p.cooldown - 1); });
+    await ship.update({ "system.placements": placements, "system.actions.engineer": 0, "system.boost.aim": false, "system.boost.evasion": false });
   }
   const round = getRound() + 1;
   await game.settings.set("prazan", "round", round);
-  await ChatMessage.create({ content: `<strong>${t("PRAZAN.Chat.Round", { round })}</strong>` });
+  await ChatMessage.create({ content: [`<strong>${t("PRAZAN.Chat.Round", { round })}</strong>`, ...burnLines].join("<br>") });
 
   const players = ships.filter((s) => s.system.side === "player" && s.system.hull.value > 0);
   for (const enemy of ships.filter((s) => s.system.side === "enemy" && s.system.hull.value > 0)) {

@@ -1,10 +1,10 @@
 <section class="prazan-sheet battle-panel">
   <div class="battle-bar">
     <strong>{{localize "PRAZAN.Round"}} {{round}}</strong>
-    <label>{{localize "PRAZAN.Shooter"}}
+    <label>{{localize "PRAZAN.Character"}}
       <select name="shooter">{{#each shooters}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
     </label>
-    <span>{{localize "PRAZAN.Gunnery"}}: {{skill}}</span>
+    <span>{{localize "PRAZAN.Gunnery"}}: {{skill}} · {{localize "PRAZAN.Engineering"}}: {{engineering}}</span>
     {{#if isGM}}<button type="button" data-action="endTurn"><i class="fa-solid fa-forward-step"></i> {{localize "PRAZAN.EndTurn"}}</button>{{/if}}
   </div>
 
@@ -25,6 +25,20 @@
         </button>
       </div>
       {{else}}<p class="hint">{{localize "PRAZAN.NoWeapons"}}</p>{{/each}}
+      <h4>{{localize "PRAZAN.Engineer"}} ({{localize "PRAZAN.EngineerActions"}} {{engineerLeft}}/{{engineerMax}})</h4>
+      <div class="stat">
+        <button type="button" data-action="engineer" data-kind="boostAim" {{#unless engineerLeft}}disabled{{/unless}} class="{{#if boost.aim}}active{{/if}}">{{localize "PRAZAN.BoostAim"}}</button>
+        <button type="button" data-action="engineer" data-kind="boostEvasion" {{#unless engineerLeft}}disabled{{/unless}} class="{{#if boost.evasion}}active{{/if}}">{{localize "PRAZAN.BoostEvasion"}}</button>
+      </div>
+      {{#each ownRooms}}
+      <div class="weapon-row {{#if active}}{{else}}off{{/if}}">
+        <span class="weapon-name">{{name}}</span>
+        <span>{{hp}}/{{maxHp}}</span>
+        <span>{{statusLabel}}</span>
+        {{#if canRepair}}<button type="button" data-action="engineer" data-kind="repair" data-placement-id="{{id}}" {{#unless ../engineerLeft}}disabled{{/unless}}><i class="fa-solid fa-wrench"></i></button>{{/if}}
+        {{#if onFire}}<button type="button" data-action="engineer" data-kind="extinguish" data-placement-id="{{id}}" {{#unless ../engineerLeft}}disabled{{/unless}}><i class="fa-solid fa-fire-extinguisher"></i></button>{{/if}}
+      </div>
+      {{/each}}
       {{#if isGM}}
       <h4>{{localize "PRAZAN.Prefabs"}}</h4>
       <div class="stat">

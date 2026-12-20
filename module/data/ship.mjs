@@ -9,6 +9,9 @@ export class ShipData extends foundry.abstract.TypeDataModel {
     return {
       side: new StringField({ required: true, choices: ["player", "enemy"], initial: "player" }),
       evasion: new NumberField({ required: true, integer: true, min: 0, initial: 10 }),
+      // Actions de l'ingénieur utilisées ce tour, et bonus accordés jusqu'à la fin du tour.
+      actions: new SchemaField({ engineer: new NumberField({ required: true, integer: true, min: 0, initial: 0 }) }),
+      boost: new SchemaField({ aim: new BooleanField({ initial: false }), evasion: new BooleanField({ initial: false }) }),
       hull: new SchemaField({
         value: new NumberField({ required: true, integer: true, min: 0, initial: 20 }),
         max: new NumberField({ required: true, integer: true, min: 1, initial: 20 })

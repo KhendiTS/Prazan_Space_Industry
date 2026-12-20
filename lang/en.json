@@ -80,5 +80,22 @@
   "PRAZAN.Chat.Damage": "Damage {damage}, shield {absorbed}, the room loses {lost} HP",
   "PRAZAN.Chat.Hull": "Hull loses {damage} HP ({hull} left)",
   "PRAZAN.Chat.Destroyed": "{name} is destroyed!",
-  "PRAZAN.Chat.Round": "Round {round}"
+  "PRAZAN.Chat.Round": "Round {round}",
+  "PRAZAN.Engineering": "Engineering",
+  "PRAZAN.Engineer": "Engineer",
+  "PRAZAN.EngineerActions": "Actions",
+  "PRAZAN.Repair": "Repair",
+  "PRAZAN.Extinguish": "Extinguish",
+  "PRAZAN.BoostAim": "Aim bonus (-10)",
+  "PRAZAN.BoostEvasion": "Evasion bonus (+5)",
+  "PRAZAN.Rooms2": "Ship rooms",
+  "PRAZAN.NoActions": "No engineer actions left this turn.",
+  "PRAZAN.Character": "Character",
+  "PRAZAN.Chat.repair": "repairs {room}",
+  "PRAZAN.Chat.extinguish": "tries to put out the fire in {room}",
+  "PRAZAN.Chat.Boost.aim": "{name}: next shot is at -10 on the roll",
+  "PRAZAN.Chat.Boost.evasion": "{name}: evasion +5 until the end of the turn",
+  "PRAZAN.Chat.Burn": "{room} is burning ({hp} HP left)",
+  "PRAZAN.Chat.BurnedOut": "{room} burned out: broken",
+  "PRAZAN.Chat.Spread": "fire spreads to {room}"
 }
