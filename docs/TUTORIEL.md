@@ -60,7 +60,7 @@ Ouvrir le panneau avec le bouton **« Combat »** de la fiche du vaisseau. À ga
    - **Score** = compétence de tir du personnage + précision de l'arme − évasion de la cible.
    - Dégâts : réussite = dégâts de l'arme, **critique = ×2**, raté / échec critique = 0.
    - Les **boucliers** de la salle visée absorbent d'abord; puis la salle perd des PV. Une salle à 0 PV tombe en **panne**; l'excédent va à la **coque**. Coque à 0 = vaisseau détruit.
-   - Une arme avec **recharge** n restée inutilisable n tours après son tir (0 = chaque tour).
+   - Une arme avec **recharge** n reste inutilisable pendant n tours après son tir (0 = elle tire à chaque tour).
    - **Portée** : l'arme ne tire que si la cible est à portée en cases (distance en carré, la diagonale compte 1). Sans jetons sur la carte, la portée n'est pas appliquée.
 
 ### Pannes et incendies
