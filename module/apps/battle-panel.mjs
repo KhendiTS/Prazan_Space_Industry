@@ -34,9 +34,9 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext(options) {
     const attacker = game.actors.get(this.attackerId);
-    const others = game.actors.filter((a) => a.type === "ship" && a.id !== this.attackerId && a.testUserPermission(game.user, "OBSERVER") && shipTargetable(a));
+    const others = game.actors.filter((a) => a.type === "ship" && a.id !== this.attackerId && a.testUserPermission(game.user, "OBSERVER") && shipTargetable(a) && a.system.side !== attacker?.system.side);
     if (!others.some((a) => a.id === this.targetId)) {
-      this.targetId = others.find((a) => a.system.side !== attacker?.system.side)?.id ?? others[0]?.id ?? null;
+      this.targetId = others[0]?.id ?? null;
       this.targetPlacementId = null;
     }
     const target = game.actors.get(this.targetId);
