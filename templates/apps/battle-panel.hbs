@@ -45,7 +45,7 @@
         {{#each targetView.cells}}<div class="ship-cell {{#if void}}void{{/if}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{/each}}
         {{#each targetView.rooms}}
         {{#each cells}}
-        <div class="ship-room-cell {{#if ../disabled}}disabled status-{{../status}}{{/if}} {{#if ../targeted}}targeted{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
+        <div class="ship-room-cell {{#if ../disabled}}inactive status-{{../status}}{{/if}} {{#if ../targeted}}targeted{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
              data-action="targetRoom" data-placement-id="{{../id}}" data-tooltip="{{../tooltip}}" style="grid-column: {{col}}; grid-row: {{row}};">
           {{#if anchor}}
           <div class="room-name">{{../name}}</div>

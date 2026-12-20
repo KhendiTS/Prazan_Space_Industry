@@ -12,7 +12,7 @@ const copy = (pl) => ({ ...pl });
 export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["prazan", "ship"],
-    position: { width: 780, height: "auto" },
+    position: { width: 900, height: "auto" },
     form: { submitOnChange: true },
     actions: {
       selectRoom: ShipSheet.#onSelectRoom,

@@ -9,7 +9,7 @@
 ## Choix par défaut de cette phase (à corriger si besoin)
 
 1. **Énergie**: une salle de rôle réacteur produit `output` quand elle est en état `ok`. Le total disponible est la somme. Le pilote **allume ou éteint** chaque salle qui consomme (`power > 0`); on ne peut pas dépasser le total. Une salle est **active** si elle est `ok` et allumée (ou ne consomme rien).
-2. **Armes**: une salle d'armes a `weapon { damage, accuracy, cooldown }`. Elle tire si elle est active et que son `cooldown` restant vaut 0, puis son cooldown repart à `weapon.cooldown` (0 = aucun temps de recharge).
+2. **Armes**: une salle d'armes a `weapon { damage, accuracy, cooldown }`. Elle tire si elle est active et que son `cooldown` restant vaut 0, puis son cooldown repart à `weapon.cooldown + 1` (la recharge baisse en fin de tour: 0 veut dire « tire à chaque tour », 1 « un tour sur deux »).
 3. **Tir**: score = compétence de tir du tireur + `accuracy` − évasion de la cible. Jet d100: 90 à 100 échec critique (toujours raté); 1 à 10 réussite critique seulement si le jet est aussi ≤ au score; sinon touché si jet ≤ score. Critique = dégâts ×2.
 4. **Évasion** d'un vaisseau = `evasion` de base + somme des `evasion` des salles actives.
 5. **Bouclier**: le bouclier de la salle visée (effets de voisinage `shield` reçus de sources actives) absorbe, **par tir**, jusqu'à sa valeur en dégâts (sans mémoire d'un tir à l'autre).
@@ -41,3 +41,6 @@
 - `module/prefabs.mjs` (deux vaisseaux ennemis) et bouton MJ dans la liste des acteurs pour en créer; bouton « Fin du tour » dans le panneau.
 
 ### Task 6: Vérification dans Foundry (MJ et joueur), captures, PR.
+
+## Réalisé
+Toutes les tâches sont faites. Écarts: `"socket": true` ajouté à `system.json` (nécessaire au tir des joueurs); la classe CSS `disabled` renommée `inactive` (Foundry coupe les clics sur `.disabled`).

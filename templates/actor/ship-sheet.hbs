@@ -36,7 +36,7 @@
       {{#each cells}}<div class="ship-cell {{#if void}}void{{/if}}" data-x="{{x}}" data-y="{{y}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{/each}}
       {{#each rooms}}
       {{#each cells}}
-      <div class="ship-room-cell {{#if ../disabled}}disabled status-{{../status}}{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
+      <div class="ship-room-cell {{#if ../disabled}}inactive status-{{../status}}{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
            draggable="true" data-room-drag data-placement-id="{{../id}}" data-tooltip="{{../tooltip}}"
            style="grid-column: {{col}}; grid-row: {{row}};">
         {{#if anchor}}

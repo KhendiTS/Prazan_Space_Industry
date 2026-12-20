@@ -2,7 +2,7 @@
 
 Système Foundry VTT v14 de combat spatial inspiré de *Faster Than Light*.
 
-État actuel (phase 1): fiche de personnage (PV), **vaisseaux** et **salles**. Un vaisseau a une grille où l'on place ses salles; une salle peut donner un effet à ses voisines (par un côté, pas en diagonale). Voir `docs/superpowers/specs/` (conception) et `docs/superpowers/plans/` (plans par phase).
+État actuel (phases 1, 1b et 2): fiche de personnage (PV), **vaisseaux** et **salles**. Un vaisseau a une grille où l'on place ses salles; une salle peut donner un effet à ses voisines (par un côté, pas en diagonale). Phase 2: énergie par salle, armes avec recharge, tir au d100 sur une salle ciblée, panneau de combat (bouton « Combat » du vaisseau), fin de tour avec riposte des vaisseaux ennemis, vaisseaux prêts à l'emploi (MJ, dans le panneau). Voir `docs/superpowers/specs/` (conception) et `docs/superpowers/plans/` (plans par phase).
 
 ## Tests
 

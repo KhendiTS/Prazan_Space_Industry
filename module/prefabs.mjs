@@ -53,10 +53,14 @@ export async function createPrefab(key) {
       neighborEffect: r.neighbor ? { enabled: true, ...r.neighbor } : { enabled: false }
     }
   })));
-  const placements = items.map((item, i) => ({
-    id: foundry.utils.randomID(), roomId: item.id, x: prefab.rooms[i].at.x, y: prefab.rooms[i].at.y,
+  // createEmbeddedDocuments ne garantit pas l'ordre: on associe par nom
+  const placements = prefab.rooms.map((r) => {
+    const item = items.find((i) => i.name === r.name);
+    return {
+    id: foundry.utils.randomID(), roomId: item.id, x: r.at.x, y: r.at.y,
     rotation: 0, status: "ok", powered: true, cooldown: 0, hp: item.system.hp
-  }));
+    };
+  });
   await ship.update({ "system.placements": placements });
   return ship;
 }
