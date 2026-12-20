@@ -13,6 +13,9 @@ Faire jouer à la table, dans Foundry VTT v14, des combats de vaisseaux inspiré
 - Un vaisseau = grille de salles, placées par les joueurs hors combat, préfabriquées par le MJ pour les ennemis.
 - Voisinage: une salle peut donner un effet (ex. bouclier) à ses salles adjacentes.
 - Visée par salle, avec pannes et incendies.
+- Temps de recharge possible sur certaines tourelles (compté en tours d'équipe).
+- Jetons de joueurs qui se déplacent de salle en salle dans le vaisseau.
+- Abordage: des équipages ennemis peuvent entrer dans un vaisseau.
 - Quatre postes: Pilote, Artilleur(s), Ingénieur, Pilote de drone.
 - Tour par équipe.
 - Résolution au d100.
@@ -20,8 +23,7 @@ Faire jouer à la table, dans Foundry VTT v14, des combats de vaisseaux inspiré
 
 ## Non-objectifs (première version)
 
-- Pas de temps réel ni de temps de recharge à la FTL.
-- Pas d'abordage ni d'équipage individuel à déplacer de salle en salle.
+- Pas de temps réel à la FTL (le combat reste au tour par équipe).
 - Pas de boutique ni d'économie de ferraille.
 - Pas de campagne ni de carte de galaxie.
 
@@ -95,6 +97,9 @@ Test **sous le score**: on lance un d100, la réussite est un résultat inférie
 3. Pannes, incendies, ingénieur.
 4. Drone.
 5. Carte et jetons.
+6. Équipage en jetons dans le vaisseau et abordage (salles à rejoindre, déplacement, combat à bord).
+
+Les temps de recharge des tourelles sont inclus dans la phase 2.
 
 Chaque phase est livrable et testable séparément dans Foundry.
 
