@@ -14,16 +14,29 @@
   grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 6.5rem);
   padding: 4px; background: rgba(0, 0, 0, 0.35); border: 1px solid #6b5a3a; border-radius: 4px; }
 .ship-cell { background: rgba(255, 255, 255, 0.06); border: 1px dashed rgba(255, 255, 255, 0.18); }
-.ship-room { z-index: 1; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 4px;
-  background: #3b4a5c; border: 2px solid #8fb4d9; border-radius: 4px; color: #fff; font-size: 0.8rem; overflow: hidden; cursor: grab; }
-.ship-room.disabled { filter: grayscale(0.8); border-color: #c0562f; }
-.ship-room.status-feu { border-color: #ff7a1a; }
-.ship-room .room-name { font-weight: bold; }
-.ship-room .effect-badge { align-self: flex-start; background: #2e7d32; border-radius: 8px; padding: 0 6px; font-size: 0.7rem; }
-.ship-room .status-badge { align-self: flex-start; background: #c0562f; border-radius: 8px; padding: 0 6px; font-size: 0.7rem; }
-.ship-room .room-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
-.ship-room .room-actions select { height: 1.4rem; font-size: 0.7rem; max-width: 100%; }
-.ship-room .room-name { line-height: 1.1; }
+.ship-room-cell { z-index: 1; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 4px;
+  background: #3b4a5c; color: #fff; font-size: 0.8rem; overflow: visible; cursor: grab; margin: -1px; border: 0 solid #8fb4d9; }
+.ship-room-cell.b-top { border-top-width: 2px; border-top-left-radius: 4px; border-top-right-radius: 4px; }
+.ship-room-cell.b-bottom { border-bottom-width: 2px; }
+.ship-room-cell.b-left { border-left-width: 2px; }
+.ship-room-cell.b-right { border-right-width: 2px; }
+.ship-room-cell.disabled { filter: grayscale(0.8); border-color: #c0562f; }
+.ship-room-cell.status-feu { border-color: #ff7a1a; }
+.ship-room-cell .room-name { font-weight: bold; line-height: 1.1; }
+.ship-room-cell .effect-badge { align-self: flex-start; background: #2e7d32; border-radius: 8px; padding: 0 6px; font-size: 0.7rem; }
+.ship-room-cell .status-badge { align-self: flex-start; background: #c0562f; border-radius: 8px; padding: 0 6px; font-size: 0.7rem; }
+.ship-room-cell .room-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.ship-room-cell .room-actions select { height: 1.4rem; font-size: 0.7rem; max-width: 100%; }
+.ship-cell.void { background: transparent; border-color: transparent; }
+.ship-grid.editing .ship-cell { cursor: pointer; }
+.ship-grid.editing .ship-cell.void { background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.12); }
+.stat button { flex: 0 0 auto; width: auto; padding: 0 8px; }
+.stat button.active { background: rgba(240, 160, 50, 0.45); }
+.room-entry a { margin-left: 4px; }
+.shape-canvas { display: grid; grid-template-columns: repeat(var(--n), 2rem); gap: 2px; width: max-content; margin: 4px 0; }
+.shape-cell { width: 2rem; height: 2rem; border: 1px dashed rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.05); cursor: pointer; }
+.shape-cell.on { background: #3b4a5c; border: 2px solid #8fb4d9; }
+.prazan-sheet .hint { font-size: 0.75rem; opacity: 0.7; margin: 0; }
 .room-list { width: 11rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .room-list h3 { margin: 0; font-size: 1.1rem; border: none; }
 .room-entry { display: flex; align-items: center; gap: 0.4rem; padding: 3px 6px; border: 1px solid #6b5a3a; border-radius: 4px; cursor: pointer; }

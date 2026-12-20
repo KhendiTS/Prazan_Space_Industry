@@ -9,7 +9,6 @@
   "TYPES.Item.room": "Salle",
   "PRAZAN.Hull": "Coque",
   "PRAZAN.Grid": "Grille",
-  "PRAZAN.Size": "Taille (L × H)",
   "PRAZAN.HPRoom": "PV de la salle",
   "PRAZAN.Power": "Énergie consommée",
   "PRAZAN.RoleLabel": "Rôle",
@@ -40,5 +39,13 @@
   "PRAZAN.RemoveRoom": "Retirer de la grille",
   "PRAZAN.OpenRoom": "Ouvrir la salle",
   "PRAZAN.Gives": "Donne",
-  "PRAZAN.ReceivedFrom": "Reçoit de"
+  "PRAZAN.ReceivedFrom": "Reçoit de",
+  "PRAZAN.Shape": "Forme",
+  "PRAZAN.Cells": "cases",
+  "PRAZAN.ShapeHint": "Clique les cases pour dessiner la forme de la salle (L, T, ligne...).",
+  "PRAZAN.Rotate": "Tourner de 90°",
+  "PRAZAN.EditHull": "Créateur de coque",
+  "PRAZAN.EditHullDone": "Terminer la coque",
+  "PRAZAN.HullHint": "Clique une case de la grille pour l'ajouter ou la retirer de la coque. Les cases retirées ne peuvent pas recevoir de salle.",
+  "PRAZAN.HullOccupied": "Cette case est occupée par une salle: retire d'abord la salle."
 }
