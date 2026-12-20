@@ -38,6 +38,11 @@
     {{#if isGM}}<label>{{localize "PRAZAN.Deployed"}}</label><input type="checkbox" name="system.drone.deployed" {{#if system.drone.deployed}}checked{{/if}}>{{/if}}
     {{/if}}
   </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.Speed"}}</label>
+    <input type="number" name="system.speed" value="{{system.speed}}" min="0">
+    <label>{{localize "PRAZAN.Moved"}}</label><span>{{system.moved}}</span>
+  </div>
   {{#if editHull}}<p class="hint">{{localize "PRAZAN.HullHint"}}</p>{{/if}}
 
   <div class="ship-layout">

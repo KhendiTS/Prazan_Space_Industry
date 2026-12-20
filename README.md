@@ -2,7 +2,7 @@
 
 Système Foundry VTT v14 de combat spatial inspiré de *Faster Than Light*.
 
-État actuel (phases 1, 1b, 2 et 3): fiche de personnage (PV), **vaisseaux** et **salles**. Un vaisseau a une grille où l'on place ses salles; une salle peut donner un effet à ses voisines (par un côté, pas en diagonale). Phase 2: énergie par salle, armes avec recharge, tir au d100 sur une salle ciblée, panneau de combat (bouton « Combat » du vaisseau), fin de tour avec riposte des vaisseaux ennemis, vaisseaux prêts à l'emploi (MJ, dans le panneau). Phase 3: incendies (dégâts et propagation en fin de tour), réparation et extinction par l'ingénieur (2 actions par tour), bonus de -10 au jet. Voir `docs/superpowers/specs/` (conception) et `docs/superpowers/plans/` (plans par phase).
+État actuel (phases 1 à 5): fiche de personnage (PV), **vaisseaux** et **salles**. Un vaisseau a une grille où l'on place ses salles; une salle peut donner un effet à ses voisines (par un côté, pas en diagonale). Phase 2: énergie par salle, armes avec recharge, tir au d100 sur une salle ciblée, panneau de combat (bouton « Combat » du vaisseau), fin de tour avec riposte des vaisseaux ennemis, vaisseaux prêts à l'emploi (MJ, dans le panneau). Phase 3: incendies (dégâts et propagation en fin de tour), réparation et extinction par l'ingénieur (2 actions par tour), bonus de -10 au jet. Phase 4: drones (hangar, lancement, pilotage). Phase 5: jetons de vaisseaux sur la scène, portée des armes, déplacement limité par la vitesse et les moteurs. Voir `docs/superpowers/specs/` (conception) et `docs/superpowers/plans/` (plans par phase).
 
 ## Tests
 

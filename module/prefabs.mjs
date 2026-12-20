@@ -1,5 +1,7 @@
 const room = (name, role, at, extra = {}) => ({ name, role, at, ...extra });
-const gun = (name, at, damage, cooldown, accuracy = 0) => room(name, "weapon", at, { power: 1, weapon: { damage, accuracy, cooldown }, hp: 4 });
+const gun = (name, at, damage, cooldown, accuracy = 0, range = 6) => room(name, "weapon", at, { power: 1, weapon: { damage, accuracy, cooldown, range }, hp: 4 });
+
+const TOKEN_IMG = { player: "icons/svg/upgrade.svg", enemy: "icons/svg/downgrade.svg", drone: "icons/svg/target.svg" };
 
 /** Vaisseaux prêts à l'emploi (le MJ peut les créer puis les modifier). Cases de salle en [x, y]. */
 export const PREFABS = {
@@ -10,8 +12,8 @@ export const PREFABS = {
       room("Réacteur", "reactor", { x: 1, y: 1 }, { output: 6, hp: 5 }),
       room("Générateur de bouclier", "shield", { x: 2, y: 1 }, { power: 1, hp: 3, neighbor: { stat: "shield", value: 2 } }),
       room("Moteur", "engine", { x: 3, y: 1 }, { power: 1, evasion: 8, hp: 4 }),
-      gun("Canon laser", { x: 0, y: 1 }, 3, 0, 10),
-      gun("Missile lourd", { x: 4, y: 1 }, 6, 2),
+      gun("Canon laser", { x: 0, y: 1 }, 3, 0, 10, 8),
+      gun("Missile lourd", { x: 4, y: 1 }, 6, 2, 0, 12),
       room("Hangar à drone", "drone", { x: 5, y: 1 }, { power: 1, hp: 4 })
     ]
   },
@@ -19,7 +21,7 @@ export const PREFABS = {
     name: "Drone d'attaque", side: "player", evasion: 30, hull: 5, grid: { width: 2, height: 2 }, drone: true,
     rooms: [
       room("Noyau", "reactor", { x: 0, y: 0 }, { output: 2, hp: 2 }),
-      gun("Mitrailleuse légère", { x: 1, y: 0 }, 2, 0, 5)
+      gun("Mitrailleuse légère", { x: 1, y: 0 }, 2, 0, 5, 4)
     ]
   },
   fighter: {
@@ -28,7 +30,7 @@ export const PREFABS = {
       room("Cockpit", "bridge", { x: 1, y: 0 }, { hp: 3 }),
       room("Réacteur", "reactor", { x: 1, y: 1 }, { output: 3, hp: 3 }),
       room("Moteur", "engine", { x: 2, y: 1 }, { power: 1, evasion: 10, hp: 3 }),
-      gun("Mitrailleuse", { x: 0, y: 1 }, 2, 0)
+      gun("Mitrailleuse", { x: 0, y: 1 }, 2, 0, 0, 5)
     ]
   },
   cruiser: {
@@ -37,8 +39,8 @@ export const PREFABS = {
       room("Pont", "bridge", { x: 2, y: 0 }, { hp: 5 }),
       room("Réacteur", "reactor", { x: 2, y: 1 }, { output: 6, hp: 6 }),
       room("Générateur de bouclier", "shield", { x: 3, y: 1 }, { power: 1, hp: 4, neighbor: { stat: "shield", value: 2 } }),
-      gun("Canon avant", { x: 1, y: 1 }, 4, 1, 5),
-      gun("Canon arrière", { x: 4, y: 1 }, 3, 0),
+      gun("Canon avant", { x: 1, y: 1 }, 4, 1, 5, 9),
+      gun("Canon arrière", { x: 4, y: 1 }, 3, 0, 0, 6),
       room("Moteur", "engine", { x: 2, y: 2 }, { power: 1, evasion: 4, hp: 4 })
     ]
   }
@@ -49,7 +51,9 @@ export async function createPrefab(key, { carrierId = "" } = {}) {
   const prefab = PREFABS[key];
   if (!prefab) throw new Error(`Vaisseau prêt à l'emploi inconnu: ${key}`);
   const ship = await Actor.create({
-    name: prefab.name, type: "ship", ownership: { default: prefab.side === "enemy" ? 2 : 3 },
+    name: prefab.name, type: "ship", img: TOKEN_IMG[prefab.drone ? "drone" : prefab.side],
+    prototypeToken: { actorLink: true, displayName: 50, disposition: prefab.side === "enemy" ? -1 : 1, texture: { src: TOKEN_IMG[prefab.drone ? "drone" : prefab.side] } },
+    ownership: { default: prefab.side === "enemy" ? 2 : 3 },
     system: { side: prefab.side, evasion: prefab.evasion, drone: { isDrone: !!prefab.drone, carrier: prefab.drone ? carrierId : "", deployed: false }, hull: { value: prefab.hull, max: prefab.hull }, grid: prefab.grid }
   });
   const items = await ship.createEmbeddedDocuments("Item", prefab.rooms.map((r) => ({
@@ -57,7 +61,7 @@ export async function createPrefab(key, { carrierId = "" } = {}) {
     system: {
       role: r.role, hp: r.hp ?? 4, power: r.power ?? 0, output: r.output ?? 0, evasion: r.evasion ?? 0,
       shape: [{ x: 0, y: 0 }],
-      weapon: r.weapon ?? { damage: 3, accuracy: 0, cooldown: 0 },
+      weapon: r.weapon ?? { damage: 3, accuracy: 0, cooldown: 0, range: 6 },
       neighborEffect: r.neighbor ? { enabled: true, ...r.neighbor } : { enabled: false }
     }
   })));

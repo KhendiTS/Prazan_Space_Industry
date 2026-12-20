@@ -14,13 +14,15 @@
       <div class="stat"><label>{{localize "PRAZAN.Hull"}}</label><span>{{attacker.system.hull.value}} / {{attacker.system.hull.max}}</span>
         <label>{{localize "PRAZAN.Energy"}}</label><span>{{attackerView.energy.used}} / {{attackerView.energy.available}}</span>
         <label>{{localize "PRAZAN.EvasionTotal"}}</label><span>{{attackerView.evasion}}</span></div>
+      {{#if move}}<div class="stat"><label>{{localize "PRAZAN.MoveBudget"}}</label><span>{{move.used}} / {{move.budget}}</span>
+        {{#if distance}}<label>{{localize "PRAZAN.Distance"}}</label><span>{{distance}}</span>{{/if}}</div>{{/if}}
       <h4>{{localize "PRAZAN.Weapons"}}</h4>
       {{#each weapons}}
       <div class="weapon-row {{#unless active}}off{{/unless}}">
         <span class="weapon-name">{{name}}</span>
-        <span>{{weapon.damage}} dmg</span>
+        <span>{{weapon.damage}} dmg · {{localize "PRAZAN.Range"}} {{weapon.range}}</span>
         <span>{{#if cooldown}}⏳ {{cooldown}}{{else if active}}{{localize "PRAZAN.Ready"}}{{else}}{{localize "PRAZAN.Offline"}}{{/if}}</span>
-        <button type="button" data-action="fire" data-placement-id="{{id}}" {{#unless ready}}disabled{{/unless}}>
+        <button type="button" data-action="fire" data-placement-id="{{id}}" {{#unless ready}}disabled{{/unless}}{{#unless inRange}} disabled title="{{localize 'PRAZAN.OutOfRange'}}"{{/unless}}>
           <i class="fa-solid fa-crosshairs"></i> {{localize "PRAZAN.Fire"}}
         </button>
       </div>
@@ -52,6 +54,7 @@
       </div>
       {{/each}}
       {{#if isGM}}
+      <button type="button" data-action="placeTokens"><i class="fa-solid fa-map-pin"></i> {{localize "PRAZAN.PlaceAll"}}</button>
       <h4>{{localize "PRAZAN.Prefabs"}}</h4>
       <div class="stat">
         <select name="prefab">{{#each prefabs}}<option value="{{key}}">{{name}}</option>{{/each}}</select>

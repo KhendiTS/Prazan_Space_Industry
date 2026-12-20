@@ -107,5 +107,14 @@
   "PRAZAN.Recall": "Rappeler",
   "PRAZAN.NoHangar": "Il faut un hangar à drone actif sur un vaisseau intact.",
   "PRAZAN.Chat.Launch": "{carrier} lance {drone}",
-  "PRAZAN.Chat.Recall": "{carrier} rappelle {drone}"
+  "PRAZAN.Chat.Recall": "{carrier} rappelle {drone}",
+  "PRAZAN.Range": "Portée (cases)",
+  "PRAZAN.Speed": "Vitesse",
+  "PRAZAN.Moved": "Déplacé",
+  "PRAZAN.Distance": "Distance",
+  "PRAZAN.OutOfRange": "Hors de portée",
+  "PRAZAN.MoveBlocked": "Déplacement impossible: {used}/{budget} cases déjà utilisées.",
+  "PRAZAN.PlaceAll": "Placer les vaisseaux sur la carte",
+  "PRAZAN.NoScene": "Aucune scène active.",
+  "PRAZAN.MoveBudget": "Déplacement"
 }
