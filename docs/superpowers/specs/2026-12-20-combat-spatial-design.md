@@ -83,6 +83,13 @@ Test **sous le score**: on lance un d100, la réussite est un résultat inférie
 - Salle à 0 PV: panne. Un coup fort ou critique peut déclencher un incendie (jet de d100 sous une chance de base).
 - Réparation et extinction: test de l'ingénieur au d100, de même forme.
 
+### Équipage en jetons (décisions de Joris)
+
+- Chaque membre d'équipage a un jeton placé dans une salle de la grille et une **vitesse de déplacement** (nombre de cases par tour), affichée pour qu'il sache jusqu'où il peut aller.
+- **Position obligatoire**: l'artilleur doit être dans la salle de sa tourelle, le pilote dans le pont, l'ingénieur dans la salle qu'il répare (ou voisine, à confirmer) pour agir.
+- Abordage: des ennemis peuvent entrer dans le vaisseau par une salle d'accès et se déplacer avec les mêmes règles (phase 6).
+- Détails à fixer par le réalisateur: le déplacement coûte-t-il une action ou est-il gratuit (proposition de Claude: gratuit, limité par la vitesse), portée de l'ingénieur.
+
 ### Interfaces
 
 - **Éditeur de placement** (hors combat): grille avec glisser-déposer de salles sur la fiche du vaisseau.
