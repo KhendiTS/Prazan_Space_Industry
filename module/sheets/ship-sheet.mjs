@@ -22,7 +22,8 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       openRoom: ShipSheet.#onOpenRoom,
       toggleHullEdit: ShipSheet.#onToggleHullEdit,
       togglePower: ShipSheet.#onTogglePower,
-      openBattle: ShipSheet.#onOpenBattle
+      openBattle: ShipSheet.#onOpenBattle,
+      openShipMap: ShipSheet.#onOpenShipMap
     }
   };
 
@@ -210,6 +211,10 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static #onOpenBattle() {
     game.prazan.openBattle(this.document);
+  }
+
+  static #onOpenShipMap() {
+    game.prazan.openShipMap(this.document);
   }
 
   static #onToggleHullEdit() {

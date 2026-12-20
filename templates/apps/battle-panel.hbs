@@ -16,7 +16,7 @@
         <label>{{localize "PRAZAN.EvasionTotal"}}</label><span>{{attackerView.evasion}}</span></div>
       {{#if move}}<div class="stat"><label>{{localize "PRAZAN.MoveBudget"}}</label><span>{{move.used}} / {{move.budget}}</span>
         {{#if distance}}<label>{{localize "PRAZAN.Distance"}}</label><span>{{distance}}</span>{{/if}}</div>{{/if}}
-      <h4>{{localize "PRAZAN.Crew"}}</h4>
+      <h4>{{localize "PRAZAN.Crew"}} <button type="button" data-action="openShipMap" class="inline"><i class="fa-solid fa-people-group"></i> {{localize "PRAZAN.ShipMap"}}</button></h4>
       <p class="hint">{{#if crewInfo.aboard}}{{localize "PRAZAN.CrewAt"}} {{crewInfo.x}},{{crewInfo.y}} · {{localize "PRAZAN.MoveBudget"}} {{crewInfo.used}}/{{crewInfo.speed}}{{else}}{{localize "PRAZAN.CrewPlace"}}{{/if}}</p>
       <div class="ship-grid crew-grid" style="--cols: {{attackerView.cols}}; --rows: {{attackerView.rows}};">
         {{#each attackerView.cells}}{{#unless void}}<div class="ship-cell" data-action="moveCrew" data-x="{{x}}" data-y="{{y}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{else}}<div class="ship-cell void" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{/unless}}{{/each}}

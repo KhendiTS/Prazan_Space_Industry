@@ -21,6 +21,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       toggleDrone: BattlePanel.#onToggleDrone,
       moveCrew: BattlePanel.#onMoveCrew,
       crewToken: BattlePanel.#onCrewToken,
+      openShipMap: BattlePanel.#onOpenShipMap,
       board: BattlePanel.#onBoard,
       sendBoarder: BattlePanel.#onSendBoarder,
       placeTokens: BattlePanel.#onPlaceTokens,
@@ -132,6 +133,10 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       this.shooterId = target.dataset.actorId;
       this.render();
     }
+  }
+
+  static #onOpenShipMap() {
+    game.prazan.openShipMap(game.actors.get(this.attackerId));
   }
 
   static async #onBoard() {

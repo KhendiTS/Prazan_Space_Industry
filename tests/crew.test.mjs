@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { walkable, pathLength, stepToward, atPost, canBoard, entryCell, sabotage, BOARD_RANGE, SABOTAGE_DAMAGE } from "../module/logic/crew.mjs";
+import { reachableCells, POST_ICONS, walkable, pathLength, stepToward, atPost, canBoard, entryCell, sabotage, BOARD_RANGE, SABOTAGE_DAMAGE } from "../module/logic/crew.mjs";
 
 const grid = { width: 4, height: 3, hull: [] };
 const lShape = { width: 3, height: 2, hull: [[0, 0], [1, 0], [2, 0], [0, 1]] };
@@ -56,4 +56,17 @@ test("sabotage: 2 dégâts, la salle tombe en panne à 0 PV", () => {
   assert.deepEqual(sabotage({ hp: 4, status: "ok" }), { hp: 2, status: "ok" });
   assert.deepEqual(sabotage({ hp: 1, status: "ok" }), { hp: 0, status: "panne" });
   assert.deepEqual(sabotage({ hp: 0, status: "feu" }), { hp: 0, status: "feu" });
+});
+
+test("reachableCells: cases à au plus `budget` pas, sans la case de départ ni les cases occupées", () => {
+  const cells = reachableCells(grid, { x: 0, y: 0 }, 2).map((c) => `${c.x},${c.y}`).sort();
+  assert.deepEqual(cells, ["0,1", "0,2", "1,0", "1,1", "2,0"]);
+  assert.deepEqual(reachableCells(grid, { x: 0, y: 0 }, 0), []);
+  const blocked = reachableCells({ width: 3, height: 1, hull: [] }, { x: 0, y: 0 }, 3, [{ x: 1, y: 0 }]);
+  assert.deepEqual(blocked, []);
+  assert.deepEqual(reachableCells(lShape, { x: 0, y: 0 }, 9).map((c) => `${c.x},${c.y}`).sort(), ["0,1", "1,0", "2,0"]);
+});
+
+test("POST_ICONS: une icône par rôle de salle", () => {
+  for (const role of ["weapon", "shield", "engine", "reactor", "bridge", "workshop", "drone", "other"]) assert.ok(POST_ICONS[role]);
 });

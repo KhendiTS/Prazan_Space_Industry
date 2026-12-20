@@ -136,5 +136,11 @@
   "PRAZAN.TooFar": "La cible doit être à 1 case ou moins.",
   "PRAZAN.Chat.Board": "{name} passe de {from} à {to}",
   "PRAZAN.Chat.Repelled": "{name} est repoussé",
-  "PRAZAN.Chat.Sabotage": "{name} sabote {room} (reste {hp} PV)"
+  "PRAZAN.Chat.Sabotage": "{name} sabote {room} (reste {hp} PV)",
+  "PRAZAN.ShipMap": "Carte du vaisseau",
+  "PRAZAN.Pilot": "Pilote",
+  "PRAZAN.MapHint": "Glissez un jeton sur une case en surbrillance (ou cliquez le jeton puis la case) pour vous déplacer. Cliquez un abordeur rouge pour le repousser.",
+  "PRAZAN.MapEmbarkHint": "Pas à bord: glissez un personnage de la liste du bas sur une case pour embarquer.",
+  "PRAZAN.MapNewcomers": "Pas encore à bord",
+  "PRAZAN.PilotNone": "Aucun pilote au pont"
 }
