@@ -1,5 +1,6 @@
 import { canPlace, cellsOf, findNearestFit, pruneOrphans, rotateShape, toggleHullCell } from "../logic/grid.mjs";
-import { neighborEffects } from "../logic/adjacency.mjs";
+import { canPowerOn } from "../logic/power.mjs";
+import { buildShipView } from "./ship-view.mjs";
 import { ROOM_STATUSES } from "../data/ship.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -11,7 +12,7 @@ const copy = (pl) => ({ ...pl });
 export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["prazan", "ship"],
-    position: { width: 780, height: "auto" },
+    position: { width: 900, height: "auto" },
     form: { submitOnChange: true },
     actions: {
       selectRoom: ShipSheet.#onSelectRoom,
@@ -19,7 +20,9 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       rotatePlacement: ShipSheet.#onRotatePlacement,
       removePlacement: ShipSheet.#onRemovePlacement,
       openRoom: ShipSheet.#onOpenRoom,
-      toggleHullEdit: ShipSheet.#onToggleHullEdit
+      toggleHullEdit: ShipSheet.#onToggleHullEdit,
+      togglePower: ShipSheet.#onTogglePower,
+      openBattle: ShipSheet.#onOpenBattle
     }
   };
 
@@ -37,56 +40,19 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const actor = this.document;
-    const system = actor.system;
-    const defs = system.roomDefs();
-    const grid = system.gridDef();
-    const placements = system.placements.filter((pl) => defs[pl.roomId]).map(copy);
-    const effects = neighborEffects(placements, defs);
-    const label = (key) => game.i18n.localize(key);
-    const signed = (v) => `${v >= 0 ? "+" : ""}${v}`;
-    const placedIds = new Set(placements.map((pl) => pl.roomId));
-    const hull = grid.hull.length ? new Set(grid.hull.map(([x, y]) => `${x},${y}`)) : null;
-
+    const view = buildShipView(actor);
+    Object.assign(context, view);
     context.actor = actor;
-    context.system = system;
+    context.system = actor.system;
     context.isGM = game.user.isGM;
     context.editHull = this.#editHull;
-    context.cols = grid.width;
-    context.rows = grid.height;
-    context.cells = Array.from({ length: grid.width * grid.height }, (_, i) => {
-      const x = i % grid.width;
-      const y = Math.floor(i / grid.width);
-      return { x, y, col: x + 1, row: y + 1, void: hull ? !hull.has(`${x},${y}`) : false };
-    });
     context.unplaced = actor.items
-      .filter((i) => i.type === "room" && !placedIds.has(i.id))
+      .filter((i) => i.type === "room" && !view.placed.has(i.id))
       .map((i) => ({
         id: i.id, name: i.name, img: i.img, count: i.system.shape.length,
         selected: i.id === this.#selectedRoomId, rotation: this.#pendingRotation
       }));
-    context.rooms = placements.map((pl) => {
-      const item = actor.items.get(pl.roomId);
-      const cells = cellsOf(pl, defs[pl.roomId]);
-      const own = new Set(cells.map(([x, y]) => `${x},${y}`));
-      const received = effects[pl.id];
-      const given = item.system.neighborEffect.enabled
-        ? `${label("PRAZAN.Gives")}: ${label(`PRAZAN.Stat.${item.system.neighborEffect.stat}`)} ${signed(item.system.neighborEffect.value)}`
-        : "";
-      const sources = received.map((e) => actor.items.get(placements.find((p) => p.id === e.from).roomId)?.name).join(", ");
-      return {
-        id: pl.id, name: item.name, hp: pl.hp, maxHp: item.system.hp,
-        status: pl.status, statusLabel: label(`PRAZAN.Status.${pl.status}`), disabled: pl.status !== "ok",
-        statusOptions: ROOM_STATUSES.map((id) => ({ id, label: label(`PRAZAN.Status.${id}`), selected: id === pl.status })),
-        summary: received.map((e) => `${label(`PRAZAN.Stat.${e.stat}`)} ${signed(e.value)}`),
-        tooltip: [label(`PRAZAN.Role.${item.system.role}`), given, sources ? `${label("PRAZAN.ReceivedFrom")}: ${sources}` : ""].filter(Boolean).join(" · "),
-        cells: cells.map(([x, y], i) => ({
-          x, y, col: x + 1, row: y + 1, anchor: i === 0,
-          // bordure seulement sur les côtés qui ne touchent pas une autre case de la même salle
-          top: !own.has(`${x},${y - 1}`), bottom: !own.has(`${x},${y + 1}`),
-          left: !own.has(`${x - 1},${y}`), right: !own.has(`${x + 1},${y}`)
-        }))
-      };
-    });
+    context.statuses = ROOM_STATUSES.map((id) => ({ id, label: game.i18n.localize(`PRAZAN.Status.${id}`) }));
     return context;
   }
 
@@ -226,6 +192,23 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #onOpenRoom(event, target) {
     const pl = this.document.system.placements.find((p) => p.id === target.dataset.placementId);
     this.document.items.get(pl?.roomId)?.sheet.render(true);
+  }
+
+  static async #onTogglePower(event, target) {
+    const system = this.document.system;
+    const defs = system.roomDefs();
+    const placements = system.placements.map(copy);
+    const pl = placements.find((p) => p.id === target.dataset.placementId);
+    if (!pl) return;
+    if (!pl.powered && !canPowerOn(placements, defs, pl.id)) {
+      return ui.notifications.warn(game.i18n.localize("PRAZAN.NoPower"));
+    }
+    pl.powered = !pl.powered;
+    await this.document.update({ "system.placements": placements });
+  }
+
+  static #onOpenBattle() {
+    game.prazan.openBattle(this.document);
   }
 
   static #onToggleHullEdit() {

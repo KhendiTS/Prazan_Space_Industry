@@ -18,6 +18,23 @@
     <input type="number" name="system.power" value="{{system.power}}" min="0">
   </div>
   <div class="stat">
+    <label>{{localize "PRAZAN.Output"}}</label>
+    <input type="number" name="system.output" value="{{system.output}}" min="0">
+  </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.EvasionBonus"}}</label>
+    <input type="number" name="system.evasion" value="{{system.evasion}}" min="0">
+  </div>
+  <fieldset>
+    <legend>{{localize "PRAZAN.Weapon"}}</legend>
+    <div class="stat"><label>{{localize "PRAZAN.Damage"}}</label>
+      <input type="number" name="system.weapon.damage" value="{{system.weapon.damage}}" min="0"></div>
+    <div class="stat"><label>{{localize "PRAZAN.Accuracy"}}</label>
+      <input type="number" name="system.weapon.accuracy" value="{{system.weapon.accuracy}}"></div>
+    <div class="stat"><label>{{localize "PRAZAN.Cooldown"}}</label>
+      <input type="number" name="system.weapon.cooldown" value="{{system.weapon.cooldown}}" min="0"></div>
+  </fieldset>
+  <div class="stat">
     <label>{{localize "PRAZAN.RoleLabel"}}</label>
     <select name="system.role">
       {{#each roles}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}

@@ -1,0 +1,78 @@
+<section class="prazan-sheet battle-panel">
+  <div class="battle-bar">
+    <strong>{{localize "PRAZAN.Round"}} {{round}}</strong>
+    <label>{{localize "PRAZAN.Character"}}
+      <select name="shooter">{{#each shooters}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+    </label>
+    <span>{{localize "PRAZAN.Gunnery"}}: {{skill}} · {{localize "PRAZAN.Engineering"}}: {{engineering}}</span>
+    {{#if isGM}}<button type="button" data-action="endTurn"><i class="fa-solid fa-forward-step"></i> {{localize "PRAZAN.EndTurn"}}</button>{{/if}}
+  </div>
+
+  <div class="battle-columns">
+    <div class="battle-side">
+      <h3>{{attacker.name}}</h3>
+      <div class="stat"><label>{{localize "PRAZAN.Hull"}}</label><span>{{attacker.system.hull.value}} / {{attacker.system.hull.max}}</span>
+        <label>{{localize "PRAZAN.Energy"}}</label><span>{{attackerView.energy.used}} / {{attackerView.energy.available}}</span>
+        <label>{{localize "PRAZAN.EvasionTotal"}}</label><span>{{attackerView.evasion}}</span></div>
+      <h4>{{localize "PRAZAN.Weapons"}}</h4>
+      {{#each weapons}}
+      <div class="weapon-row {{#unless active}}off{{/unless}}">
+        <span class="weapon-name">{{name}}</span>
+        <span>{{weapon.damage}} dmg</span>
+        <span>{{#if cooldown}}⏳ {{cooldown}}{{else if active}}{{localize "PRAZAN.Ready"}}{{else}}{{localize "PRAZAN.Offline"}}{{/if}}</span>
+        <button type="button" data-action="fire" data-placement-id="{{id}}" {{#unless ready}}disabled{{/unless}}>
+          <i class="fa-solid fa-crosshairs"></i> {{localize "PRAZAN.Fire"}}
+        </button>
+      </div>
+      {{else}}<p class="hint">{{localize "PRAZAN.NoWeapons"}}</p>{{/each}}
+      <h4>{{localize "PRAZAN.Engineer"}} ({{localize "PRAZAN.EngineerActions"}} {{engineerLeft}}/{{engineerMax}})</h4>
+      <div class="stat">
+        <button type="button" data-action="engineer" data-kind="boostAim" {{#unless engineerLeft}}disabled{{/unless}} class="{{#if boost.aim}}active{{/if}}">{{localize "PRAZAN.BoostAim"}}</button>
+        <button type="button" data-action="engineer" data-kind="boostEvasion" {{#unless engineerLeft}}disabled{{/unless}} class="{{#if boost.evasion}}active{{/if}}">{{localize "PRAZAN.BoostEvasion"}}</button>
+      </div>
+      {{#each ownRooms}}
+      <div class="weapon-row {{#if active}}{{else}}off{{/if}}">
+        <span class="weapon-name">{{name}}</span>
+        <span>{{hp}}/{{maxHp}}</span>
+        <span>{{statusLabel}}</span>
+        {{#if canRepair}}<button type="button" data-action="engineer" data-kind="repair" data-placement-id="{{id}}" {{#unless ../engineerLeft}}disabled{{/unless}}><i class="fa-solid fa-wrench"></i></button>{{/if}}
+        {{#if onFire}}<button type="button" data-action="engineer" data-kind="extinguish" data-placement-id="{{id}}" {{#unless ../engineerLeft}}disabled{{/unless}}><i class="fa-solid fa-fire-extinguisher"></i></button>{{/if}}
+      </div>
+      {{/each}}
+      {{#if isGM}}
+      <h4>{{localize "PRAZAN.Prefabs"}}</h4>
+      <div class="stat">
+        <select name="prefab">{{#each prefabs}}<option value="{{key}}">{{name}}</option>{{/each}}</select>
+        <button type="button" data-action="createPrefab"><i class="fa-solid fa-plus"></i></button>
+      </div>
+      {{/if}}
+    </div>
+
+    <div class="battle-side">
+      <div class="stat">
+        <select name="target">{{#each targets}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{else}}<option>—</option>{{/each}}</select>
+      </div>
+      {{#if target}}
+      <div class="stat"><label>{{localize "PRAZAN.Hull"}}</label><span>{{targetHull}}</span>
+        <label>{{localize "PRAZAN.EvasionTotal"}}</label><span>{{targetView.evasion}}</span></div>
+      <div class="ship-grid target-grid" style="--cols: {{targetView.cols}}; --rows: {{targetView.rows}};">
+        {{#each targetView.cells}}<div class="ship-cell {{#if void}}void{{/if}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{/each}}
+        {{#each targetView.rooms}}
+        {{#each cells}}
+        <div class="ship-room-cell {{#if ../disabled}}inactive status-{{../status}}{{/if}} {{#if ../targeted}}targeted{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
+             data-action="targetRoom" data-placement-id="{{../id}}" data-tooltip="{{../tooltip}}" style="grid-column: {{col}}; grid-row: {{row}};">
+          {{#if anchor}}
+          <div class="room-name">{{../name}}</div>
+          <div class="room-hp">{{../hp}}/{{../maxHp}}</div>
+          {{#if ../shield}}<span class="effect-badge">{{localize "PRAZAN.Stat.shield"}} {{../shield}}</span>{{/if}}
+          {{#if ../disabled}}<span class="status-badge">{{../statusLabel}}</span>{{/if}}
+          {{/if}}
+        </div>
+        {{/each}}
+        {{/each}}
+      </div>
+      <p class="hint">{{#if targetRoom}}{{localize "PRAZAN.Targeting"}}: <strong>{{targetRoom.name}}</strong> — {{targetRoom.tooltip}}{{else}}{{localize "PRAZAN.PickTarget"}}{{/if}}</p>
+      {{/if}}
+    </div>
+  </div>
+</section>

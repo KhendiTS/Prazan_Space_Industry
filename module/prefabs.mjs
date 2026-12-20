@@ -1,0 +1,66 @@
+const room = (name, role, at, extra = {}) => ({ name, role, at, ...extra });
+const gun = (name, at, damage, cooldown, accuracy = 0) => room(name, "weapon", at, { power: 1, weapon: { damage, accuracy, cooldown }, hp: 4 });
+
+/** Vaisseaux prêts à l'emploi (le MJ peut les créer puis les modifier). Cases de salle en [x, y]. */
+export const PREFABS = {
+  starter: {
+    name: "Prazan I", side: "player", evasion: 10, hull: 20, grid: { width: 6, height: 4 },
+    rooms: [
+      room("Pont", "bridge", { x: 2, y: 0 }, { hp: 4 }),
+      room("Réacteur", "reactor", { x: 1, y: 1 }, { output: 6, hp: 5 }),
+      room("Générateur de bouclier", "shield", { x: 2, y: 1 }, { power: 1, hp: 3, neighbor: { stat: "shield", value: 2 } }),
+      room("Moteur", "engine", { x: 3, y: 1 }, { power: 1, evasion: 8, hp: 4 }),
+      gun("Canon laser", { x: 0, y: 1 }, 3, 0, 10),
+      gun("Missile lourd", { x: 4, y: 1 }, 6, 2)
+    ]
+  },
+  fighter: {
+    name: "Chasseur pirate", side: "enemy", evasion: 25, hull: 10, grid: { width: 4, height: 3 },
+    rooms: [
+      room("Cockpit", "bridge", { x: 1, y: 0 }, { hp: 3 }),
+      room("Réacteur", "reactor", { x: 1, y: 1 }, { output: 3, hp: 3 }),
+      room("Moteur", "engine", { x: 2, y: 1 }, { power: 1, evasion: 10, hp: 3 }),
+      gun("Mitrailleuse", { x: 0, y: 1 }, 2, 0)
+    ]
+  },
+  cruiser: {
+    name: "Croiseur pirate", side: "enemy", evasion: 5, hull: 25, grid: { width: 6, height: 4 },
+    rooms: [
+      room("Pont", "bridge", { x: 2, y: 0 }, { hp: 5 }),
+      room("Réacteur", "reactor", { x: 2, y: 1 }, { output: 6, hp: 6 }),
+      room("Générateur de bouclier", "shield", { x: 3, y: 1 }, { power: 1, hp: 4, neighbor: { stat: "shield", value: 2 } }),
+      gun("Canon avant", { x: 1, y: 1 }, 4, 1, 5),
+      gun("Canon arrière", { x: 4, y: 1 }, 3, 0),
+      room("Moteur", "engine", { x: 2, y: 2 }, { power: 1, evasion: 4, hp: 4 })
+    ]
+  }
+};
+
+/** Crée un acteur vaisseau, ses salles et leur placement. */
+export async function createPrefab(key) {
+  const prefab = PREFABS[key];
+  if (!prefab) throw new Error(`Vaisseau prêt à l'emploi inconnu: ${key}`);
+  const ship = await Actor.create({
+    name: prefab.name, type: "ship", ownership: { default: prefab.side === "enemy" ? 2 : 3 },
+    system: { side: prefab.side, evasion: prefab.evasion, hull: { value: prefab.hull, max: prefab.hull }, grid: prefab.grid }
+  });
+  const items = await ship.createEmbeddedDocuments("Item", prefab.rooms.map((r) => ({
+    name: r.name, type: "room",
+    system: {
+      role: r.role, hp: r.hp ?? 4, power: r.power ?? 0, output: r.output ?? 0, evasion: r.evasion ?? 0,
+      shape: [{ x: 0, y: 0 }],
+      weapon: r.weapon ?? { damage: 3, accuracy: 0, cooldown: 0 },
+      neighborEffect: r.neighbor ? { enabled: true, ...r.neighbor } : { enabled: false }
+    }
+  })));
+  // createEmbeddedDocuments ne garantit pas l'ordre: on associe par nom
+  const placements = prefab.rooms.map((r) => {
+    const item = items.find((i) => i.name === r.name);
+    return {
+    id: foundry.utils.randomID(), roomId: item.id, x: r.at.x, y: r.at.y,
+    rotation: 0, status: "ok", powered: true, cooldown: 0, hp: item.system.hp
+    };
+  });
+  await ship.update({ "system.placements": placements });
+  return ship;
+}

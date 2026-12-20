@@ -5,6 +5,7 @@
   "version": "0.0.1",
   "compatibility": { "minimum": "14", "verified": "14.371" },
   "authors": [{ "name": "KhendiTS" }],
+  "socket": true,
   "esmodules": ["module/prazan.mjs"],
   "styles": ["styles/prazan.css"],
   "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }, { "lang": "fr", "name": "Français", "path": "lang/fr.json" }],

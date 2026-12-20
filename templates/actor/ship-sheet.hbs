@@ -17,6 +17,18 @@
       <i class="fa-solid fa-pen-ruler"></i> {{#if editHull}}{{localize "PRAZAN.EditHullDone"}}{{else}}{{localize "PRAZAN.EditHull"}}{{/if}}
     </button>
   </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.Energy"}}</label>
+    <span class="energy {{#if (gt energy.used energy.available)}}over{{/if}}">{{energy.used}} / {{energy.available}}</span>
+    <label>{{localize "PRAZAN.EvasionTotal"}}</label>
+    <span>{{evasion}}</span>
+    <label>{{localize "PRAZAN.SideLabel"}}</label>
+    <select name="system.side">
+      <option value="player" {{#if (eq system.side "player")}}selected{{/if}}>{{localize "PRAZAN.Side.player"}}</option>
+      <option value="enemy" {{#if (eq system.side "enemy")}}selected{{/if}}>{{localize "PRAZAN.Side.enemy"}}</option>
+    </select>
+    <button type="button" data-action="openBattle"><i class="fa-solid fa-crosshairs"></i> {{localize "PRAZAN.Battle"}}</button>
+  </div>
   {{#if editHull}}<p class="hint">{{localize "PRAZAN.HullHint"}}</p>{{/if}}
 
   <div class="ship-layout">
@@ -24,12 +36,13 @@
       {{#each cells}}<div class="ship-cell {{#if void}}void{{/if}}" data-x="{{x}}" data-y="{{y}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{/each}}
       {{#each rooms}}
       {{#each cells}}
-      <div class="ship-room-cell {{#if ../disabled}}disabled status-{{../status}}{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
+      <div class="ship-room-cell {{#if ../disabled}}inactive status-{{../status}}{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
            draggable="true" data-room-drag data-placement-id="{{../id}}" data-tooltip="{{../tooltip}}"
            style="grid-column: {{col}}; grid-row: {{row}};">
         {{#if anchor}}
         <div class="room-name">{{../name}}</div>
         <div class="room-hp">{{../hp}}/{{../maxHp}}</div>
+        {{#if ../isWeapon}}<div class="weapon-line">{{../weapon.damage}} dmg · {{#if ../cooldown}}⏳{{../cooldown}}{{else}}{{localize "PRAZAN.Ready"}}{{/if}}</div>{{/if}}
         {{#each ../summary}}<span class="effect-badge">{{this}}</span>{{/each}}
         {{#if ../disabled}}<span class="status-badge">{{../statusLabel}}</span>{{/if}}
         <div class="room-actions">
@@ -38,6 +51,7 @@
             {{#each ../statusOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
           </select>
           {{/if}}
+          {{#if ../power}}<a data-action="togglePower" data-placement-id="{{../id}}" class="power {{#if ../powered}}on{{/if}}" data-tooltip="{{../power}}"><i class="fa-solid fa-bolt"></i></a>{{/if}}
           <a data-action="rotatePlacement" data-placement-id="{{../id}}" data-tooltip="{{localize 'PRAZAN.Rotate'}}"><i class="fa-solid fa-rotate-right"></i></a>
           <a data-action="openRoom" data-placement-id="{{../id}}" data-tooltip="{{localize 'PRAZAN.OpenRoom'}}"><i class="fa-solid fa-gear"></i></a>
           <a data-action="removePlacement" data-placement-id="{{../id}}" data-tooltip="{{localize 'PRAZAN.RemoveRoom'}}"><i class="fa-solid fa-xmark"></i></a>
