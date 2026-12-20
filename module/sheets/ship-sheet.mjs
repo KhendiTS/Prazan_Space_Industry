@@ -10,7 +10,7 @@ const DRAG_TYPE = "text/prazan-room";
 export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["prazan", "ship"],
-    position: { width: 640, height: "auto" },
+    position: { width: 780, height: "auto" },
     form: { submitOnChange: true },
     actions: {
       selectRoom: ShipSheet.#onSelectRoom,

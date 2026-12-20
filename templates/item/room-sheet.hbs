@@ -17,7 +17,7 @@
     <input type="number" name="system.power" value="{{system.power}}" min="0">
   </div>
   <div class="stat">
-    <label>{{localize "PRAZAN.Role"}}</label>
+    <label>{{localize "PRAZAN.RoleLabel"}}</label>
     <select name="system.role">
       {{#each roles}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
     </select>
@@ -29,7 +29,7 @@
       <input type="checkbox" name="system.neighborEffect.enabled" {{#if system.neighborEffect.enabled}}checked{{/if}}>
     </div>
     <div class="stat">
-      <label>{{localize "PRAZAN.Stat"}}</label>
+      <label>{{localize "PRAZAN.StatLabel"}}</label>
       <select name="system.neighborEffect.stat">
         {{#each stats}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
       </select>
