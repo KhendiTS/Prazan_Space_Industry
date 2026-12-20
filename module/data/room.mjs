@@ -15,6 +15,14 @@ export class RoomData extends foundry.abstract.TypeDataModel {
       }), { initial: () => [{ x: 0, y: 0 }] }),
       hp: new NumberField({ required: true, integer: true, min: 1, initial: 4 }),
       power: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+      // Énergie produite (réacteurs) et bonus d'évasion (moteurs) quand la salle est active.
+      output: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+      evasion: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+      weapon: new SchemaField({
+        damage: new NumberField({ required: true, integer: true, min: 0, initial: 3 }),
+        accuracy: new NumberField({ required: true, integer: true, initial: 0 }),
+        cooldown: new NumberField({ required: true, integer: true, min: 0, initial: 0 })
+      }),
       role: new StringField({ required: true, choices: ROOM_ROLES, initial: "other" }),
       neighborEffect: new SchemaField({
         enabled: new BooleanField({ initial: false }),

@@ -1,12 +1,14 @@
 import { canResize, pruneHull } from "../logic/grid.mjs";
 
-const { SchemaField, NumberField, StringField, ArrayField } = foundry.data.fields;
+const { SchemaField, NumberField, StringField, ArrayField, BooleanField } = foundry.data.fields;
 
 export const ROOM_STATUSES = ["ok", "panne", "feu"];
 
 export class ShipData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
+      side: new StringField({ required: true, choices: ["player", "enemy"], initial: "player" }),
+      evasion: new NumberField({ required: true, integer: true, min: 0, initial: 10 }),
       hull: new SchemaField({
         value: new NumberField({ required: true, integer: true, min: 0, initial: 20 }),
         max: new NumberField({ required: true, integer: true, min: 1, initial: 20 })
@@ -27,6 +29,8 @@ export class ShipData extends foundry.abstract.TypeDataModel {
         y: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
         rotation: new NumberField({ required: true, integer: true, choices: [0, 90, 180, 270], initial: 0 }),
         status: new StringField({ required: true, choices: ROOM_STATUSES, initial: "ok" }),
+        powered: new BooleanField({ initial: true }),
+        cooldown: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
         hp: new NumberField({ required: true, integer: true, min: 0, initial: 1 })
       }))
     };
@@ -39,6 +43,12 @@ export class ShipData extends foundry.abstract.TypeDataModel {
       const s = item.system;
       defs[item.id] = {
         shape: s.shape.map((c) => [c.x, c.y]),
+        power: s.power,
+        output: s.output,
+        evasion: s.evasion,
+        weapon: { damage: s.weapon.damage, accuracy: s.weapon.accuracy, cooldown: s.weapon.cooldown },
+        role: s.role,
+        hp: s.hp,
         neighborEffect: s.neighborEffect.enabled
           ? { stat: s.neighborEffect.stat, value: s.neighborEffect.value }
           : null

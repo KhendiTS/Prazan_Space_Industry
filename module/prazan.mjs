@@ -4,6 +4,9 @@ import { RoomData } from "./data/room.mjs";
 import { CharacterSheet } from "./sheets/character-sheet.mjs";
 import { ShipSheet, registerShipHooks } from "./sheets/ship-sheet.mjs";
 import { RoomSheet } from "./sheets/room-sheet.mjs";
+import { openBattle, refreshBattle } from "./apps/battle-panel.mjs";
+import { registerSocket, endTurn, resolveFire } from "./combat/actions.mjs";
+import { createPrefab } from "./prefabs.mjs";
 
 Hooks.once("init", () => {
   CONFIG.Actor.dataModels.character = CharacterData;
@@ -31,4 +34,14 @@ Hooks.once("init", () => {
   });
 
   registerShipHooks();
+
+  game.settings.register("prazan", "round", { scope: "world", config: false, type: Number, default: 1 });
+  game.prazan = { openBattle, endTurn, createPrefab, resolveFire };
 });
+
+Hooks.once("ready", () => registerSocket());
+
+// Tient le panneau de combat à jour quand un vaisseau, une salle ou le tour change.
+for (const hook of ["updateActor", "updateItem", "createActor", "deleteActor", "createItem", "deleteItem", "updateSetting"]) {
+  Hooks.on(hook, () => refreshBattle());
+}

@@ -44,3 +44,20 @@
 .room-entry img { width: 24px; height: 24px; border: none; }
 .room-entry small { margin-left: auto; opacity: 0.7; }
 .room-list .hint { font-size: 0.75rem; opacity: 0.7; margin: 0; }
+
+/* Combat */
+.energy.over { color: #ff6b4a; font-weight: bold; }
+.ship-room-cell .weapon-line { font-size: 0.7rem; opacity: 0.9; }
+.ship-room-cell .room-actions a.power { opacity: 0.5; }
+.ship-room-cell .room-actions a.power.on { opacity: 1; color: #ffd24a; }
+.battle-bar { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.battle-columns { display: flex; gap: 1rem; align-items: flex-start; }
+.battle-side { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.battle-side h3, .battle-side h4 { margin: 0; border: none; }
+.weapon-row { display: flex; align-items: center; gap: 0.6rem; padding: 3px 6px; border: 1px solid #6b5a3a; border-radius: 4px; }
+.weapon-row.off { opacity: 0.5; }
+.weapon-row .weapon-name { flex: 1; font-weight: bold; }
+.weapon-row button { width: auto; padding: 0 8px; }
+.target-grid { flex: none; grid-template-rows: repeat(var(--rows), 4.5rem); }
+.target-grid .ship-room-cell { cursor: crosshair; }
+.target-grid .ship-room-cell.targeted { background: #7a3b2e; box-shadow: inset 0 0 0 2px #ffb347; }

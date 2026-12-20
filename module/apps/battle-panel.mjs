@@ -1,0 +1,111 @@
+import { buildShipView } from "../sheets/ship-view.mjs";
+import { endTurn, getRound, requestFire, DEFAULT_SKILL } from "../combat/actions.mjs";
+import { PREFABS, createPrefab } from "../prefabs.mjs";
+
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+/** Panneau de combat: vaisseau du joueur, vaisseau cible (plan en lecture seule) et tirs. */
+export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "prazan-battle",
+    classes: ["prazan", "battle"],
+    window: { title: "PRAZAN.Battle", resizable: true },
+    position: { width: 860, height: "auto" },
+    actions: {
+      targetRoom: BattlePanel.#onTargetRoom,
+      fire: BattlePanel.#onFire,
+      endTurn: BattlePanel.#onEndTurn,
+      createPrefab: BattlePanel.#onCreatePrefab
+    }
+  };
+
+  static PARTS = {
+    body: { template: "systems/prazan/templates/apps/battle-panel.hbs" }
+  };
+
+  attackerId = null;
+  targetId = null;
+  targetPlacementId = null;
+  shooterId = null;
+
+  async _prepareContext(options) {
+    const attacker = game.actors.get(this.attackerId);
+    const others = game.actors.filter((a) => a.type === "ship" && a.id !== this.attackerId && a.testUserPermission(game.user, "OBSERVER"));
+    if (!others.some((a) => a.id === this.targetId)) {
+      this.targetId = others.find((a) => a.system.side !== attacker?.system.side)?.id ?? others[0]?.id ?? null;
+      this.targetPlacementId = null;
+    }
+    const target = game.actors.get(this.targetId);
+    const characters = game.actors.filter((a) => a.type === "character" && (game.user.isGM || a.isOwner));
+    if (!characters.some((a) => a.id === this.shooterId)) this.shooterId = game.user.character?.id ?? characters[0]?.id ?? null;
+
+    const attackerView = attacker ? buildShipView(attacker) : null;
+    const targetView = target ? buildShipView(target) : null;
+    if (targetView) {
+      for (const r of targetView.rooms) r.targeted = r.id === this.targetPlacementId;
+    }
+    const targetRoom = targetView?.rooms.find((r) => r.targeted);
+    return {
+      isGM: game.user.isGM,
+      round: getRound(),
+      attacker, attackerView,
+      weapons: attackerView?.rooms.filter((r) => r.isWeapon) ?? [],
+      targets: others.map((a) => ({ id: a.id, name: `${a.name} (${game.i18n.localize(`PRAZAN.Side.${a.system.side}`)})`, selected: a.id === this.targetId })),
+      target, targetView,
+      targetRoom,
+      targetHull: target ? `${target.system.hull.value} / ${target.system.hull.max}` : "",
+      shooters: characters.map((a) => ({ id: a.id, name: `${a.name} (${a.system.skills.gunnery})`, selected: a.id === this.shooterId })),
+      skill: game.actors.get(this.shooterId)?.system.skills.gunnery ?? DEFAULT_SKILL,
+      prefabs: Object.entries(PREFABS).map(([key, p]) => ({ key, name: `${p.name} (${game.i18n.localize(`PRAZAN.Side.${p.side}`)})` }))
+    };
+  }
+
+  _onRender(context, options) {
+    super._onRender?.(context, options);
+    this.element.querySelector("[name=target]")?.addEventListener("change", (ev) => {
+      this.targetId = ev.target.value;
+      this.targetPlacementId = null;
+      this.render();
+    });
+    this.element.querySelector("[name=shooter]")?.addEventListener("change", (ev) => {
+      this.shooterId = ev.target.value;
+      this.render();
+    });
+  }
+
+  static #onTargetRoom(event, target) {
+    this.targetPlacementId = target.dataset.placementId;
+    this.render();
+  }
+
+  static async #onFire(event, target) {
+    if (!this.targetPlacementId) return ui.notifications.warn(game.i18n.localize("PRAZAN.PickTarget"));
+    await requestFire({
+      attackerId: this.attackerId, placementId: target.dataset.placementId,
+      targetId: this.targetId, targetPlacementId: this.targetPlacementId, shooterId: this.shooterId
+    });
+  }
+
+  static async #onEndTurn() {
+    await endTurn();
+  }
+
+  static async #onCreatePrefab() {
+    const key = this.element.querySelector("[name=prefab]").value;
+    await createPrefab(key);
+  }
+}
+
+let panel = null;
+
+/** Ouvre le panneau de combat pour un vaisseau (un seul panneau à la fois). */
+export function openBattle(actor) {
+  panel ??= new BattlePanel();
+  panel.attackerId = actor.id;
+  panel.render({ force: true });
+  return panel;
+}
+
+export function refreshBattle() {
+  if (panel?.rendered) panel.render();
+}
