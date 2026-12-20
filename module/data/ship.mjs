@@ -9,6 +9,9 @@ export class ShipData extends foundry.abstract.TypeDataModel {
     return {
       side: new StringField({ required: true, choices: ["player", "enemy"], initial: "player" }),
       evasion: new NumberField({ required: true, integer: true, min: 0, initial: 10 }),
+      // Déplacement sur la carte: vitesse de base (cases par tour) et cases déjà parcourues ce tour.
+      speed: new NumberField({ required: true, integer: true, min: 0, initial: 4 }),
+      moved: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
       // Actions de l'ingénieur utilisées ce tour, et bonus accordés jusqu'à la fin du tour.
       actions: new SchemaField({ engineer: new NumberField({ required: true, integer: true, min: 0, initial: 0 }) }),
       // Un drone est un petit vaisseau indépendant lié à un porteur (acteur) et lancé depuis son hangar.
@@ -55,7 +58,7 @@ export class ShipData extends foundry.abstract.TypeDataModel {
         power: s.power,
         output: s.output,
         evasion: s.evasion,
-        weapon: { damage: s.weapon.damage, accuracy: s.weapon.accuracy, cooldown: s.weapon.cooldown },
+        weapon: { damage: s.weapon.damage, accuracy: s.weapon.accuracy, cooldown: s.weapon.cooldown, range: s.weapon.range },
         role: s.role,
         hp: s.hp,
         neighborEffect: s.neighborEffect.enabled

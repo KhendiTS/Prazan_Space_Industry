@@ -107,5 +107,14 @@
   "PRAZAN.Recall": "Recall",
   "PRAZAN.NoHangar": "An active drone bay on an intact ship is required.",
   "PRAZAN.Chat.Launch": "{carrier} launches {drone}",
-  "PRAZAN.Chat.Recall": "{carrier} recalls {drone}"
+  "PRAZAN.Chat.Recall": "{carrier} recalls {drone}",
+  "PRAZAN.Range": "Range (cells)",
+  "PRAZAN.Speed": "Speed",
+  "PRAZAN.Moved": "Moved",
+  "PRAZAN.Distance": "Distance",
+  "PRAZAN.OutOfRange": "Out of range",
+  "PRAZAN.MoveBlocked": "Cannot move: {used}/{budget} cells already used.",
+  "PRAZAN.PlaceAll": "Place ships on the map",
+  "PRAZAN.NoScene": "No active scene.",
+  "PRAZAN.MoveBudget": "Movement"
 }

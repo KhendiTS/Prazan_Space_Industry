@@ -1,6 +1,7 @@
 import { applyDamage, boostedRoll, burnTurn, damageOf, ENGINEER_ACTIONS, extinguish, fireChance, outcomeOf, repairRoom, shotScore } from "../logic/combat.mjs";
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { canToggleDrone, isTargetable } from "../logic/drone.mjs";
+import { distanceBetween, setDroneToken, weaponInRange } from "./map.mjs";
 
 const SOCKET = "system.prazan";
 const copy = (pl) => ({ ...pl });
@@ -22,6 +23,10 @@ export async function resolveFire({ attackerId, placementId, targetId, targetPla
   const weaponRoom = aView.rooms.find((r) => r.id === placementId);
   if (!weaponRoom?.ready) return null;
 
+  if (!weaponInRange(distanceBetween(attacker, target), weaponRoom.weapon.range)) {
+    ui.notifications.warn(t("PRAZAN.OutOfRange"));
+    return null;
+  }
   const tView = buildShipView(target);
   const targetRoom = tView.rooms.find((r) => r.id === targetPlacementId);
   if (!targetRoom) return null;
@@ -119,6 +124,7 @@ export async function resolveDrone({ shipId, droneId, deploy }) {
     return null;
   }
   await drone.update({ "system.drone.deployed": deploy });
+  await setDroneToken(drone, carrier, deploy);
   await ChatMessage.create({ content: t(deploy ? "PRAZAN.Chat.Launch" : "PRAZAN.Chat.Recall", { carrier: carrier.name, drone: drone.name }), speaker: { alias: carrier.name } });
   return true;
 }
@@ -167,7 +173,7 @@ export async function endTurn() {
     }
     const placements = burned.placements;
     placements.forEach((p) => { p.cooldown = Math.max(0, p.cooldown - 1); });
-    await ship.update({ "system.placements": placements, "system.actions.engineer": 0, "system.boost.aim": false, "system.boost.evasion": false });
+    await ship.update({ "system.placements": placements, "system.moved": 0, "system.actions.engineer": 0, "system.boost.aim": false, "system.boost.evasion": false });
   }
   const round = getRound() + 1;
   await game.settings.set("prazan", "round", round);

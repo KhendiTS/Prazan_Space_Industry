@@ -21,6 +21,7 @@ export class RoomData extends foundry.abstract.TypeDataModel {
       weapon: new SchemaField({
         damage: new NumberField({ required: true, integer: true, min: 0, initial: 3 }),
         accuracy: new NumberField({ required: true, integer: true, initial: 0 }),
+        range: new NumberField({ required: true, integer: true, min: 1, initial: 6 }),
         cooldown: new NumberField({ required: true, integer: true, min: 0, initial: 0 })
       }),
       role: new StringField({ required: true, choices: ROOM_ROLES, initial: "other" }),

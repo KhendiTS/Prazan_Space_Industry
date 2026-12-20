@@ -1,6 +1,7 @@
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { endTurn, getRound, requestDrone, requestEngineer, requestFire, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
 import { ENGINEER_ACTIONS } from "../logic/combat.mjs";
+import { budgetOf, distanceBetween, placeAllTokens, weaponInRange } from "../combat/map.mjs";
 import { PREFABS, createPrefab } from "../prefabs.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
@@ -17,6 +18,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       fire: BattlePanel.#onFire,
       engineer: BattlePanel.#onEngineer,
       toggleDrone: BattlePanel.#onToggleDrone,
+      placeTokens: BattlePanel.#onPlaceTokens,
       pilotDrone: BattlePanel.#onPilotDrone,
       endTurn: BattlePanel.#onEndTurn,
       createPrefab: BattlePanel.#onCreatePrefab
@@ -43,6 +45,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     const characters = game.actors.filter((a) => a.type === "character" && (game.user.isGM || a.isOwner));
     if (!characters.some((a) => a.id === this.shooterId)) this.shooterId = game.user.character?.id ?? characters[0]?.id ?? null;
 
+    const distance = attacker && target ? distanceBetween(attacker, target) : null;
     const attackerView = attacker ? buildShipView(attacker) : null;
     const targetView = target ? buildShipView(target) : null;
     if (targetView) {
@@ -53,7 +56,9 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       isGM: game.user.isGM,
       round: getRound(),
       attacker, attackerView,
-      weapons: attackerView?.rooms.filter((r) => r.isWeapon) ?? [],
+      distance,
+      move: attacker ? { used: attacker.system.moved, budget: budgetOf(attacker) } : null,
+      weapons: (attackerView?.rooms.filter((r) => r.isWeapon) ?? []).map((r) => ({ ...r, inRange: weaponInRange(distance, r.weapon.range) })),
       targets: others.map((a) => ({ id: a.id, name: `${a.name} (${game.i18n.localize(`PRAZAN.Side.${a.system.side}`)})`, selected: a.id === this.targetId })),
       target, targetView,
       targetRoom,
@@ -99,6 +104,10 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       attackerId: this.attackerId, placementId: target.dataset.placementId,
       targetId: this.targetId, targetPlacementId: this.targetPlacementId, shooterId: this.shooterId
     });
+  }
+
+  static async #onPlaceTokens() {
+    await placeAllTokens();
   }
 
   static async #onToggleDrone(event, target) {
