@@ -76,7 +76,7 @@ Deux salles sont voisines si elles partagent un côté de case (pas de diagonale
 Test **sous le score**: on lance un d100, la réussite est un résultat inférieur ou égal au score.
 
 - Score de tir = compétence de l'artilleur + bonus de la tourelle − évasion de la cible (moteur et pilote).
-- Résultat ≤ 5: coup critique (dégâts majorés et chance accrue de panne ou d'incendie). Résultat ≥ 96: échec critique (la tourelle s'enraye). Ces seuils sont réglables.
+- Résultat de 1 à 10: réussite critique (dégâts majorés et chance accrue de panne ou d'incendie). Résultat de 90 à 100: échec critique (la tourelle s'enraye). Ces seuils (choisis par Joris) sont réglables.
 - Touche: les boucliers de la salle visée absorbent d'abord, puis la salle perd des PV.
 - Salle à 0 PV: panne. Un coup fort ou critique peut déclencher un incendie (jet de d100 sous une chance de base).
 - Réparation et extinction: test de l'ingénieur au d100, de même forme.
@@ -108,6 +108,6 @@ Chaque phase est livrable et testable séparément dans Foundry.
 ## Choix de Claude à confirmer
 
 - Voisinage par côté uniquement, sans diagonale.
-- Résolution au d100 sous le score, avec critiques à 5 et 96.
+- Résolution au d100 sous le score (critiques fixés par Joris: réussite 1-10, échec 90-100).
 - Le plan du vaisseau est une fenêtre partagée; chaque joueur voit les actions de son poste.
 - Les phases sont livrées dans l'ordre ci-dessus; la carte vient en dernier.
