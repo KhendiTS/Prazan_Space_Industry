@@ -1,4 +1,6 @@
-const { SchemaField, NumberField, StringField, BooleanField } = foundry.data.fields;
+import { rectShape } from "../logic/grid.mjs";
+
+const { SchemaField, NumberField, StringField, BooleanField, ArrayField } = foundry.data.fields;
 
 export const ROOM_ROLES = ["weapon", "shield", "engine", "reactor", "bridge", "workshop", "drone", "other"];
 export const NEIGHBOR_STATS = ["shield", "evasion", "repair"];
@@ -6,8 +8,11 @@ export const NEIGHBOR_STATS = ["shield", "evasion", "repair"];
 export class RoomData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      width: new NumberField({ required: true, integer: true, min: 1, initial: 1 }),
-      height: new NumberField({ required: true, integer: true, min: 1, initial: 1 }),
+      // Cases de la salle, relatives à son coin supérieur gauche (voir normalizeShape).
+      shape: new ArrayField(new SchemaField({
+        x: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+        y: new NumberField({ required: true, integer: true, min: 0, initial: 0 })
+      }), { initial: () => [{ x: 0, y: 0 }] }),
       hp: new NumberField({ required: true, integer: true, min: 1, initial: 4 }),
       power: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
       role: new StringField({ required: true, choices: ROOM_ROLES, initial: "other" }),
@@ -17,5 +22,15 @@ export class RoomData extends foundry.abstract.TypeDataModel {
         value: new NumberField({ required: true, integer: true, initial: 1 })
       })
     };
+  }
+
+  /** Phase 1: les salles avaient `width` et `height`; on les convertit en liste de cases. */
+  static migrateData(source) {
+    if (!source.shape && (source.width || source.height)) {
+      source.shape = rectShape(source.width ?? 1, source.height ?? 1).map(([x, y]) => ({ x, y }));
+    }
+    delete source.width;
+    delete source.height;
+    return super.migrateData(source);
   }
 }

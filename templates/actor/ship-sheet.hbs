@@ -13,28 +13,38 @@
     <input type="number" name="system.grid.width" value="{{system.grid.width}}" min="1">
     <span>×</span>
     <input type="number" name="system.grid.height" value="{{system.grid.height}}" min="1">
+    <button type="button" data-action="toggleHullEdit" class="{{#if editHull}}active{{/if}}">
+      <i class="fa-solid fa-pen-ruler"></i> {{#if editHull}}{{localize "PRAZAN.EditHullDone"}}{{else}}{{localize "PRAZAN.EditHull"}}{{/if}}
+    </button>
   </div>
+  {{#if editHull}}<p class="hint">{{localize "PRAZAN.HullHint"}}</p>{{/if}}
 
   <div class="ship-layout">
-    <div class="ship-grid" style="--cols: {{cols}}; --rows: {{rows}};">
-      {{#each cells}}<div class="ship-cell" data-x="{{x}}" data-y="{{y}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{/each}}
+    <div class="ship-grid {{#if editHull}}editing{{/if}}" style="--cols: {{cols}}; --rows: {{rows}};">
+      {{#each cells}}<div class="ship-cell {{#if void}}void{{/if}}" data-x="{{x}}" data-y="{{y}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{/each}}
       {{#each rooms}}
-      <div class="ship-room {{#if disabled}}disabled status-{{status}}{{/if}}" draggable="true" data-room-drag data-placement-id="{{id}}"
-           data-tooltip="{{tooltip}}" style="grid-column: {{col}} / span {{w}}; grid-row: {{row}} / span {{h}};">
-        <div class="room-name">{{name}}</div>
-        <div class="room-hp">{{hp}}/{{maxHp}}</div>
-        {{#each summary}}<span class="effect-badge">{{this}}</span>{{/each}}
-        {{#if disabled}}<span class="status-badge">{{statusLabel}}</span>{{/if}}
+      {{#each cells}}
+      <div class="ship-room-cell {{#if ../disabled}}disabled status-{{../status}}{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
+           draggable="true" data-room-drag data-placement-id="{{../id}}" data-tooltip="{{../tooltip}}"
+           style="grid-column: {{col}}; grid-row: {{row}};">
+        {{#if anchor}}
+        <div class="room-name">{{../name}}</div>
+        <div class="room-hp">{{../hp}}/{{../maxHp}}</div>
+        {{#each ../summary}}<span class="effect-badge">{{this}}</span>{{/each}}
+        {{#if ../disabled}}<span class="status-badge">{{../statusLabel}}</span>{{/if}}
         <div class="room-actions">
-          {{#if ../isGM}}
-          <select data-status-for="{{id}}">
-            {{#each statusOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          {{#if @root.isGM}}
+          <select data-status-for="{{../id}}">
+            {{#each ../statusOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
           </select>
           {{/if}}
-          <a data-action="openRoom" data-placement-id="{{id}}" data-tooltip="{{localize 'PRAZAN.OpenRoom'}}"><i class="fa-solid fa-gear"></i></a>
-          <a data-action="removePlacement" data-placement-id="{{id}}" data-tooltip="{{localize 'PRAZAN.RemoveRoom'}}"><i class="fa-solid fa-xmark"></i></a>
+          <a data-action="rotatePlacement" data-placement-id="{{../id}}" data-tooltip="{{localize 'PRAZAN.Rotate'}}"><i class="fa-solid fa-rotate-right"></i></a>
+          <a data-action="openRoom" data-placement-id="{{../id}}" data-tooltip="{{localize 'PRAZAN.OpenRoom'}}"><i class="fa-solid fa-gear"></i></a>
+          <a data-action="removePlacement" data-placement-id="{{../id}}" data-tooltip="{{localize 'PRAZAN.RemoveRoom'}}"><i class="fa-solid fa-xmark"></i></a>
         </div>
+        {{/if}}
       </div>
+      {{/each}}
       {{/each}}
     </div>
 
@@ -42,7 +52,8 @@
       <h3>{{localize "PRAZAN.Rooms"}}</h3>
       {{#each unplaced}}
       <div class="room-entry {{#if selected}}selected{{/if}}" draggable="true" data-room-drag data-room-id="{{id}}" data-action="selectRoom">
-        <img src="{{img}}" alt=""><span>{{name}}</span><small>{{size}}</small>
+        <img src="{{img}}" alt=""><span>{{name}}</span><small>{{count}}</small>
+        {{#if selected}}<a data-action="rotatePending" data-tooltip="{{localize 'PRAZAN.Rotate'}}"><i class="fa-solid fa-rotate-right"></i> {{rotation}}°</a>{{/if}}
       </div>
       {{else}}
       <p class="hint">{{localize "PRAZAN.NoRooms"}}</p>

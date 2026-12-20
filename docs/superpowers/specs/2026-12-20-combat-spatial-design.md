@@ -16,6 +16,8 @@ Faire jouer à la table, dans Foundry VTT v14, des combats de vaisseaux inspiré
 - Temps de recharge possible sur certaines tourelles (compté en tours d'équipe).
 - Jetons de joueurs qui se déplacent de salle en salle dans le vaisseau.
 - Abordage: des équipages ennemis peuvent entrer dans un vaisseau.
+- Salles de formes libres (L, T, ligne...) et coques de vaisseau non rectangulaires (ailes, excroissances, trous), avec un créateur de vaisseau (éditeur de forme).
+- Rotation des salles par pas de 90° à la pose.
 - Quatre postes: Pilote, Artilleur(s), Ingénieur, Pilote de drone.
 - Tour par équipe.
 - Résolution au d100.
@@ -55,6 +57,14 @@ Faire jouer à la table, dans Foundry VTT v14, des combats de vaisseaux inspiré
 - **Acteur `ship`** (vaisseau, aussi utilisé pour le drone avec une petite grille): PV de coque, énergie produite, grille (largeur, hauteur), liste de placements `{ salleId, x, y }`, état de chaque salle (`ok`, `panne`, `feu`, PV de salle).
 - **Item `room`** (type de salle): taille en cases, PV, consommation d'énergie, rôle (arme, bouclier, moteur, réacteur, pont, atelier, hangar à drone, etc.), et **règle de voisinage** (effet donné aux salles adjacentes, valeur, condition).
 - **Acteur `character`** (existant): reçoit un **poste** (pilote, artilleur, ingénieur, pilote de drone), le vaisseau auquel il est assigné, et ses compétences de poste.
+
+### Formes libres et créateur de vaisseau (phase 1b, demande de Joris)
+
+- Une **salle** n'est plus un rectangle `width × height` mais une liste de cases `shape: [[dx, dy], ...]`, relatives à son coin supérieur gauche (le rectangle devient un cas particulier). Un éditeur dans la fiche de salle permet de cliquer les cases.
+- Un **placement** gagne une rotation `rotation: 0 | 90 | 180 | 270`; les cases occupées sont celles de la forme tournée. Un bouton ou une touche tourne la salle avant et pendant la pose.
+- La **coque** devient un masque: la grille garde une taille (largeur × hauteur) mais seules les cases `hull.cells` sont utilisables. Un éditeur (créateur de vaisseau) permet de dessiner la forme en cliquant les cases.
+- Les règles de pose (dans la coque, sans chevauchement) et de voisinage (par un côté) ne changent pas: elles raisonnent sur des ensembles de cases.
+- Migration: les vaisseaux et salles de la phase 1 sont convertis (rectangle vers liste de cases, coque pleine, rotation 0).
 
 ### Voisinage
 
@@ -99,7 +109,8 @@ Test **sous le score**: on lance un d100, la réussite est un résultat inférie
 
 ### Phases
 
-1. Vaisseau, salles, grille, voisinage, éditeur de placement.
+1. Vaisseau, salles, grille, voisinage, éditeur de placement. **Faite.**
+1b. Formes libres des salles, rotation, coques non rectangulaires, éditeurs de forme (créateur de vaisseau). Avant la phase 2.
 2. Combat de base: tour d'équipe, énergie, tourelles, visée, dégâts et boucliers; ennemis préfabriqués du MJ.
 3. Pannes, incendies, ingénieur.
 4. Drone.
