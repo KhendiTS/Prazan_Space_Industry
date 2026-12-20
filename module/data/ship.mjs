@@ -1,4 +1,4 @@
-import { canResize } from "../logic/grid.mjs";
+import { canResize, pruneHull } from "../logic/grid.mjs";
 
 const { SchemaField, NumberField, StringField, ArrayField } = foundry.data.fields;
 
@@ -13,13 +13,19 @@ export class ShipData extends foundry.abstract.TypeDataModel {
       }),
       grid: new SchemaField({
         width: new NumberField({ required: true, integer: true, min: 1, initial: 6 }),
-        height: new NumberField({ required: true, integer: true, min: 1, initial: 4 })
+        height: new NumberField({ required: true, integer: true, min: 1, initial: 4 }),
+        // Cases utilisables de la coque; vide = rectangle plein.
+        hull: new ArrayField(new SchemaField({
+          x: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+          y: new NumberField({ required: true, integer: true, min: 0, initial: 0 })
+        }))
       }),
       placements: new ArrayField(new SchemaField({
         id: new StringField({ required: true }),
         roomId: new StringField({ required: true }),
         x: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
         y: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+        rotation: new NumberField({ required: true, integer: true, choices: [0, 90, 180, 270], initial: 0 }),
         status: new StringField({ required: true, choices: ROOM_STATUSES, initial: "ok" }),
         hp: new NumberField({ required: true, integer: true, min: 0, initial: 1 })
       }))
@@ -32,8 +38,7 @@ export class ShipData extends foundry.abstract.TypeDataModel {
     for (const item of this.parent.items.filter((i) => i.type === "room")) {
       const s = item.system;
       defs[item.id] = {
-        width: s.width,
-        height: s.height,
+        shape: s.shape.map((c) => [c.x, c.y]),
         neighborEffect: s.neighborEffect.enabled
           ? { stat: s.neighborEffect.stat, value: s.neighborEffect.value }
           : null
@@ -42,14 +47,22 @@ export class ShipData extends foundry.abstract.TypeDataModel {
     return defs;
   }
 
+  /** Grille courante sous forme simple, avec la coque en paires [x, y]. */
+  gridDef() {
+    return { width: this.grid.width, height: this.grid.height, hull: this.grid.hull.map((c) => [c.x, c.y]) };
+  }
+
   async _preUpdate(changes, options, user) {
     const grid = changes.system?.grid;
-    if (!grid) return;
-    const next = { width: grid.width ?? this.grid.width, height: grid.height ?? this.grid.height };
-    const placed = this.placements.filter((pl) => this.roomDefs()[pl.roomId]);
-    if (!canResize(next, placed, this.roomDefs())) {
+    if (!grid || (grid.width === undefined && grid.height === undefined)) return;
+    const defs = this.roomDefs();
+    const next = { ...this.gridDef(), width: grid.width ?? this.grid.width, height: grid.height ?? this.grid.height };
+    const placed = this.placements.filter((pl) => defs[pl.roomId]);
+    if (!canResize(next, placed, defs)) {
       ui.notifications.warn(game.i18n.localize("PRAZAN.ResizeBlocked"));
       return false;
     }
+    // Retire de la coque les cases qui sortent de la nouvelle grille.
+    if (next.hull.length) changes.system.grid.hull = pruneHull(next).map(([x, y]) => ({ x, y }));
   }
 }

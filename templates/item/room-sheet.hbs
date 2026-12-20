@@ -2,11 +2,12 @@
   <header>
     <input type="text" name="name" value="{{item.name}}" placeholder="{{localize 'PRAZAN.Name'}}">
   </header>
-  <div class="stat">
-    <label>{{localize "PRAZAN.Size"}}</label>
-    <input type="number" name="system.width" value="{{system.width}}" min="1">
-    <span>×</span>
-    <input type="number" name="system.height" value="{{system.height}}" min="1">
+  <div class="shape-editor">
+    <label>{{localize "PRAZAN.Shape"}} <small>({{shapeCount}} {{localize "PRAZAN.Cells"}})</small></label>
+    <div class="shape-canvas" style="--n: {{canvas}};">
+      {{#each shapeCells}}<div class="shape-cell {{#if on}}on{{/if}}" data-action="toggleShapeCell" data-x="{{x}}" data-y="{{y}}"></div>{{/each}}
+    </div>
+    <p class="hint">{{localize "PRAZAN.ShapeHint"}}</p>
   </div>
   <div class="stat">
     <label>{{localize "PRAZAN.HPRoom"}}</label>
