@@ -1,0 +1,5 @@
+.prazan-sheet { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.5rem; }
+.prazan-sheet header input { width: 100%; font-size: 1.5rem; }
+.prazan-sheet .stat { display: flex; align-items: center; gap: 0.5rem; }
+.prazan-sheet .stat label { font-weight: bold; flex: 1; }
+.prazan-sheet .stat input { width: 4rem; text-align: center; }

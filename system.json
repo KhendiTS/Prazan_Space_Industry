@@ -1,0 +1,13 @@
+{
+  "id": "prazan",
+  "title": "Prazan Space Industry",
+  "description": "Système de combat spatial inspiré de Faster Than Light.",
+  "version": "0.0.1",
+  "compatibility": { "minimum": "14", "verified": "14.371" },
+  "authors": [{ "name": "KhendiTS" }],
+  "esmodules": ["module/prazan.mjs"],
+  "styles": ["styles/prazan.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }, { "lang": "fr", "name": "Français", "path": "lang/fr.json" }],
+  "documentTypes": { "Actor": { "character": {} } },
+  "primaryTokenAttribute": "hp"
+}
