@@ -29,6 +29,15 @@
     </select>
     <button type="button" data-action="openBattle"><i class="fa-solid fa-crosshairs"></i> {{localize "PRAZAN.Battle"}}</button>
   </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.Drone"}}</label>
+    <input type="checkbox" name="system.drone.isDrone" {{#if system.drone.isDrone}}checked{{/if}}>
+    {{#if system.drone.isDrone}}
+    <label>{{localize "PRAZAN.Carrier"}}</label>
+    <select name="system.drone.carrier"><option value="">—</option>{{#each carriers}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+    {{#if isGM}}<label>{{localize "PRAZAN.Deployed"}}</label><input type="checkbox" name="system.drone.deployed" {{#if system.drone.deployed}}checked{{/if}}>{{/if}}
+    {{/if}}
+  </div>
   {{#if editHull}}<p class="hint">{{localize "PRAZAN.HullHint"}}</p>{{/if}}
 
   <div class="ship-layout">

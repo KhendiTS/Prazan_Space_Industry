@@ -52,6 +52,7 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         id: i.id, name: i.name, img: i.img, count: i.system.shape.length,
         selected: i.id === this.#selectedRoomId, rotation: this.#pendingRotation
       }));
+    context.carriers = game.actors.filter((a) => a.type === "ship" && !a.system.drone.isDrone && a.id !== actor.id).map((a) => ({ id: a.id, name: a.name, selected: a.id === actor.system.drone.carrier }));
     context.statuses = ROOM_STATUSES.map((id) => ({ id, label: game.i18n.localize(`PRAZAN.Status.${id}`) }));
     return context;
   }

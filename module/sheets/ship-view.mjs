@@ -32,7 +32,7 @@ export function buildShipView(actor) {
     const sources = received.map((e) => actor.items.get(placements.find((p) => p.id === e.from).roomId)?.name).join(", ");
     const active = isActive(pl, def);
     return {
-      id: pl.id, name: item.name, hp: pl.hp, maxHp: item.system.hp,
+      id: pl.id, name: item.name, role: item.system.role, hp: pl.hp, maxHp: item.system.hp,
       status: pl.status, statusLabel: label(`PRAZAN.Status.${pl.status}`),
       active, disabled: !active, powered: pl.powered, power: def.power,
       canToggle: def.power > 0 && pl.status === "ok" && (pl.powered || canPowerOn(placements, defs, pl.id)),

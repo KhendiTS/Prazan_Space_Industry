@@ -11,6 +11,12 @@ export class ShipData extends foundry.abstract.TypeDataModel {
       evasion: new NumberField({ required: true, integer: true, min: 0, initial: 10 }),
       // Actions de l'ingénieur utilisées ce tour, et bonus accordés jusqu'à la fin du tour.
       actions: new SchemaField({ engineer: new NumberField({ required: true, integer: true, min: 0, initial: 0 }) }),
+      // Un drone est un petit vaisseau indépendant lié à un porteur (acteur) et lancé depuis son hangar.
+      drone: new SchemaField({
+        isDrone: new BooleanField({ initial: false }),
+        carrier: new StringField({ required: true, blank: true, initial: "" }),
+        deployed: new BooleanField({ initial: false })
+      }),
       boost: new SchemaField({ aim: new BooleanField({ initial: false }), evasion: new BooleanField({ initial: false }) }),
       hull: new SchemaField({
         value: new NumberField({ required: true, integer: true, min: 0, initial: 20 }),

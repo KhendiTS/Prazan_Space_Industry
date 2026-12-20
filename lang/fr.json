@@ -97,5 +97,15 @@
   "PRAZAN.Chat.Boost.evasion": "{name}: évasion +5 jusqu'à la fin du tour",
   "PRAZAN.Chat.Burn": "{room} brûle (reste {hp} PV)",
   "PRAZAN.Chat.BurnedOut": "{room} est consumée: en panne",
-  "PRAZAN.Chat.Spread": "le feu gagne {room}"
+  "PRAZAN.Chat.Spread": "le feu gagne {room}",
+  "PRAZAN.Drone": "Drone",
+  "PRAZAN.Drones": "Drones",
+  "PRAZAN.Carrier": "Porteur",
+  "PRAZAN.Deployed": "Déployé",
+  "PRAZAN.Docked": "Au hangar",
+  "PRAZAN.Launch": "Lancer",
+  "PRAZAN.Recall": "Rappeler",
+  "PRAZAN.NoHangar": "Il faut un hangar à drone actif sur un vaisseau intact.",
+  "PRAZAN.Chat.Launch": "{carrier} lance {drone}",
+  "PRAZAN.Chat.Recall": "{carrier} rappelle {drone}"
 }
