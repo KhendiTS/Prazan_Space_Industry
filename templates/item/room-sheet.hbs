@@ -1,0 +1,42 @@
+<section class="prazan-sheet">
+  <header>
+    <input type="text" name="name" value="{{item.name}}" placeholder="{{localize 'PRAZAN.Name'}}">
+  </header>
+  <div class="stat">
+    <label>{{localize "PRAZAN.Size"}}</label>
+    <input type="number" name="system.width" value="{{system.width}}" min="1">
+    <span>×</span>
+    <input type="number" name="system.height" value="{{system.height}}" min="1">
+  </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.HPRoom"}}</label>
+    <input type="number" name="system.hp" value="{{system.hp}}" min="1">
+  </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.Power"}}</label>
+    <input type="number" name="system.power" value="{{system.power}}" min="0">
+  </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.Role"}}</label>
+    <select name="system.role">
+      {{#each roles}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </div>
+  <fieldset>
+    <legend>{{localize "PRAZAN.NeighborEffect"}}</legend>
+    <div class="stat">
+      <label>{{localize "PRAZAN.Enabled"}}</label>
+      <input type="checkbox" name="system.neighborEffect.enabled" {{#if system.neighborEffect.enabled}}checked{{/if}}>
+    </div>
+    <div class="stat">
+      <label>{{localize "PRAZAN.Stat"}}</label>
+      <select name="system.neighborEffect.stat">
+        {{#each stats}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="stat">
+      <label>{{localize "PRAZAN.Value"}}</label>
+      <input type="number" name="system.neighborEffect.value" value="{{system.neighborEffect.value}}">
+    </div>
+  </fieldset>
+</section>

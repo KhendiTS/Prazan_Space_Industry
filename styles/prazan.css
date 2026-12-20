@@ -3,3 +3,30 @@
 .prazan-sheet .stat { display: flex; align-items: center; gap: 0.5rem; }
 .prazan-sheet .stat label { font-weight: bold; flex: 1; }
 .prazan-sheet .stat input { width: 4rem; text-align: center; }
+
+/* Fiche de salle */
+.prazan-sheet select { flex: 0 0 auto; }
+.prazan-sheet fieldset { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* Fiche de vaisseau */
+.ship-layout { display: flex; gap: 0.75rem; align-items: flex-start; }
+.ship-grid { position: relative; flex: 1; display: grid; gap: 2px;
+  grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 5.5rem);
+  padding: 4px; background: rgba(0, 0, 0, 0.35); border: 1px solid #6b5a3a; border-radius: 4px; }
+.ship-cell { background: rgba(255, 255, 255, 0.06); border: 1px dashed rgba(255, 255, 255, 0.18); }
+.ship-room { z-index: 1; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 4px;
+  background: #3b4a5c; border: 2px solid #8fb4d9; border-radius: 4px; color: #fff; font-size: 0.8rem; overflow: hidden; cursor: grab; }
+.ship-room.disabled { filter: grayscale(0.8); border-color: #c0562f; }
+.ship-room.status-feu { border-color: #ff7a1a; }
+.ship-room .room-name { font-weight: bold; }
+.ship-room .effect-badge { align-self: flex-start; background: #2e7d32; border-radius: 8px; padding: 0 6px; font-size: 0.7rem; }
+.ship-room .status-badge { align-self: flex-start; background: #c0562f; border-radius: 8px; padding: 0 6px; font-size: 0.7rem; }
+.ship-room .room-actions { margin-top: auto; display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+.ship-room .room-actions select { height: 1.4rem; font-size: 0.7rem; }
+.room-list { width: 11rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.room-list h3 { margin: 0; }
+.room-entry { display: flex; align-items: center; gap: 0.4rem; padding: 3px 6px; border: 1px solid #6b5a3a; border-radius: 4px; cursor: pointer; }
+.room-entry.selected { background: rgba(240, 160, 50, 0.35); border-color: #f0a032; }
+.room-entry img { width: 24px; height: 24px; border: none; }
+.room-entry small { margin-left: auto; opacity: 0.7; }
+.room-list .hint { font-size: 0.75rem; opacity: 0.7; margin: 0; }

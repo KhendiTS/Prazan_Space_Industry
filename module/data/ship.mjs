@@ -1,0 +1,55 @@
+import { canResize } from "../logic/grid.mjs";
+
+const { SchemaField, NumberField, StringField, ArrayField } = foundry.data.fields;
+
+export const ROOM_STATUSES = ["ok", "panne", "feu"];
+
+export class ShipData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      hull: new SchemaField({
+        value: new NumberField({ required: true, integer: true, min: 0, initial: 20 }),
+        max: new NumberField({ required: true, integer: true, min: 1, initial: 20 })
+      }),
+      grid: new SchemaField({
+        width: new NumberField({ required: true, integer: true, min: 1, initial: 6 }),
+        height: new NumberField({ required: true, integer: true, min: 1, initial: 4 })
+      }),
+      placements: new ArrayField(new SchemaField({
+        id: new StringField({ required: true }),
+        roomId: new StringField({ required: true }),
+        x: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+        y: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+        status: new StringField({ required: true, choices: ROOM_STATUSES, initial: "ok" }),
+        hp: new NumberField({ required: true, integer: true, min: 0, initial: 1 })
+      }))
+    };
+  }
+
+  /** Définitions de salles (pour la logique pure), indexées par id d'objet embarqué. */
+  roomDefs() {
+    const defs = {};
+    for (const item of this.parent.items.filter((i) => i.type === "room")) {
+      const s = item.system;
+      defs[item.id] = {
+        width: s.width,
+        height: s.height,
+        neighborEffect: s.neighborEffect.enabled
+          ? { stat: s.neighborEffect.stat, value: s.neighborEffect.value }
+          : null
+      };
+    }
+    return defs;
+  }
+
+  async _preUpdate(changes, options, user) {
+    const grid = changes.system?.grid;
+    if (!grid) return;
+    const next = { width: grid.width ?? this.grid.width, height: grid.height ?? this.grid.height };
+    const placed = this.placements.filter((pl) => this.roomDefs()[pl.roomId]);
+    if (!canResize(next, placed, this.roomDefs())) {
+      ui.notifications.warn(game.i18n.localize("PRAZAN.ResizeBlocked"));
+      return false;
+    }
+  }
+}

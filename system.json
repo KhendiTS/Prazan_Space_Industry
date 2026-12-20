@@ -8,6 +8,6 @@
   "esmodules": ["module/prazan.mjs"],
   "styles": ["styles/prazan.css"],
   "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }, { "lang": "fr", "name": "Français", "path": "lang/fr.json" }],
-  "documentTypes": { "Actor": { "character": {} } },
+  "documentTypes": { "Actor": { "character": {}, "ship": {} }, "Item": { "room": {} } },
   "primaryTokenAttribute": "hp"
 }
