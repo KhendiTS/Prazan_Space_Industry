@@ -136,5 +136,11 @@
   "PRAZAN.TooFar": "The target must be 1 cell away or less.",
   "PRAZAN.Chat.Board": "{name} moves from {from} to {to}",
   "PRAZAN.Chat.Repelled": "{name} is repelled",
-  "PRAZAN.Chat.Sabotage": "{name} sabotages {room} ({hp} HP left)"
+  "PRAZAN.Chat.Sabotage": "{name} sabotages {room} ({hp} HP left)",
+  "PRAZAN.ShipMap": "Ship map",
+  "PRAZAN.Pilot": "Pilot",
+  "PRAZAN.MapHint": "Drag a token onto a highlighted cell (or click the token then the cell) to move. Click a red boarder to repel it.",
+  "PRAZAN.MapEmbarkHint": "Not aboard: drag a character from the list below onto a cell to embark.",
+  "PRAZAN.MapNewcomers": "Not aboard yet",
+  "PRAZAN.PilotNone": "No pilot on the bridge"
 }

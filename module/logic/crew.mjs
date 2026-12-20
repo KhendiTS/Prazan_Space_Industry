@@ -30,6 +30,20 @@ function distances(grid, from, blocked = []) {
   return dist;
 }
 
+/** Cases où l'on peut finir son déplacement: au plus `budget` pas, sans traverser `blocked` ni s'arrêter dessus, sans la case de départ. */
+export function reachableCells(grid, from, budget, blocked = []) {
+  if (budget <= 0) return [];
+  return [...distances(grid, from, blocked)]
+    .filter(([, d]) => d > 0 && d <= budget)
+    .map(([key]) => { const [x, y] = key.split(",").map(Number); return { x, y }; });
+}
+
+/** Icône Font Awesome du poste (rôle de la salle où se tient la personne). */
+export const POST_ICONS = {
+  weapon: "fa-crosshairs", shield: "fa-shield-halved", engine: "fa-rocket", reactor: "fa-bolt",
+  bridge: "fa-tower-observation", workshop: "fa-wrench", drone: "fa-plane", other: "fa-door-open"
+};
+
 /** Longueur du plus court chemin, ou null si la case est inaccessible. */
 export function pathLength(grid, from, to, blocked = []) {
   if (!walkable(grid, to.x, to.y) || blocked.some((c) => c.x === to.x && c.y === to.y)) return null;

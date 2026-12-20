@@ -11,3 +11,7 @@ Système Foundry VTT v14 de combat spatial inspiré de *Faster Than Light*.
 ## Installation de dev
 
 Copier ou lier ce dossier vers `Data/systems/prazan` dans les données de Foundry, puis créer un monde avec ce système.
+
+## Carte du vaisseau (équipage visuel)
+
+Bouton « Carte du vaisseau » dans la fiche du vaisseau et dans le panneau de combat: grande vue de l'intérieur où chaque personne est un jeton (portrait, barre de PV, icône du poste occupé, anneau rouge pour un abordeur). Le pilote déplace toujours le jeton du vaisseau sur la scène; les autres glissent leur jeton dans la carte (ou cliquent le jeton puis une case en surbrillance). Mêmes règles que le panneau de combat: 3 cases/tour, une personne par case, postes obligatoires.

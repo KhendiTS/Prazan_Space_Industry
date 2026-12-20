@@ -2,6 +2,7 @@ import { cellsOf } from "../logic/grid.mjs";
 import { neighborEffects } from "../logic/adjacency.mjs";
 import { availablePower, canPowerOn, isActive, shipEvasion, usedPower } from "../logic/power.mjs";
 import { ROOM_STATUSES } from "../data/ship.mjs";
+import { POST_ICONS } from "../logic/crew.mjs";
 
 const signed = (v) => `${v >= 0 ? "+" : ""}${v}`;
 
@@ -59,10 +60,17 @@ export function buildShipView(actor) {
       return { x, y, col: x + 1, row: y + 1, void: hull ? !hull.has(`${x},${y}`) : false };
     }),
     rooms,
-    crew: system.crew.map((c) => ({
-      id: c.id, actorId: c.actorId, name: c.name, initial: (c.name || "?")[0].toUpperCase(), x: c.x, y: c.y, col: c.x + 1, row: c.y + 1,
-      boarder: c.home !== actor.id, acted: c.acted, moved: c.moved
-    })),
+    crew: system.crew.map((c) => {
+      const person = c.actorId ? game.actors.get(c.actorId) : null;
+      const room = rooms.find((r) => r.cells.some((cell) => cell.x === c.x && cell.y === c.y));
+      const hp = person?.system.hp;
+      return {
+        id: c.id, actorId: c.actorId, name: c.name, initial: (c.name || "?")[0].toUpperCase(), x: c.x, y: c.y, col: c.x + 1, row: c.y + 1,
+        boarder: c.home !== actor.id, acted: c.acted, moved: c.moved,
+        img: person?.img ?? "", hp: hp?.value ?? null, maxHp: hp?.max ?? null, hpPct: hp ? Math.round((100 * hp.value) / hp.max) : null,
+        post: room ? { name: room.name, role: room.role, icon: POST_ICONS[room.role] ?? POST_ICONS.other } : null
+      };
+    }),
     energy: { available, used: usedPower(placements, defs) },
     evasion: shipEvasion(system.evasion, placements, defs) + (system.boost.evasion ? 5 : 0),
     placed: new Set(placements.map((pl) => pl.roomId))
