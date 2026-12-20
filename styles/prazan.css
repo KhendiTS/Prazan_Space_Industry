@@ -111,5 +111,5 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 .weapon-row .weapon-laser { color: #6ec6ff; }
 .weapon-row .weapon-torpedo { color: #ff9a5c; }
 .weapon-row .weapon-missile { color: #e8d36a; }
-.weapon-row .laser-energy { white-space: nowrap; }
-.weapon-row .laser-energy button { width: 1.4rem; padding: 0; line-height: 1.2rem; }
+.weapon-row .laser-energy { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.weapon-row .laser-energy button { display: inline-block; flex: none; width: 1.5rem; padding: 0; line-height: 1.3rem; }

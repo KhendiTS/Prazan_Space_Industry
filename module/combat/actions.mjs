@@ -133,10 +133,10 @@ async function postFireMessage({ attacker, target, weaponRoom, targetRoom, resul
 // --- Esquive d'une torpille -------------------------------------------------------------------
 const DODGE_TIMEOUT_MS = 30000;
 const pendingDodges = new Map();
-const openPrompts = new Map();
 
 async function promptDodge(data, requestId) {
-  const dialog = new foundry.applications.api.DialogV2({
+  const answer = await foundry.applications.api.DialogV2.wait({
+    id: `prazan-dodge-${requestId}`,
     window: { title: t("PRAZAN.Dodge.Title") },
     content: `<p>${t("PRAZAN.Dodge.Prompt", data)}</p><p>${t("PRAZAN.Dodge.Left", { left: data.left })}</p>`,
     buttons: [
@@ -145,9 +145,6 @@ async function promptDodge(data, requestId) {
     ],
     rejectClose: false
   });
-  openPrompts.set(requestId, dialog);
-  const answer = await dialog.wait();
-  openPrompts.delete(requestId);
   return answer === "yes";
 }
 
@@ -287,7 +284,7 @@ export function registerSocket() {
       return;
     }
     if (message.type === "dodgeDone") {
-      openPrompts.get(message.requestId)?.close?.();
+      foundry.applications.instances.get(`prazan-dodge-${message.requestId}`)?.close();
       return;
     }
     if (message.type === "dodgeReply") {
