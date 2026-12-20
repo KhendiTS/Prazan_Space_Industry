@@ -11,7 +11,15 @@ export const PREFABS = {
       room("Générateur de bouclier", "shield", { x: 2, y: 1 }, { power: 1, hp: 3, neighbor: { stat: "shield", value: 2 } }),
       room("Moteur", "engine", { x: 3, y: 1 }, { power: 1, evasion: 8, hp: 4 }),
       gun("Canon laser", { x: 0, y: 1 }, 3, 0, 10),
-      gun("Missile lourd", { x: 4, y: 1 }, 6, 2)
+      gun("Missile lourd", { x: 4, y: 1 }, 6, 2),
+      room("Hangar à drone", "drone", { x: 5, y: 1 }, { power: 1, hp: 4 })
+    ]
+  },
+  drone: {
+    name: "Drone d'attaque", side: "player", evasion: 30, hull: 5, grid: { width: 2, height: 2 }, drone: true,
+    rooms: [
+      room("Noyau", "reactor", { x: 0, y: 0 }, { output: 2, hp: 2 }),
+      gun("Mitrailleuse légère", { x: 1, y: 0 }, 2, 0, 5)
     ]
   },
   fighter: {
@@ -37,12 +45,12 @@ export const PREFABS = {
 };
 
 /** Crée un acteur vaisseau, ses salles et leur placement. */
-export async function createPrefab(key) {
+export async function createPrefab(key, { carrierId = "" } = {}) {
   const prefab = PREFABS[key];
   if (!prefab) throw new Error(`Vaisseau prêt à l'emploi inconnu: ${key}`);
   const ship = await Actor.create({
     name: prefab.name, type: "ship", ownership: { default: prefab.side === "enemy" ? 2 : 3 },
-    system: { side: prefab.side, evasion: prefab.evasion, hull: { value: prefab.hull, max: prefab.hull }, grid: prefab.grid }
+    system: { side: prefab.side, evasion: prefab.evasion, drone: { isDrone: !!prefab.drone, carrier: prefab.drone ? carrierId : "", deployed: false }, hull: { value: prefab.hull, max: prefab.hull }, grid: prefab.grid }
   });
   const items = await ship.createEmbeddedDocuments("Item", prefab.rooms.map((r) => ({
     name: r.name, type: "room",

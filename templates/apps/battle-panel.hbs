@@ -10,7 +10,7 @@
 
   <div class="battle-columns">
     <div class="battle-side">
-      <h3>{{attacker.name}}</h3>
+      <h3>{{attacker.name}}{{#if isDrone}} <small>({{localize "PRAZAN.Drone"}})</small>{{/if}}</h3>
       <div class="stat"><label>{{localize "PRAZAN.Hull"}}</label><span>{{attacker.system.hull.value}} / {{attacker.system.hull.max}}</span>
         <label>{{localize "PRAZAN.Energy"}}</label><span>{{attackerView.energy.used}} / {{attackerView.energy.available}}</span>
         <label>{{localize "PRAZAN.EvasionTotal"}}</label><span>{{attackerView.evasion}}</span></div>
@@ -25,6 +25,18 @@
         </button>
       </div>
       {{else}}<p class="hint">{{localize "PRAZAN.NoWeapons"}}</p>{{/each}}
+      {{#if drones.length}}
+      <h4>{{localize "PRAZAN.Drones"}}</h4>
+      {{#each drones}}
+      <div class="weapon-row {{#unless deployed}}off{{/unless}}">
+        <span class="weapon-name">{{name}}</span>
+        <span>{{hull}}</span>
+        <span>{{#if deployed}}{{localize "PRAZAN.Deployed"}}{{else}}{{localize "PRAZAN.Docked"}}{{/if}}</span>
+        <button type="button" data-action="toggleDrone" data-drone-id="{{id}}" data-deploy="{{#if deployed}}false{{else}}true{{/if}}">{{#if deployed}}{{localize "PRAZAN.Recall"}}{{else}}{{localize "PRAZAN.Launch"}}{{/if}}</button>
+        <button type="button" data-action="pilotDrone" data-drone-id="{{id}}" {{#unless deployed}}disabled{{/unless}}><i class="fa-solid fa-gamepad"></i></button>
+      </div>
+      {{/each}}
+      {{/if}}
       <h4>{{localize "PRAZAN.Engineer"}} ({{localize "PRAZAN.EngineerActions"}} {{engineerLeft}}/{{engineerMax}})</h4>
       <div class="stat">
         <button type="button" data-action="engineer" data-kind="boostAim" {{#unless engineerLeft}}disabled{{/unless}} class="{{#if boost.aim}}active{{/if}}">{{localize "PRAZAN.BoostAim"}}</button>

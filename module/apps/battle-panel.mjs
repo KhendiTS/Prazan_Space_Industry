@@ -1,5 +1,5 @@
 import { buildShipView } from "../sheets/ship-view.mjs";
-import { endTurn, getRound, requestEngineer, requestFire, DEFAULT_SKILL } from "../combat/actions.mjs";
+import { endTurn, getRound, requestDrone, requestEngineer, requestFire, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
 import { ENGINEER_ACTIONS } from "../logic/combat.mjs";
 import { PREFABS, createPrefab } from "../prefabs.mjs";
 
@@ -16,6 +16,8 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       targetRoom: BattlePanel.#onTargetRoom,
       fire: BattlePanel.#onFire,
       engineer: BattlePanel.#onEngineer,
+      toggleDrone: BattlePanel.#onToggleDrone,
+      pilotDrone: BattlePanel.#onPilotDrone,
       endTurn: BattlePanel.#onEndTurn,
       createPrefab: BattlePanel.#onCreatePrefab
     }
@@ -32,7 +34,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext(options) {
     const attacker = game.actors.get(this.attackerId);
-    const others = game.actors.filter((a) => a.type === "ship" && a.id !== this.attackerId && a.testUserPermission(game.user, "OBSERVER"));
+    const others = game.actors.filter((a) => a.type === "ship" && a.id !== this.attackerId && a.testUserPermission(game.user, "OBSERVER") && shipTargetable(a));
     if (!others.some((a) => a.id === this.targetId)) {
       this.targetId = others.find((a) => a.system.side !== attacker?.system.side)?.id ?? others[0]?.id ?? null;
       this.targetPlacementId = null;
@@ -63,6 +65,9 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       engineerMax: ENGINEER_ACTIONS,
       engineerLeft: ENGINEER_ACTIONS - (attacker?.system.actions.engineer ?? 0),
       boost: attacker?.system.boost,
+      drones: game.actors.filter((a) => a.type === "ship" && a.system.drone.isDrone && a.system.drone.carrier === this.attackerId && a.testUserPermission(game.user, "OBSERVER"))
+        .map((a) => ({ id: a.id, name: a.name, hull: `${a.system.hull.value} / ${a.system.hull.max}`, deployed: a.system.drone.deployed })),
+      isDrone: attacker?.system.drone.isDrone ?? false,
       ownRooms: (attackerView?.rooms ?? []).map((r) => ({
         ...r, canRepair: r.hp < r.maxHp || r.status === "panne", onFire: r.status === "feu"
       })),
@@ -96,6 +101,17 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     });
   }
 
+  static async #onToggleDrone(event, target) {
+    await requestDrone({ shipId: this.attackerId, droneId: target.dataset.droneId, deploy: target.dataset.deploy === "true" });
+  }
+
+  static #onPilotDrone(event, target) {
+    this.attackerId = target.dataset.droneId;
+    this.targetId = null;
+    this.targetPlacementId = null;
+    this.render();
+  }
+
   static async #onEngineer(event, target) {
     await requestEngineer({
       shipId: this.attackerId, kind: target.dataset.kind, placementId: target.dataset.placementId, engineerId: this.shooterId
@@ -108,7 +124,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onCreatePrefab() {
     const key = this.element.querySelector("[name=prefab]").value;
-    await createPrefab(key);
+    await createPrefab(key, { carrierId: this.attackerId });
   }
 }
 

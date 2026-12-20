@@ -1,5 +1,6 @@
 import { applyDamage, boostedRoll, burnTurn, damageOf, ENGINEER_ACTIONS, extinguish, fireChance, outcomeOf, repairRoom, shotScore } from "../logic/combat.mjs";
 import { buildShipView } from "../sheets/ship-view.mjs";
+import { canToggleDrone, isTargetable } from "../logic/drone.mjs";
 
 const SOCKET = "system.prazan";
 const copy = (pl) => ({ ...pl });
@@ -15,7 +16,8 @@ async function d100() {
 export async function resolveFire({ attackerId, placementId, targetId, targetPlacementId, shooterId }) {
   const attacker = game.actors.get(attackerId);
   const target = game.actors.get(targetId);
-  if (!attacker || !target || target.system.hull.value <= 0) return null;
+  if (!attacker || !target || attacker.system.hull.value <= 0 || !shipTargetable(target)) return null;
+  if (attacker.system.drone.isDrone && !attacker.system.drone.deployed) return null;
   const aView = buildShipView(attacker);
   const weaponRoom = aView.rooms.find((r) => r.id === placementId);
   if (!weaponRoom?.ready) return null;
@@ -104,7 +106,26 @@ export async function resolveEngineer({ shipId, kind, placementId, engineerId })
   return true;
 }
 
-const HANDLERS = { fire: resolveFire, engineer: resolveEngineer };
+export const shipTargetable = (ship) => isTargetable({ hull: ship.system.hull.value, isDrone: ship.system.drone.isDrone, deployed: ship.system.drone.deployed });
+
+/** Lance ou rappelle un drone depuis le hangar de son porteur (à exécuter côté MJ). */
+export async function resolveDrone({ shipId, droneId, deploy }) {
+  const carrier = game.actors.get(shipId);
+  const drone = game.actors.get(droneId);
+  if (!carrier || !drone || drone.system.drone.carrier !== carrier.id) return null;
+  const hangar = buildShipView(carrier).rooms.find((r) => r.role === "drone");
+  if (!canToggleDrone({ hangarActive: !!hangar?.active, carrierHull: carrier.system.hull.value })) {
+    ui.notifications.warn(t("PRAZAN.NoHangar"));
+    return null;
+  }
+  await drone.update({ "system.drone.deployed": deploy });
+  await ChatMessage.create({ content: t(deploy ? "PRAZAN.Chat.Launch" : "PRAZAN.Chat.Recall", { carrier: carrier.name, drone: drone.name }), speaker: { alias: carrier.name } });
+  return true;
+}
+
+const HANDLERS = { fire: resolveFire, engineer: resolveEngineer, drone: resolveDrone };
+// quel acteur un joueur doit posséder pour demander chaque action
+const OWNED = { fire: (p) => p.attackerId, engineer: (p) => p.shipId, drone: (p) => p.shipId };
 
 /** Demande une action: le MJ la résout directement, un joueur l'envoie au MJ par socket. */
 export function requestAction(type, payload) {
@@ -114,9 +135,15 @@ export function requestAction(type, payload) {
 export const requestFire = (payload) => requestAction("fire", payload);
 export const requestEngineer = (payload) => requestAction("engineer", payload);
 
+export const requestDrone = (payload) => requestAction("drone", payload);
+
 export function registerSocket() {
-  game.socket.on(SOCKET, async (message) => {
+  game.socket.on(SOCKET, async (message, userId) => {
     if (!HANDLERS[message.type] || game.users.activeGM?.id !== game.user.id) return;
+    // un joueur ne peut agir qu'avec un vaisseau qu'il possède
+    const actor = game.actors.get(OWNED[message.type](message.payload));
+    const sender = game.users.get(userId);
+    if (!actor || !sender || !actor.testUserPermission(sender, "OWNER")) return;
     await HANDLERS[message.type](message.payload);
   });
 }
@@ -146,11 +173,11 @@ export async function endTurn() {
   await game.settings.set("prazan", "round", round);
   await ChatMessage.create({ content: [`<strong>${t("PRAZAN.Chat.Round", { round })}</strong>`, ...burnLines].join("<br>") });
 
-  const players = ships.filter((s) => s.system.side === "player" && s.system.hull.value > 0);
-  for (const enemy of ships.filter((s) => s.system.side === "enemy" && s.system.hull.value > 0)) {
+  const players = ships.filter((s) => s.system.side === "player" && shipTargetable(s));
+  for (const enemy of ships.filter((s) => s.system.side === "enemy" && s.system.hull.value > 0 && (!s.system.drone.isDrone || s.system.drone.deployed))) {
     for (const weapon of buildShipView(enemy).rooms.filter((r) => r.ready)) {
       const target = players[Math.floor(Math.random() * players.length)];
-      if (!target || target.system.hull.value <= 0) break;
+      if (!target || !shipTargetable(target)) break;
       const candidates = buildShipView(target).rooms;
       if (!candidates.length) continue;
       const room = candidates[Math.floor(Math.random() * candidates.length)];

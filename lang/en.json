@@ -97,5 +97,15 @@
   "PRAZAN.Chat.Boost.evasion": "{name}: evasion +5 until the end of the turn",
   "PRAZAN.Chat.Burn": "{room} is burning ({hp} HP left)",
   "PRAZAN.Chat.BurnedOut": "{room} burned out: broken",
-  "PRAZAN.Chat.Spread": "fire spreads to {room}"
+  "PRAZAN.Chat.Spread": "fire spreads to {room}",
+  "PRAZAN.Drone": "Drone",
+  "PRAZAN.Drones": "Drones",
+  "PRAZAN.Carrier": "Carrier",
+  "PRAZAN.Deployed": "Deployed",
+  "PRAZAN.Docked": "Docked",
+  "PRAZAN.Launch": "Launch",
+  "PRAZAN.Recall": "Recall",
+  "PRAZAN.NoHangar": "An active drone bay on an intact ship is required.",
+  "PRAZAN.Chat.Launch": "{carrier} launches {drone}",
+  "PRAZAN.Chat.Recall": "{carrier} recalls {drone}"
 }
