@@ -2,6 +2,7 @@ import { inRange, moveBudgetFrom, squareDistance, canMove } from "../logic/map.m
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { shipTargetable } from "./actions.mjs";
 import { hasPilot } from "./crew.mjs";
+import { fireBlock, moveCost } from "../logic/encounter.mjs";
 
 const scene = () => canvas?.scene ?? game.scenes.current;
 
@@ -14,6 +15,20 @@ export function tokenOf(actor) {
 function cellOf(token) {
   const size = token.parent.grid.size;
   return { x: Math.round(token.x / size), y: Math.round(token.y / size) };
+}
+
+/** Obstacles de la scène active (vide hors d'un combat lancé par l'outil du MJ). */
+export const obstaclesOf = () => scene()?.getFlag("prazan", "battle")?.obstacles ?? [];
+
+/** Le tir de `a` sur `b` est-il empêché par un obstacle? null, "wall" ou "nebula" (voir logic/encounter.mjs). */
+export function fireBlockedBetween(a, b) {
+  const ta = tokenOf(a);
+  const tb = tokenOf(b);
+  const obstacles = obstaclesOf();
+  if (!ta || !tb || !obstacles.length) return null;
+  const from = cellOf(ta);
+  const to = cellOf(tb);
+  return fireBlock({ from, to, distance: squareDistance(from, to), obstacles });
 }
 
 /** Distance en cases entre deux vaisseaux, ou null si l'un n'a pas de jeton (la portée n'est alors pas appliquée). */
@@ -78,7 +93,12 @@ export function registerMapHooks() {
     const size = token.parent.grid.size;
     const from = { x: Math.round(token.x / size), y: Math.round(token.y / size) };
     const to = { x: Math.round((changes.x ?? token.x) / size), y: Math.round((changes.y ?? token.y) / size) };
-    const step = squareDistance(from, to);
+    const move = moveCost({ from, to, obstacles: obstaclesOf() });
+    if (move.blocked) {
+      ui.notifications.warn(game.i18n.localize("PRAZAN.MoveObstacle"));
+      return false;
+    }
+    const step = move.cost;
     const budget = budgetOf(ship);
     const used = ship.system.moved;
     if (!canMove({ budget, used, step })) {

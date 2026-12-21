@@ -1,7 +1,7 @@
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { endTurn, getRound, requestBoard, requestDrone, requestEngineer, requestFire, requestLaserEnergy, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
 import { ENGINEER_ACTIONS } from "../logic/combat.mjs";
-import { budgetOf, distanceBetween, placeAllTokens, weaponInRange } from "../combat/map.mjs";
+import { budgetOf, distanceBetween, fireBlockedBetween, placeAllTokens, weaponInRange } from "../combat/map.mjs";
 import { crewOf, speedOf } from "../combat/crew.mjs";
 import { ENEMY_PREFABS, PREFABS, createPrefab } from "../prefabs.mjs";
 
@@ -26,7 +26,9 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       placeTokens: BattlePanel.#onPlaceTokens,
       pilotDrone: BattlePanel.#onPilotDrone,
       endTurn: BattlePanel.#onEndTurn,
-      createPrefab: BattlePanel.#onCreatePrefab
+      createPrefab: BattlePanel.#onCreatePrefab,
+      launchBattle: () => game.prazan.openLaunchDialog(),
+      endBattle: () => game.prazan.endBattle()
     }
   };
 
@@ -53,6 +55,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!characters.some((a) => a.id === this.shooterId)) this.shooterId = game.user.character?.id ?? characters[0]?.id ?? null;
 
     const distance = attacker && target ? distanceBetween(attacker, target) : null;
+    const fireBlocked = attacker && target ? fireBlockedBetween(attacker, target) : null;
     const attackerView = attacker ? buildShipView(attacker) : null;
     const targetView = target ? buildShipView(target) : null;
     if (targetView) {
@@ -71,6 +74,8 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       round: getRound(),
       attacker, attackerView,
       distance,
+      fireBlocked, fireBlockedText: fireBlocked ? game.i18n.localize(`PRAZAN.FireBlocked.${fireBlocked}`) : "",
+      battleOn: !!game.settings.get("prazan", "battle"),
       move: attacker ? { used: attacker.system.moved, budget: budgetOf(attacker) } : null,
       weapons: (attackerView?.rooms.filter((r) => r.isWeapon) ?? []).map((r) => ({ ...r, inRange: weaponInRange(distance, r.weapon.range) })),
       targets: others.map((a) => ({ id: a.id, name: `${a.name} (${game.i18n.localize(`PRAZAN.Side.${a.system.side}`)})`, selected: a.id === this.targetId })),
