@@ -86,13 +86,21 @@ La fiche de chaque objet (bloc « Catalogue ») indique la classe de vaisseau po
 
 Les règles de chaque type d'arme (laser, torpille, missile) restent celles du tutoriel précédent: un canon du catalogue n'est qu'une salle avec des chiffres déjà réglés.
 
-## Améliorer une salle
+## Monter une salle de niveau en fusionnant 3 salles
+
+Règle des joueurs: **3 salles du même nom et du même niveau donnent 1 salle du niveau suivant** (3 Mk I → 1 Mk II, 3 Mk II → 1 Mk III). Pas de fusion au-delà du Mk III.
+
+1. Dans la fiche du vaisseau, mode « Construire », la liste **« Salles à placer »** montre, sur chaque salle du catalogue, un bouton `fusion x/3` (ex. `2/3`). Il s'allume quand 3 salles identiques sont disponibles.
+2. Clique-le (ou le bouton **« Fusionner ×3 »** de la fiche de la salle): la salle cliquée passe au niveau suivant avec les chiffres du catalogue, son nom devient Mk II ou III, et les deux autres salles sont supprimées.
+3. **Seules les salles non posées comptent.** Une salle déjà dans la grille ne fusionne pas ni ne sert de matière: retire-la d'abord de la grille (croix de la salle), puis fusionne. Les salles viennent du même vaisseau (ou du même monde si la salle est un objet hors vaisseau).
+
+## Améliorer une salle directement (MJ)
 
 1. Dans la fiche du vaisseau, mode « Construire », clique l'engrenage de la salle pour ouvrir sa fiche.
 2. Le bloc **Catalogue** montre le niveau (ex. 1/3) et, sous le bouton **« Améliorer au niveau suivant »**, les chiffres qui vont changer (ex. `Dégâts 3 → 4 · Précision 0 → 5`).
 3. Clique le bouton: la salle prend les chiffres du niveau suivant et son nom passe à Mk II. Sa forme et sa place dans la grille ne changent pas. Ses PV actuels montent du gain de PV maximum.
 
-Il n'y a **pas de coût en ressources** (le système n'a pas d'économie): c'est au MJ de décider quand une amélioration est accordée (récompense de mission, atelier, etc.). Une salle sur mesure (hors catalogue) n'a pas de bloc « Catalogue » et reste modifiable à la main.
+Ce bouton **« Améliorer au niveau suivant »** reste réservé au **MJ** (récompense, correction); les joueurs montent de niveau par la fusion ci-dessus. Il n'y a **pas de coût en ressources** (le système n'a pas d'économie): c'est au MJ de décider quand une amélioration est accordée (récompense de mission, atelier, etc.). Une salle sur mesure (hors catalogue) n'a pas de bloc « Catalogue » et reste modifiable à la main.
 
 ## Le déplacement des moteurs
 

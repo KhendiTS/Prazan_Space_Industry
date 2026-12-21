@@ -2,6 +2,9 @@ import { canPlace, cellsOf, findNearestFit, pruneOrphans, rotateShape, toggleHul
 import { canPowerOn } from "../logic/power.mjs";
 import { buildShipView } from "./ship-view.mjs";
 import { ROOM_STATUSES } from "../data/ship.mjs";
+import { fuseRooms, fusionFor } from "../fusion.mjs";
+import { fusionProgress, FUSION_COUNT } from "../logic/fusion.mjs";
+import { lineOf } from "../logic/catalog.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -21,6 +24,7 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       removePlacement: ShipSheet.#onRemovePlacement,
       openRoom: ShipSheet.#onOpenRoom,
       deleteRoom: ShipSheet.#onDeleteRoom,
+      fuseRoom: ShipSheet.#onFuseRoom,
       toggleConstruct: ShipSheet.#onToggleConstruct,
       toggleHullEdit: ShipSheet.#onToggleHullEdit,
       togglePower: ShipSheet.#onTogglePower,
@@ -52,12 +56,18 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.isGM = game.user.isGM;
     context.construct = game.user.isGM && this.#construct;
     context.editHull = context.construct && this.#editHull;
-    context.unplaced = actor.items
-      .filter((i) => i.type === "room" && !view.placed.has(i.id))
-      .map((i) => ({
+    const free = actor.items.filter((i) => i.type === "room" && !view.placed.has(i.id));
+    const freeData = free.map((i) => ({ id: i.id, catalog: i.system.catalog }));
+    context.unplaced = free.map((i) => {
+      const line = lineOf(i.system.catalog.id);
+      const fusable = !!line && i.system.catalog.level < line.levels.length;
+      return {
         id: i.id, name: i.name, img: i.img, count: i.system.shape.length,
-        selected: i.id === this.#selectedRoomId, rotation: this.#pendingRotation
-      }));
+        selected: i.id === this.#selectedRoomId, rotation: this.#pendingRotation,
+        fusable, canFuse: !!fusionFor(i),
+        fuseHave: fusable ? fusionProgress({ id: i.id, catalog: i.system.catalog }, freeData) : 0, fuseNeed: FUSION_COUNT
+      };
+    });
     context.carriers = game.actors.filter((a) => a.type === "ship" && !a.system.drone.isDrone && a.id !== actor.id).map((a) => ({ id: a.id, name: a.name, selected: a.id === actor.system.drone.carrier }));
     context.statuses = ROOM_STATUSES.map((id) => ({ id, label: game.i18n.localize(`PRAZAN.Status.${id}`) }));
     return context;
@@ -210,6 +220,15 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!ok) return;
     if (this.#selectedRoomId === item.id) this.#selectedRoomId = null;
     await item.delete();
+  }
+
+  /** Fusionne 3 salles identiques non posées de la liste: celle du clic monte d'un niveau, deux autres disparaissent. */
+  static async #onFuseRoom(event, target) {
+    event.stopPropagation();
+    const item = this.document.items.get(target.dataset.roomId);
+    if (!item) return;
+    if (this.#selectedRoomId === item.id) this.#selectedRoomId = null;
+    await fuseRooms(item);
   }
 
   static #onOpenRoom(event, target) {

@@ -1,6 +1,8 @@
 import { ROOM_ROLES, NEIGHBOR_STATS } from "../data/room.mjs";
 import { WEAPON_TYPES } from "../logic/weapons.mjs";
-import { lineOf, MAX_LEVEL, upgradeDiff, upgradeOf } from "../logic/catalog.mjs";
+import { lineOf, MAX_LEVEL, renamedForLevel, upgradeDiff, upgradeOf } from "../logic/catalog.mjs";
+import { FUSION_COUNT } from "../logic/fusion.mjs";
+import { availableRooms, fuseRooms, fusionFor } from "../fusion.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -10,7 +12,7 @@ export class RoomSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     classes: ["prazan", "room"],
     position: { width: 520, height: "auto" },
     form: { submitOnChange: true },
-    actions: { toggleShapeCell: RoomSheet.#onToggleShapeCell, upgradeRoom: RoomSheet.#onUpgradeRoom }
+    actions: { toggleShapeCell: RoomSheet.#onToggleShapeCell, upgradeRoom: RoomSheet.#onUpgradeRoom, fuseRoom: RoomSheet.#onFuseRoom }
   };
 
   /** Taille de la zone de dessin de la forme (cases). */
@@ -46,7 +48,11 @@ export class RoomSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     return {
       level, max: line.levels.length,
       classes: line.classes.map((c) => label(`PRAZAN.ShipClass.${c}`)).join(", "),
-      canUpgrade: !!next && this.document.isOwner,
+      // L'amélioration directe est réservée au MJ: les joueurs montent de niveau en fusionnant 3 salles identiques.
+      canUpgrade: !!next && game.user.isGM,
+      canFuse: !!next, fuseCount: FUSION_COUNT,
+      fuseReady: !!fusionFor(this.document), fuseHave: availableRooms(this.document).filter((r) => r.catalog.id === id && r.catalog.level === level).length,
+      canFuseNow: !!fusionFor(this.document) && this.document.isOwner,
       maxed: !next && level >= MAX_LEVEL,
       diff: next ? upgradeDiff(line, level).map((d) => `${label(`PRAZAN.Upgrade.${d.key}`)} ${d.from} → ${d.to}`).join(" · ") : ""
     };
@@ -58,14 +64,18 @@ export class RoomSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const next = upgradeOf(item.system.catalog);
     if (!next) return;
     const gain = next.patch.hp - item.system.hp;
-    const name = item.name.replace(/ Mk (I|II|III)$/, "");
-    await item.update({ name: `${name} Mk ${["", "I", "II", "III"][next.level]}`, system: next.patch });
+    await item.update({ name: renamedForLevel(item.name, next.level), system: next.patch });
     const ship = item.parent;
     if (ship?.type === "ship" && gain > 0) {
       const placements = ship.system.placements.map((pl) => ({ ...pl }));
       for (const pl of placements) if (pl.roomId === item.id && pl.hp > 0) pl.hp += gain;
       await ship.update({ "system.placements": placements });
     }
+  }
+
+  /** Fusionne cette salle avec 2 salles identiques non posées: elles disparaissent, celle-ci monte d'un niveau. */
+  static async #onFuseRoom() {
+    await fuseRooms(this.document);
   }
 
   /** Ajoute ou retire une case de la forme; une salle garde toujours au moins une case. */

@@ -186,5 +186,10 @@
   "PRAZAN.Upgrade.range": "Range",
   "PRAZAN.Upgrade.output": "Power output",
   "PRAZAN.Upgrade.shield": "Neighbor shield",
-  "PRAZAN.Upgrade.cooldown": "Cooldown"
+  "PRAZAN.Upgrade.cooldown": "Cooldown",
+  "PRAZAN.FuseAction": "Merge ×3",
+  "PRAZAN.FuseHint": "Merges 3 identical rooms that are not placed on the same ship: this one goes up a level, the other two disappear. Remove placed rooms from the grid first.",
+  "PRAZAN.FuseTooltip": "Merge 3 identical rooms into one of the next level",
+  "PRAZAN.FusionImpossible": "Cannot merge: you need 3 identical rooms of the same level, not placed on the grid, and not at max level.",
+  "PRAZAN.FusionDone": "{name}: merged, level {level}."
 }

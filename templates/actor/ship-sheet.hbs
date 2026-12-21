@@ -109,6 +109,7 @@
       {{#each unplaced}}
       <div class="room-entry {{#if selected}}selected{{/if}}" draggable="true" data-room-drag data-room-id="{{id}}" data-action="selectRoom">
         <img src="{{img}}" alt=""><span>{{name}}</span><small>{{count}}</small>
+        {{#if fusable}}<a class="room-fuse {{#unless canFuse}}disabled{{/unless}}" {{#if canFuse}}data-action="fuseRoom" data-room-id="{{id}}"{{/if}} data-tooltip="{{localize 'PRAZAN.FuseTooltip'}} ({{fuseHave}}/{{fuseNeed}})"><i class="fa-solid fa-code-merge"></i> {{fuseHave}}/{{fuseNeed}}</a>{{/if}}
         <a class="room-delete" data-action="deleteRoom" data-room-id="{{id}}" data-tooltip="{{localize 'PRAZAN.DeleteRoom'}}"><i class="fa-solid fa-trash"></i></a>
         {{#if selected}}<a data-action="rotatePending" data-tooltip="{{localize 'PRAZAN.Rotate'}}"><i class="fa-solid fa-rotate-right"></i> {{rotation}}°</a>{{/if}}
       </div>

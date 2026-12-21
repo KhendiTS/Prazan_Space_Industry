@@ -97,6 +97,9 @@ export const lineOf = (id) => CATALOG.find((l) => l.id === id) ?? null;
 
 export const levelName = (line, level) => `${line.name} Mk ${ROMAN[level]}`;
 
+/** Nom d'une salle au niveau donné: son nom sans l'ancien « Mk … », suivi du nouveau. */
+export const renamedForLevel = (name, level) => `${name.replace(/ Mk (I|II|III)$/, "")} Mk ${ROMAN[level]}`;
+
 /** Champs `system` d'une salle du catalogue à un niveau donné (forme, rôle, chiffres, identité du catalogue). */
 export function levelSystem(line, level) {
   const lv = line.levels[level - 1];
