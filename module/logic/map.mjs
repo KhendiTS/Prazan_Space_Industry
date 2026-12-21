@@ -11,6 +11,11 @@ export function moveBudget(speed, activeEngines) {
   return speed + MOVE_PER_ENGINE * activeEngines;
 }
 
+/** Déplacement par tour avec le bonus propre à chaque moteur actif (`speeds`: un nombre par moteur). */
+export function moveBudgetFrom(speed, speeds) {
+  return speed + speeds.reduce((sum, s) => sum + s, 0);
+}
+
 export function inRange(distance, range) {
   return distance <= range;
 }

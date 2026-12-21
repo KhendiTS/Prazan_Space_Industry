@@ -1,0 +1,40 @@
+{
+  "_id": "4cu4B3o0WKglf06b",
+  "name": "Micro-propulseur Mk III",
+  "type": "room",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "role": "engine",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "hp": 3,
+    "power": 1,
+    "output": 0,
+    "evasion": 12,
+    "speed": 2,
+    "catalog": {
+      "id": "engine-micro",
+      "level": 3
+    }
+  },
+  "folder": "sF5rYtzsjm8WA24H",
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!4cu4B3o0WKglf06b"
+}

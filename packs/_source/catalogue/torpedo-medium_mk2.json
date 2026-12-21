@@ -1,0 +1,51 @@
+{
+  "_id": "txnnBpxzgCnjgLGH",
+  "name": "Lance-torpilles Mk II",
+  "type": "room",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "role": "weapon",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "hp": 5,
+    "power": 2,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "catalog": {
+      "id": "torpedo-medium",
+      "level": 2
+    },
+    "weapon": {
+      "type": "torpedo",
+      "damage": 10,
+      "accuracy": 0,
+      "range": 12,
+      "cooldown": 3
+    }
+  },
+  "folder": "niUw7ziiTFmAm1kR",
+  "sort": 3400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!txnnBpxzgCnjgLGH"
+}

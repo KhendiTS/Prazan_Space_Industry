@@ -1,0 +1,52 @@
+{
+  "_id": "5rOSR0MplJoSISkv",
+  "name": "Tuyère de croiseur Mk II",
+  "type": "room",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "role": "engine",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "hp": 8,
+    "power": 2,
+    "output": 0,
+    "evasion": 7,
+    "speed": 3,
+    "catalog": {
+      "id": "engine-cruiser",
+      "level": 2
+    }
+  },
+  "folder": "sF5rYtzsjm8WA24H",
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!5rOSR0MplJoSISkv"
+}

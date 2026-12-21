@@ -1,0 +1,52 @@
+{
+  "_id": "eRFY8wTE2bXLIoKH",
+  "name": "Réacteur de manœuvre cargo Mk II",
+  "type": "room",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "role": "engine",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "hp": 10,
+    "power": 2,
+    "output": 0,
+    "evasion": 3,
+    "speed": 3,
+    "catalog": {
+      "id": "engine-cargo",
+      "level": 2
+    }
+  },
+  "folder": "sF5rYtzsjm8WA24H",
+  "sort": 1300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!eRFY8wTE2bXLIoKH"
+}

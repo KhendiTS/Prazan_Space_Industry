@@ -1,0 +1,59 @@
+{
+  "_id": "Qu0jBrkDE3K9mGV7",
+  "name": "Torpilleur lourd Mk I",
+  "type": "room",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "role": "weapon",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "hp": 6,
+    "power": 2,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "catalog": {
+      "id": "torpedo-heavy",
+      "level": 1
+    },
+    "weapon": {
+      "type": "torpedo",
+      "damage": 10,
+      "accuracy": 0,
+      "range": 10,
+      "cooldown": 4
+    }
+  },
+  "folder": "niUw7ziiTFmAm1kR",
+  "sort": 3600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!Qu0jBrkDE3K9mGV7"
+}

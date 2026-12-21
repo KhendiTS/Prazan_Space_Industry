@@ -1,4 +1,4 @@
-import { inRange, moveBudget, squareDistance, canMove } from "../logic/map.mjs";
+import { inRange, moveBudgetFrom, squareDistance, canMove } from "../logic/map.mjs";
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { shipTargetable } from "./actions.mjs";
 import { hasPilot } from "./crew.mjs";
@@ -27,8 +27,8 @@ export const weaponInRange = (distance, range) => distance === null || inRange(d
 
 /** Cases de déplacement par tour: vitesse de base plus les moteurs actifs. */
 export function budgetOf(ship) {
-  const engines = buildShipView(ship).rooms.filter((r) => r.role === "engine" && r.active).length;
-  return moveBudget(ship.system.speed, engines);
+  const speeds = buildShipView(ship).rooms.filter((r) => r.role === "engine" && r.active).map((r) => r.speed);
+  return moveBudgetFrom(ship.system.speed, speeds);
 }
 
 /** Place sur la scène active les vaisseaux qui n'ont pas de jeton: joueurs à gauche, ennemis à droite. */

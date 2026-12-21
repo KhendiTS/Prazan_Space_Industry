@@ -1,0 +1,40 @@
+{
+  "_id": "Mzx2ydiQBM3mh9wo",
+  "name": "Moteur de chasse Mk III",
+  "type": "room",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "role": "engine",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "hp": 4,
+    "power": 2,
+    "output": 0,
+    "evasion": 18,
+    "speed": 4,
+    "catalog": {
+      "id": "engine-fighter",
+      "level": 3
+    }
+  },
+  "folder": "sF5rYtzsjm8WA24H",
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!Mzx2ydiQBM3mh9wo"
+}

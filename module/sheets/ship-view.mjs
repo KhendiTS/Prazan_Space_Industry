@@ -36,7 +36,7 @@ export function buildShipView(actor) {
     return {
       id: pl.id, name: item.name, role: item.system.role, hp: pl.hp, maxHp: item.system.hp,
       status: pl.status, statusLabel: label(`PRAZAN.Status.${pl.status}`),
-      active, disabled: !active, powered: pl.powered, power: def.power,
+      active, disabled: !active, powered: pl.powered, power: def.power, speed: def.speed,
       canToggle: def.power > 0 && pl.status === "ok" && (pl.powered || canPowerOn(placements, defs, pl.id)),
       isWeapon: item.system.role === "weapon", weapon: def.weapon, cooldown: pl.cooldown,
       weaponType: typeOf(def.weapon), weaponIcon: WEAPON_ICONS[typeOf(def.weapon)], weaponLabel: label(`PRAZAN.WeaponType.${typeOf(def.weapon)}`), weaponHint: label(`PRAZAN.WeaponHint.${typeOf(def.weapon)}`), energy: pl.energy ?? 0,

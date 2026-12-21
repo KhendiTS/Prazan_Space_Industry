@@ -1,0 +1,40 @@
+{
+  "_id": "K7qsXYwO40h4WtyF",
+  "name": "Micro-propulseur Mk II",
+  "type": "room",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "role": "engine",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "hp": 2,
+    "power": 1,
+    "output": 0,
+    "evasion": 9,
+    "speed": 2,
+    "catalog": {
+      "id": "engine-micro",
+      "level": 2
+    }
+  },
+  "folder": "sF5rYtzsjm8WA24H",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!K7qsXYwO40h4WtyF"
+}

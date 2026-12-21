@@ -1,5 +1,6 @@
 import { ROOM_ROLES, NEIGHBOR_STATS } from "../data/room.mjs";
 import { WEAPON_TYPES } from "../logic/weapons.mjs";
+import { lineOf, MAX_LEVEL, upgradeDiff, upgradeOf } from "../logic/catalog.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -9,7 +10,7 @@ export class RoomSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     classes: ["prazan", "room"],
     position: { width: 520, height: "auto" },
     form: { submitOnChange: true },
-    actions: { toggleShapeCell: RoomSheet.#onToggleShapeCell }
+    actions: { toggleShapeCell: RoomSheet.#onToggleShapeCell, upgradeRoom: RoomSheet.#onUpgradeRoom }
   };
 
   /** Taille de la zone de dessin de la forme (cases). */
@@ -31,7 +32,40 @@ export class RoomSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.canvas = n;
     context.shapeCells = Array.from({ length: n * n }, (_, i) => ({ x: i % n, y: Math.floor(i / n), on: on.has(`${i % n},${Math.floor(i / n)}`) }));
     context.shapeCount = on.size;
+    context.catalog = this.#catalogContext();
     return context;
+  }
+
+  /** Bloc « Catalogue »: niveau actuel, classes de vaisseau conseillées et amélioration possible. */
+  #catalogContext() {
+    const { id, level } = this.document.system.catalog;
+    const line = lineOf(id);
+    if (!line) return null;
+    const label = (key) => game.i18n.localize(key);
+    const next = upgradeOf({ id, level });
+    return {
+      level, max: line.levels.length,
+      classes: line.classes.map((c) => label(`PRAZAN.ShipClass.${c}`)).join(", "),
+      canUpgrade: !!next && this.document.isOwner,
+      maxed: !next && level >= MAX_LEVEL,
+      diff: next ? upgradeDiff(line, level).map((d) => `${label(`PRAZAN.Upgrade.${d.key}`)} ${d.from} → ${d.to}`).join(" · ") : ""
+    };
+  }
+
+  /** Passe la salle au niveau suivant du catalogue; ses PV actuels dans la grille montent du gain de PV max. */
+  static async #onUpgradeRoom() {
+    const item = this.document;
+    const next = upgradeOf(item.system.catalog);
+    if (!next) return;
+    const gain = next.patch.hp - item.system.hp;
+    const name = item.name.replace(/ Mk (I|II|III)$/, "");
+    await item.update({ name: `${name} Mk ${["", "I", "II", "III"][next.level]}`, system: next.patch });
+    const ship = item.parent;
+    if (ship?.type === "ship" && gain > 0) {
+      const placements = ship.system.placements.map((pl) => ({ ...pl }));
+      for (const pl of placements) if (pl.roomId === item.id && pl.hp > 0) pl.hp += gain;
+      await ship.update({ "system.placements": placements });
+    }
   }
 
   /** Ajoute ou retire une case de la forme; une salle garde toujours au moins une case. */
