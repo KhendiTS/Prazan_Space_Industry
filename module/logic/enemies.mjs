@@ -86,13 +86,14 @@ export function fitShape(shape, cells) {
 }
 
 /** Ennemi complet: grille, coque et salles (objet du catalogue, système, position, rotation). */
-export function layoutOf(enemyKey) {
+export function layoutOf(enemyKey, levels = {}) {
   const def = ENEMIES[enemyKey];
   if (!def) throw new Error(`Ennemi inconnu: ${enemyKey}`);
   const { width, height, hull, letters } = parseMap(def.map);
   const unknown = Object.keys(letters).filter((l) => !def.rooms[l]);
   if (unknown.length) throw new Error(`${enemyKey}: lettres sans salle (${unknown.join(", ")})`);
-  const rooms = Object.entries(def.rooms).map(([letter, [lineId, level]]) => {
+  const rooms = Object.entries(def.rooms).map(([letter, [lineId, fixedLevel]]) => {
+    const level = levels[letter] ?? fixedLevel;
     const line = lineOf(lineId);
     if (!line) throw new Error(`${enemyKey}: objet inconnu ${lineId}`);
     const fit = letters[letter] && fitShape(line.shape, letters[letter]);
@@ -110,8 +111,8 @@ const defOf = (r) => ({
 });
 
 /** Chiffres de jeu d'un ennemi, pour la doc et les tests (énergie, évasion, déplacement, puissance de feu). */
-export function statsOf(enemyKey) {
-  const e = layoutOf(enemyKey);
+export function statsOf(enemyKey, levels = {}) {
+  const e = layoutOf(enemyKey, levels);
   const rooms = Object.fromEntries(e.roomList.map((r) => [r.letter, defOf(r)]));
   const placements = e.roomList.map((r) => ({ id: r.letter, roomId: r.letter, x: r.at.x, y: r.at.y, rotation: r.rotation, status: "ok", powered: true, cooldown: 0, energy: 0 }));
   const bridges = e.roomList.filter((r) => r.system.role === "bridge");
@@ -132,14 +133,51 @@ export function statsOf(enemyKey) {
   };
 }
 
+/**
+ * Poids de tirage des niveaux Mk I, II, III selon la difficulté (★): le plus facile mélange les trois niveaux,
+ * le plus dur n'a presque que du Mk III.
+ */
+export const LEVEL_WEIGHTS = { 1: [1, 1, 1], 2: [2, 3, 2], 3: [1, 3, 5], 4: [0, 1, 4] };
+
+/** Tire un niveau (1 à 3) selon les poids; `rng` renvoie un nombre dans [0, 1). */
+export function pickLevel(weights, rng) {
+  const total = weights.reduce((a, b) => a + b, 0);
+  let r = rng() * total;
+  for (let i = 0; i < weights.length; i++) {
+    r -= weights[i];
+    if (r < 0) return i + 1;
+  }
+  return weights.length;
+}
+
+/**
+ * Niveaux aléatoires d'un ennemi ({ lettre: niveau }): chaque salle est tirée selon sa difficulté.
+ * Pour rester jouable, on monte d'abord le générateur jusqu'à couvrir l'énergie consommée; si même le Mk III
+ * ne suffit pas, on baisse d'un niveau la plus grosse consommatrice jusqu'à ce que ça tienne.
+ */
+export function rollLevels(enemyKey, rng = Math.random) {
+  const def = ENEMIES[enemyKey];
+  const weights = LEVEL_WEIGHTS[def.difficulty];
+  const levels = Object.fromEntries(Object.keys(def.rooms).map((l) => [l, pickLevel(weights, rng)]));
+  const reactor = Object.keys(def.rooms).find((l) => lineOf(def.rooms[l][0]).kind === "reactor");
+  const fits = () => { const { energy } = statsOf(enemyKey, levels); return energy.used <= energy.available; };
+  while (!fits() && levels[reactor] < 3) levels[reactor]++;
+  while (!fits()) {
+    const eater = Object.keys(levels).filter((l) => l !== reactor && levels[l] > 1 && layoutOf(enemyKey, levels).roomList.find((r) => r.letter === l).system.power > 0)
+      .sort((a, b) => levels[b] - levels[a])[0];
+    levels[eater]--;
+  }
+  return levels;
+}
+
 const TOKEN_IMG = "icons/svg/downgrade.svg";
 
 /**
  * Données Foundry d'un ennemi: acteur, objets « Salle » (avec leur _id) et placements dans la grille.
  * `newId` fournit les identifiants (aléatoires en jeu, stables pour le compendium).
  */
-export function enemyActorData(enemyKey, newId) {
-  const e = layoutOf(enemyKey);
+export function enemyActorData(enemyKey, newId, levels = {}) {
+  const e = layoutOf(enemyKey, levels);
   const items = e.roomList.map((r) => ({ _id: newId(`item:${enemyKey}:${r.letter}`), name: r.name, type: "room", system: r.system, letter: r.letter }));
   const placements = e.roomList.map((r, i) => ({
     id: newId(`placement:${enemyKey}:${r.letter}`), roomId: items[i]._id, x: r.at.x, y: r.at.y, rotation: r.rotation,

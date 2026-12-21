@@ -199,5 +199,7 @@
   "PRAZAN.Enemy.armed-cargo.role": "Armed cargo: slow and tough, fires from afar.",
   "PRAZAN.Enemy.assault.role": "Assault fighter: missiles and laser, a small shield.",
   "PRAZAN.Enemy.shield-frigate.role": "Shield frigate: two shields, long range.",
-  "PRAZAN.Enemy.torpedo-cruiser.role": "Heavy cruiser: Mk III torpedo, very dangerous."
+  "PRAZAN.Enemy.torpedo-cruiser.role": "Heavy cruiser: Mk III torpedo, very dangerous.",
+  "PRAZAN.RandomLevels": "Random levels",
+  "PRAZAN.RandomLevelsHint": "Catalog enemies: each room rolls a Mk I to III level, more often Mk III for harder enemies. Unchecked: the compendium's reference levels."
 }
