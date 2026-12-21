@@ -52,6 +52,17 @@
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "ennemis",
+      "label": "Ennemis Prazan",
+      "path": "packs/ennemis",
+      "type": "Actor",
+      "system": "prazan",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ]
 }

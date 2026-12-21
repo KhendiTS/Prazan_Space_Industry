@@ -1,0 +1,300 @@
+{
+  "_id": "TbA3PnJK4SutLdF7",
+  "name": "Drone d'essaim",
+  "type": "ship",
+  "img": "icons/svg/downgrade.svg",
+  "prototypeToken": {
+    "actorLink": true,
+    "displayName": 50,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/downgrade.svg"
+    }
+  },
+  "ownership": {
+    "default": 2
+  },
+  "system": {
+    "side": "enemy",
+    "evasion": 25,
+    "speed": 4,
+    "hull": {
+      "value": 4,
+      "max": 4
+    },
+    "grid": {
+      "width": 2,
+      "height": 2,
+      "hull": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ]
+    },
+    "placements": [
+      {
+        "id": "2a8SNkrkxyaG0kZ8",
+        "roomId": "yGOpQhHhf5hHELl4",
+        "x": 0,
+        "y": 0,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 2
+      },
+      {
+        "id": "IJ8vetDCK1ADA54V",
+        "roomId": "49xjvRKpIoaMRh9z",
+        "x": 1,
+        "y": 0,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 2
+      },
+      {
+        "id": "vwSFtuEKfs4RbgIt",
+        "roomId": "snyMhbM5EzwGBHp6",
+        "x": 0,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 2
+      },
+      {
+        "id": "QVCDYtLjNNc7E2Ls",
+        "roomId": "TcCxznaU9LPOxM4j",
+        "x": 1,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 2
+      }
+    ]
+  },
+  "folder": null,
+  "sort": 100,
+  "flags": {},
+  "items": [
+    {
+      "_id": "yGOpQhHhf5hHELl4",
+      "name": "Module de pilotage Mk I",
+      "type": "room",
+      "system": {
+        "role": "bridge",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 2,
+        "power": 0,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "bridge-micro",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!TbA3PnJK4SutLdF7.yGOpQhHhf5hHELl4"
+    },
+    {
+      "_id": "49xjvRKpIoaMRh9z",
+      "name": "Noyau compact Mk I",
+      "type": "room",
+      "system": {
+        "role": "reactor",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 2,
+        "power": 0,
+        "output": 2,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "reactor-micro",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!TbA3PnJK4SutLdF7.49xjvRKpIoaMRh9z"
+    },
+    {
+      "_id": "snyMhbM5EzwGBHp6",
+      "name": "Micro-propulseur Mk I",
+      "type": "room",
+      "system": {
+        "role": "engine",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 2,
+        "power": 1,
+        "output": 0,
+        "evasion": 6,
+        "speed": 1,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "engine-micro",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!TbA3PnJK4SutLdF7.snyMhbM5EzwGBHp6"
+    },
+    {
+      "_id": "TcCxznaU9LPOxM4j",
+      "name": "Laser léger Mk I",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 2,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "laser-light",
+          "level": 1
+        },
+        "weapon": {
+          "type": "laser",
+          "damage": 2,
+          "accuracy": 0,
+          "range": 4,
+          "cooldown": 0
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!TbA3PnJK4SutLdF7.TcCxznaU9LPOxM4j"
+    }
+  ],
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!actors!TbA3PnJK4SutLdF7"
+}

@@ -1,3 +1,5 @@
+import { ENEMIES, ENEMY_KEYS, enemyActorData } from "./logic/enemies.mjs";
+
 const room = (name, role, at, extra = {}) => ({ name, role, at, ...extra });
 const gun = (name, at, type, damage, cooldown, accuracy = 0, range = 6) => room(name, "weapon", at, { power: 1, weapon: { type, damage, accuracy, cooldown, range }, hp: 4 });
 
@@ -50,6 +52,7 @@ export const PREFABS = {
 
 /** Crée un acteur vaisseau, ses salles et leur placement. */
 export async function createPrefab(key, { carrierId = "" } = {}) {
+  if (ENEMIES[key]) return createEnemy(key);
   const prefab = PREFABS[key];
   if (!prefab) throw new Error(`Vaisseau prêt à l'emploi inconnu: ${key}`);
   const ship = await Actor.create({
@@ -76,5 +79,20 @@ export async function createPrefab(key, { carrierId = "" } = {}) {
     };
   });
   await ship.update({ "system.placements": placements });
+  return ship;
+}
+
+/** Ennemis construits avec les objets du catalogue (voir logic/enemies.mjs): liste pour le sélecteur du panneau. */
+export const ENEMY_PREFABS = ENEMY_KEYS.map((key) => ({ key, name: ENEMIES[key].name, difficulty: ENEMIES[key].difficulty, shipClass: ENEMIES[key].class }));
+
+/** Crée un vaisseau ennemi du catalogue, avec ses salles (objets Mk I à III) déjà placées. */
+export async function createEnemy(key) {
+  const { actor, items } = enemyActorData(key, () => foundry.utils.randomID());
+  const ship = await Actor.create({ ...actor, items });
+  // les salles gardent leur _id; si Foundry en avait donné d'autres, on rattache les placements dans l'ordre
+  const ids = new Set(ship.items.map((i) => i.id));
+  if (items.every((i) => ids.has(i._id))) return ship;
+  const created = [...ship.items];
+  await ship.update({ "system.placements": actor.system.placements.map((pl, i) => ({ ...pl, roomId: created[i].id })) });
   return ship;
 }

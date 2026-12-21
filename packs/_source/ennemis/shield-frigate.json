@@ -1,0 +1,578 @@
+{
+  "_id": "fHHLiDI1q9EqLrTi",
+  "name": "Frégate de bouclier",
+  "type": "ship",
+  "img": "icons/svg/downgrade.svg",
+  "prototypeToken": {
+    "actorLink": true,
+    "displayName": 50,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/downgrade.svg"
+    }
+  },
+  "ownership": {
+    "default": 2
+  },
+  "system": {
+    "side": "enemy",
+    "evasion": 5,
+    "speed": 3,
+    "hull": {
+      "value": 18,
+      "max": 18
+    },
+    "grid": {
+      "width": 6,
+      "height": 4,
+      "hull": [
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 5,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        }
+      ]
+    },
+    "placements": [
+      {
+        "id": "HDXM6HKn0NKrkCQx",
+        "roomId": "SuvXWveDOuEfC96R",
+        "x": 1,
+        "y": 0,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 5
+      },
+      {
+        "id": "0PXWOgwHA7RiC5Cm",
+        "roomId": "CEEgL3r0yyGwMTYU",
+        "x": 2,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 5
+      },
+      {
+        "id": "8D5vpWkfqbSyLeWD",
+        "roomId": "zr7ix66SPNaQS3tw",
+        "x": 0,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 5
+      },
+      {
+        "id": "eOgNCbRzWVrtD8RL",
+        "roomId": "5BmHFBcxSzbi3c1B",
+        "x": 4,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 5
+      },
+      {
+        "id": "7fh06CWamroqLspw",
+        "roomId": "Y4DTl8Mg1E8XCkoK",
+        "x": 1,
+        "y": 2,
+        "rotation": 180,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 5
+      },
+      {
+        "id": "lWjKblBMcje0SaQs",
+        "roomId": "xCHRHbGCXkeDyv5T",
+        "x": 4,
+        "y": 0,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 5
+      },
+      {
+        "id": "PF2xjiY0qLew8JTh",
+        "roomId": "ihjJw3BPKrPYUsyx",
+        "x": 4,
+        "y": 3,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 5
+      }
+    ]
+  },
+  "folder": null,
+  "sort": 500,
+  "flags": {},
+  "items": [
+    {
+      "_id": "SuvXWveDOuEfC96R",
+      "name": "Passerelle de frégate Mk II",
+      "type": "room",
+      "system": {
+        "role": "bridge",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "hp": 5,
+        "power": 0,
+        "output": 0,
+        "evasion": 2,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "bridge-frigate",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!fHHLiDI1q9EqLrTi.SuvXWveDOuEfC96R"
+    },
+    {
+      "_id": "CEEgL3r0yyGwMTYU",
+      "name": "Réacteur de frégate Mk II",
+      "type": "room",
+      "system": {
+        "role": "reactor",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "hp": 5,
+        "power": 0,
+        "output": 6,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "reactor-frigate",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!fHHLiDI1q9EqLrTi.CEEgL3r0yyGwMTYU"
+    },
+    {
+      "_id": "zr7ix66SPNaQS3tw",
+      "name": "Propulseur de frégate Mk II",
+      "type": "room",
+      "system": {
+        "role": "engine",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "hp": 5,
+        "power": 1,
+        "output": 0,
+        "evasion": 11,
+        "speed": 3,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "engine-frigate",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!fHHLiDI1q9EqLrTi.zr7ix66SPNaQS3tw"
+    },
+    {
+      "_id": "5BmHFBcxSzbi3c1B",
+      "name": "Générateur de bouclier Mk II",
+      "type": "room",
+      "system": {
+        "role": "shield",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "hp": 5,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": true,
+          "stat": "shield",
+          "value": 2
+        },
+        "catalog": {
+          "id": "shield-frigate",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!fHHLiDI1q9EqLrTi.5BmHFBcxSzbi3c1B"
+    },
+    {
+      "_id": "Y4DTl8Mg1E8XCkoK",
+      "name": "Générateur de bouclier Mk II",
+      "type": "room",
+      "system": {
+        "role": "shield",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "hp": 5,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": true,
+          "stat": "shield",
+          "value": 2
+        },
+        "catalog": {
+          "id": "shield-frigate",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 500,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!fHHLiDI1q9EqLrTi.Y4DTl8Mg1E8XCkoK"
+    },
+    {
+      "_id": "xCHRHbGCXkeDyv5T",
+      "name": "Canon laser Mk II",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "hp": 5,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "laser-medium",
+          "level": 2
+        },
+        "weapon": {
+          "type": "laser",
+          "damage": 4,
+          "accuracy": 5,
+          "range": 9,
+          "cooldown": 0
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 600,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!fHHLiDI1q9EqLrTi.xCHRHbGCXkeDyv5T"
+    },
+    {
+      "_id": "ihjJw3BPKrPYUsyx",
+      "name": "Lance-missiles Mk II",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "hp": 5,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "missile-medium",
+          "level": 2
+        },
+        "weapon": {
+          "type": "missile",
+          "damage": 6,
+          "accuracy": 5,
+          "range": 12,
+          "cooldown": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 700,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!fHHLiDI1q9EqLrTi.ihjJw3BPKrPYUsyx"
+    }
+  ],
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!actors!fHHLiDI1q9EqLrTi"
+}

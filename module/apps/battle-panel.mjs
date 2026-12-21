@@ -3,7 +3,7 @@ import { endTurn, getRound, requestBoard, requestDrone, requestEngineer, request
 import { ENGINEER_ACTIONS } from "../logic/combat.mjs";
 import { budgetOf, distanceBetween, placeAllTokens, weaponInRange } from "../combat/map.mjs";
 import { crewOf, speedOf } from "../combat/crew.mjs";
-import { PREFABS, createPrefab } from "../prefabs.mjs";
+import { ENEMY_PREFABS, PREFABS, createPrefab } from "../prefabs.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
@@ -92,7 +92,8 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       careRooms: (attackerView?.rooms ?? []).map((r) => ({
         ...r, canRepair: r.hp < r.maxHp || r.status === "panne", onFire: r.status === "feu"
       })).filter((r) => r.canRepair || r.onFire),
-      prefabs: Object.entries(PREFABS).map(([key, p]) => ({ key, name: `${p.name} (${game.i18n.localize(`PRAZAN.Side.${p.side}`)})` }))
+      prefabs: Object.entries(PREFABS).map(([key, p]) => ({ key, name: `${p.name} (${game.i18n.localize(`PRAZAN.Side.${p.side}`)})` })),
+      enemyPrefabs: ENEMY_PREFABS.map((e) => ({ key: e.key, name: `${e.name} · ${"★".repeat(e.difficulty)}`, title: game.i18n.localize(`PRAZAN.Enemy.${e.key}.role`) }))
     };
   }
 
