@@ -28,6 +28,11 @@
     "output": 0,
     "evasion": 7,
     "speed": 3,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "engine-cruiser",
       "level": 2

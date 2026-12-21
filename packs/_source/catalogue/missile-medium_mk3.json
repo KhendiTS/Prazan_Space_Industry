@@ -20,6 +20,11 @@
     "output": 0,
     "evasion": 0,
     "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "missile-medium",
       "level": 3
@@ -33,7 +38,7 @@
     }
   },
   "folder": "r8yeOLpuWCIPZ7Ds",
-  "sort": 2900,
+  "sort": 7400,
   "ownership": {
     "default": 0
   },

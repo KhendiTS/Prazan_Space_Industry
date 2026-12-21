@@ -11,9 +11,9 @@ const OUT = new URL("../packs/catalogue", import.meta.url).pathname;
 /** Identifiant stable de 16 caractères (les mêmes objets gardent le même id à chaque génération). */
 const idOf = (key) => createHash("sha1").update(`prazan:${key}`).digest("base64").replace(/[^A-Za-z0-9]/g, "").slice(0, 16);
 
-const FOLDERS = { engine: "Moteurs", laser: "Canons laser", missile: "Lance-missiles", torpedo: "Lance-torpilles" };
-const IMG = { engine: "icons/svg/upgrade.svg", laser: "icons/svg/lightning.svg", missile: "icons/svg/target.svg", torpedo: "icons/svg/explosion.svg" };
-const folderKey = (line) => (line.kind === "engine" ? "engine" : line.type);
+const FOLDERS = { engine: "Moteurs", reactor: "Générateurs", bridge: "Ponts", shield: "Boucliers", laser: "Canons laser", missile: "Lance-missiles", torpedo: "Lance-torpilles" };
+const IMG = { engine: "icons/svg/upgrade.svg", reactor: "icons/svg/sun.svg", bridge: "icons/svg/eye.svg", shield: "icons/svg/shield.svg", laser: "icons/svg/lightning.svg", missile: "icons/svg/target.svg", torpedo: "icons/svg/explosion.svg" };
+const folderKey = (line) => (line.kind === "weapon" ? line.type : line.kind);
 const stats = { coreVersion: "14.371", systemId: "prazan", systemVersion: "0.1.0", createdTime: 0, modifiedTime: 0, lastModifiedBy: null };
 
 rmSync(SRC, { recursive: true, force: true });

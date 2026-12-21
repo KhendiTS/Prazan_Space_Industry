@@ -20,6 +20,11 @@
     "output": 0,
     "evasion": 0,
     "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "torpedo-medium",
       "level": 1
@@ -33,7 +38,7 @@
     }
   },
   "folder": "niUw7ziiTFmAm1kR",
-  "sort": 3300,
+  "sort": 7800,
   "ownership": {
     "default": 0
   },

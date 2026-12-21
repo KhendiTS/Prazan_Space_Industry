@@ -1,0 +1,45 @@
+{
+  "_id": "pLEm4oYOYsg6nfVB",
+  "name": "Module de pilotage Mk I",
+  "type": "room",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "role": "bridge",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "hp": 2,
+    "power": 0,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
+    "catalog": {
+      "id": "bridge-micro",
+      "level": 1
+    }
+  },
+  "folder": "nvtqPsOICHzWCZZP",
+  "sort": 3000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!pLEm4oYOYsg6nfVB"
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "CBkCxuM1StRe5net",
+  "name": "Passerelle de frégate Mk II",
+  "type": "room",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "role": "bridge",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "hp": 5,
+    "power": 0,
+    "output": 0,
+    "evasion": 2,
+    "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
+    "catalog": {
+      "id": "bridge-frigate",
+      "level": 2
+    }
+  },
+  "folder": "nvtqPsOICHzWCZZP",
+  "sort": 3700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!CBkCxuM1StRe5net"
+}

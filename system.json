@@ -44,7 +44,7 @@
   "packs": [
     {
       "name": "catalogue",
-      "label": "Catalogue Prazan: moteurs et canons",
+      "label": "Catalogue Prazan",
       "path": "packs/catalogue",
       "type": "Item",
       "system": "prazan",

@@ -1,0 +1,49 @@
+{
+  "_id": "mT9c7zU4RDI0LHbR",
+  "name": "Réacteur de frégate Mk I",
+  "type": "room",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "role": "reactor",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "hp": 4,
+    "power": 0,
+    "output": 5,
+    "evasion": 0,
+    "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
+    "catalog": {
+      "id": "reactor-frigate",
+      "level": 1
+    }
+  },
+  "folder": "MRS9mZQJa5xVn0KH",
+  "sort": 2100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!mT9c7zU4RDI0LHbR"
+}

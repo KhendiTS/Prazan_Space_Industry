@@ -16,6 +16,11 @@
     "output": 0,
     "evasion": 0,
     "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "missile-light",
       "level": 3
@@ -29,7 +34,7 @@
     }
   },
   "folder": "r8yeOLpuWCIPZ7Ds",
-  "sort": 2600,
+  "sort": 7100,
   "ownership": {
     "default": 0
   },

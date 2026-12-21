@@ -16,6 +16,11 @@
     "output": 0,
     "evasion": 14,
     "speed": 3,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "engine-fighter",
       "level": 2

@@ -28,6 +28,11 @@
     "output": 0,
     "evasion": 0,
     "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "torpedo-heavy",
       "level": 2
@@ -41,7 +46,7 @@
     }
   },
   "folder": "niUw7ziiTFmAm1kR",
-  "sort": 3700,
+  "sort": 8200,
   "ownership": {
     "default": 0
   },

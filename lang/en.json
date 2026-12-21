@@ -184,5 +184,7 @@
   "PRAZAN.Upgrade.damage": "Damage",
   "PRAZAN.Upgrade.accuracy": "Accuracy",
   "PRAZAN.Upgrade.range": "Range",
+  "PRAZAN.Upgrade.output": "Power output",
+  "PRAZAN.Upgrade.shield": "Neighbor shield",
   "PRAZAN.Upgrade.cooldown": "Cooldown"
 }

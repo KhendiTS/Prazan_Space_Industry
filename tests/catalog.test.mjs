@@ -13,8 +13,9 @@ test("catalogue: identifiants uniques, classes connues, trois niveaux partout", 
   }
 });
 
-test("catalogue: chaque classe de vaisseau a au moins un moteur et un canon", () => {
+test("catalogue: chaque classe de vaisseau a au moins un moteur, un canon, un générateur, un pont et un bouclier", () => {
   for (const cls of SHIP_CLASSES) {
+    for (const kind of ["reactor", "bridge", "shield"]) assert.ok(CATALOG.some((l) => l.kind === kind && l.classes.includes(cls)), `${kind} ${cls}`);
     assert.ok(CATALOG.some((l) => l.kind === "engine" && l.classes.includes(cls)), `moteur ${cls}`);
     assert.ok(CATALOG.some((l) => l.kind === "weapon" && l.classes.includes(cls)), `canon ${cls}`);
   }
@@ -44,7 +45,13 @@ test("catalogue: un niveau n'est jamais pire que le précédent (hors énergie c
       const b = levelSystem(line, lv + 1);
       assert.ok(b.hp >= a.hp, `${line.id} PV`);
       assert.ok(b.power >= a.power, `${line.id} énergie ne baisse pas`);
-      if (line.kind === "engine") {
+      if (line.kind === "reactor") {
+        assert.ok(b.output >= a.output, `${line.id} énergie produite`);
+      } else if (line.kind === "bridge") {
+        assert.ok(b.evasion >= a.evasion, `${line.id} évasion`);
+      } else if (line.kind === "shield") {
+        assert.ok(b.neighborEffect.value >= a.neighborEffect.value, `${line.id} bouclier`);
+      } else if (line.kind === "engine") {
         assert.ok(b.evasion >= a.evasion && b.speed >= a.speed, `${line.id} moteur`);
       } else {
         assert.ok(b.weapon.damage >= a.weapon.damage && b.weapon.accuracy >= a.weapon.accuracy && b.weapon.range >= a.weapon.range, `${line.id} arme`);
@@ -67,6 +74,30 @@ test("catalogue: les armes respectent la règle de leur type", () => {
   }
 });
 
+test("générateurs, ponts et boucliers: rôle, chiffres et effet de voisinage", () => {
+  for (const line of CATALOG.filter((l) => ["reactor", "bridge", "shield"].includes(l.kind))) {
+    for (let lv = 1; lv <= MAX_LEVEL; lv++) {
+      const sys = levelSystem(line, lv);
+      assert.equal(sys.role, line.kind);
+      if (line.kind === "reactor") assert.ok(sys.output > 0 && sys.power === 0, `${line.id}: produit, ne consomme rien`);
+      else assert.equal(sys.output, 0, line.id);
+      if (line.kind === "shield") {
+        assert.deepEqual([sys.neighborEffect.enabled, sys.neighborEffect.stat], [true, "shield"]);
+        assert.ok(sys.power >= 1 && sys.neighborEffect.value >= 1, line.id);
+      } else assert.equal(sys.neighborEffect.enabled, false, line.id);
+    }
+  }
+  assert.equal(levelSystem(lineOf("bridge-fighter"), 1).evasion, 0);
+  assert.ok(levelSystem(lineOf("bridge-fighter"), 3).evasion > 0);
+});
+
+test("la taille des salles suit la classe du vaisseau", () => {
+  const cells = (id) => lineOf(id).shape.length;
+  assert.ok(cells("reactor-micro") < cells("reactor-frigate") && cells("reactor-frigate") < cells("reactor-cruiser"));
+  assert.ok(cells("shield-fighter") < cells("shield-frigate") && cells("shield-frigate") < cells("shield-cruiser"));
+  assert.ok(levelSystem(lineOf("shield-cruiser"), 1).hp > levelSystem(lineOf("shield-micro"), 1).hp);
+});
+
 test("upgradeOf: passe au niveau suivant, garde la forme, s'arrête au maximum", () => {
   const up = upgradeOf({ id: "laser-light", level: 1 });
   assert.equal(up.level, 2);
@@ -82,6 +113,13 @@ test("upgradeDiff: liste les chiffres qui changent", () => {
   const diff = upgradeDiff(lineOf("engine-fighter"), 1);
   assert.deepEqual(diff.find((d) => d.key === "speed"), { key: "speed", from: 2, to: 3 });
   assert.equal(diff.some((d) => d.key === "power"), false);
+});
+
+test("upgradeDiff: réacteur et bouclier", () => {
+  assert.deepEqual(upgradeDiff(lineOf("reactor-frigate"), 1), [{ key: "hp", from: 4, to: 5 }, { key: "output", from: 5, to: 6 }]);
+  assert.deepEqual(upgradeDiff(lineOf("shield-frigate"), 2).map((d) => d.key), ["hp", "power", "shield"]);
+  assert.equal(upgradeOf({ id: "shield-frigate", level: 1 }).patch.neighborEffect.value, 2);
+  assert.equal(upgradeOf({ id: "shield-frigate", level: 2 }).patch.neighborEffect.value, 3);
 });
 
 test("allItems: un objet par ligne et par niveau, noms en Mk I à III", () => {
