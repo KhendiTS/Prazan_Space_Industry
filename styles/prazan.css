@@ -79,11 +79,6 @@
 .target-grid .ship-room-cell { cursor: crosshair; }
 .target-grid .ship-room-cell.targeted { background: #7a3b2e; box-shadow: inset 0 0 0 2px #ffb347; }
 
-.ship-sheet .stat { flex-wrap: wrap; }
-.ship-sheet .stat span, .ship-sheet .stat label { white-space: nowrap; }
-.ship-sheet .stat select { width: auto; flex: 0 0 auto; }
-.ship-sheet .stat label { flex: 0 0 auto; margin-right: 0.25rem; }
-.ship-sheet .stat > label:first-child { flex: 1; }
 .ship-room-cell .room-actions { gap: 4px; }
 .ship-room-cell .room-hp { font-size: 0.7rem; }
 .battle-side .stat select { flex: 1; min-width: 0; width: auto; }
@@ -195,3 +190,18 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 /* Défilement: Foundry masque le débordement du contenu des fenêtres; on le rend défilable. */
 .application.prazan .window-content { overflow-x: hidden; overflow-y: auto; min-height: 0; }
 .application.prazan .window-content > form, .application.prazan .window-content > section { min-height: min-content; }
+
+/* Fiche de vaisseau: rangées de champs (libellé + contrôle), qui passent à la ligne sans déborder */
+.ship-sheet .ship-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.ship-sheet .field { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+.ship-sheet .field.grow { flex: 1 1 12rem; }
+.ship-sheet .field.grow select { flex: 1; min-width: 0; }
+.ship-sheet .field > label { color: var(--prazan-accent); font-family: var(--prazan-font); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; white-space: nowrap; }
+.ship-sheet .field input[type="number"] { width: 4rem; text-align: center; background: var(--prazan-panel); border-color: var(--prazan-line); color: #fff; }
+.ship-sheet .field select { width: auto; max-width: 100%; }
+.ship-sheet .field input[type="checkbox"] { margin: 0; }
+.ship-sheet .ship-actions button { width: auto; padding: 0 10px; }
+.ship-sheet fieldset.ship-setup { display: flex; flex-direction: column; gap: 0.6rem; border: 1px solid var(--prazan-line); border-radius: 4px; padding: 0.6rem 0.75rem; margin: 0; min-width: 0; }
+.ship-sheet .ship-layout { min-width: 0; }
+.prazan .ship-room-cell .room-actions select { min-width: 0; width: auto; max-width: 100%; padding: 0 2px; }
+.prazan .ship-room-cell .room-actions a { color: #dff3ff; }

@@ -2,47 +2,72 @@
   <header>
     <input type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'PRAZAN.Name'}}">
   </header>
-  <div class="stat">
-    <label>{{localize "PRAZAN.Hull"}}</label>
-    {{#if construct}}
-    <input type="number" name="system.hull.value" value="{{system.hull.value}}" min="0">
-    <span>/</span>
-    <input type="number" name="system.hull.max" value="{{system.hull.max}}" min="1">
-    {{else}}<span>{{system.hull.value}} / {{system.hull.max}}</span>{{/if}}
-    <label>{{localize "PRAZAN.Energy"}}</label>
-    <span class="energy {{#if (gt energy.used energy.available)}}over{{/if}}">{{energy.used}} / {{energy.available}}</span>
-    <label>{{localize "PRAZAN.EvasionTotal"}}</label>
-    <span>{{evasion}}</span>
+  <div class="ship-row">
+    <div class="field">
+      <label>{{localize "PRAZAN.Hull"}}</label>
+      {{#if construct}}
+      <input type="number" name="system.hull.value" value="{{system.hull.value}}" min="0">
+      <span>/</span>
+      <input type="number" name="system.hull.max" value="{{system.hull.max}}" min="1">
+      {{else}}<span>{{system.hull.value}} / {{system.hull.max}}</span>{{/if}}
+    </div>
+    <div class="field">
+      <label>{{localize "PRAZAN.Energy"}}</label>
+      <span class="energy {{#if (gt energy.used energy.available)}}over{{/if}}">{{energy.used}} / {{energy.available}}</span>
+    </div>
+    <div class="field">
+      <label>{{localize "PRAZAN.EvasionTotal"}}</label>
+      <span>{{evasion}}</span>
+    </div>
+  </div>
+  <div class="ship-row ship-actions">
     <button type="button" data-action="openBattle"><i class="fa-solid fa-crosshairs"></i> {{localize "PRAZAN.Battle"}}</button>
     <button type="button" data-action="openShipMap"><i class="fa-solid fa-people-group"></i> {{localize "PRAZAN.ShipMap"}}</button>
     {{#if isGM}}<button type="button" data-action="toggleConstruct" class="{{#if construct}}active{{/if}}"><i class="fa-solid fa-screwdriver-wrench"></i> {{#if construct}}{{localize "PRAZAN.ConstructDone"}}{{else}}{{localize "PRAZAN.Construct"}}{{/if}}</button>{{/if}}
   </div>
   {{#if construct}}
-  <div class="stat">
-    <label>{{localize "PRAZAN.Grid"}}</label>
-    <input type="number" name="system.grid.width" value="{{system.grid.width}}" min="1">
-    <span>×</span>
-    <input type="number" name="system.grid.height" value="{{system.grid.height}}" min="1">
-    <button type="button" data-action="toggleHullEdit" class="{{#if editHull}}active{{/if}}">
-      <i class="fa-solid fa-pen-ruler"></i> {{#if editHull}}{{localize "PRAZAN.EditHullDone"}}{{else}}{{localize "PRAZAN.EditHull"}}{{/if}}
-    </button>
-    <label>{{localize "PRAZAN.SideLabel"}}</label>
-    <select name="system.side">
-      <option value="player" {{#if (eq system.side "player")}}selected{{/if}}>{{localize "PRAZAN.Side.player"}}</option>
-      <option value="enemy" {{#if (eq system.side "enemy")}}selected{{/if}}>{{localize "PRAZAN.Side.enemy"}}</option>
-    </select>
-  </div>
-  <div class="stat">
-    <label>{{localize "PRAZAN.Drone"}}</label>
-    <input type="checkbox" name="system.drone.isDrone" {{#if system.drone.isDrone}}checked{{/if}}>
-    {{#if system.drone.isDrone}}
-    <label>{{localize "PRAZAN.Carrier"}}</label>
-    <select name="system.drone.carrier"><option value="">—</option>{{#each carriers}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
-    <label>{{localize "PRAZAN.Deployed"}}</label><input type="checkbox" name="system.drone.deployed" {{#if system.drone.deployed}}checked{{/if}}>
-    {{/if}}
-    <label>{{localize "PRAZAN.Speed"}}</label>
-    <input type="number" name="system.speed" value="{{system.speed}}" min="0">
-  </div>
+  <fieldset class="ship-setup">
+    <div class="ship-row">
+      <div class="field">
+        <label>{{localize "PRAZAN.Grid"}}</label>
+        <input type="number" name="system.grid.width" value="{{system.grid.width}}" min="1">
+        <span>×</span>
+        <input type="number" name="system.grid.height" value="{{system.grid.height}}" min="1">
+      </div>
+      <button type="button" data-action="toggleHullEdit" class="{{#if editHull}}active{{/if}}">
+        <i class="fa-solid fa-pen-ruler"></i> {{#if editHull}}{{localize "PRAZAN.EditHullDone"}}{{else}}{{localize "PRAZAN.EditHull"}}{{/if}}
+      </button>
+    </div>
+    <div class="ship-row">
+      <div class="field">
+        <label>{{localize "PRAZAN.SideLabel"}}</label>
+        <select name="system.side">
+          <option value="player" {{#if (eq system.side "player")}}selected{{/if}}>{{localize "PRAZAN.Side.player"}}</option>
+          <option value="enemy" {{#if (eq system.side "enemy")}}selected{{/if}}>{{localize "PRAZAN.Side.enemy"}}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>{{localize "PRAZAN.Speed"}}</label>
+        <input type="number" name="system.speed" value="{{system.speed}}" min="0">
+      </div>
+    </div>
+    <div class="ship-row">
+      <div class="field">
+        <label>{{localize "PRAZAN.Drone"}}</label>
+        <input type="checkbox" name="system.drone.isDrone" {{#if system.drone.isDrone}}checked{{/if}}>
+      </div>
+      {{#if system.drone.isDrone}}
+      <div class="field grow">
+        <label>{{localize "PRAZAN.Carrier"}}</label>
+        <select name="system.drone.carrier"><option value="">—</option>{{#each carriers}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+      </div>
+      <div class="field">
+        <label>{{localize "PRAZAN.Deployed"}}</label>
+        <input type="checkbox" name="system.drone.deployed" {{#if system.drone.deployed}}checked{{/if}}>
+      </div>
+      {{/if}}
+    </div>
+  </fieldset>
   {{#if editHull}}<p class="hint">{{localize "PRAZAN.HullHint"}}</p>{{/if}}
   {{/if}}
 
