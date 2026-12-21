@@ -1,5 +1,5 @@
 import { buildShipView } from "../sheets/ship-view.mjs";
-import { endTurn, getRound, requestBoard, requestCrewMove, requestDrone, requestEngineer, requestFire, requestLaserEnergy, requestRepel, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
+import { endTurn, getRound, requestBoard, requestDrone, requestEngineer, requestFire, requestLaserEnergy, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
 import { ENGINEER_ACTIONS } from "../logic/combat.mjs";
 import { budgetOf, distanceBetween, placeAllTokens, weaponInRange } from "../combat/map.mjs";
 import { crewOf, speedOf } from "../combat/crew.mjs";
@@ -13,15 +13,13 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     id: "prazan-battle",
     classes: ["prazan", "battle"],
     window: { title: "PRAZAN.Battle", resizable: true },
-    position: { width: 860, height: "auto" },
+    position: { width: 760, height: "auto" },
     actions: {
       targetRoom: BattlePanel.#onTargetRoom,
       fire: BattlePanel.#onFire,
       laserEnergy: BattlePanel.#onLaserEnergy,
       engineer: BattlePanel.#onEngineer,
       toggleDrone: BattlePanel.#onToggleDrone,
-      moveCrew: BattlePanel.#onMoveCrew,
-      crewToken: BattlePanel.#onCrewToken,
       openShipMap: BattlePanel.#onOpenShipMap,
       board: BattlePanel.#onBoard,
       sendBoarder: BattlePanel.#onSendBoarder,
@@ -40,6 +38,8 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
   targetId = null;
   targetPlacementId = null;
   shooterId = null;
+  /** Sections repliables ouvertes, gardées d'un rendu à l'autre. */
+  #open = new Set();
 
   async _prepareContext(options) {
     const attacker = game.actors.get(this.attackerId);
@@ -82,20 +82,26 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       engineering: game.actors.get(this.shooterId)?.system.skills.engineering ?? DEFAULT_SKILL,
       engineerUsed: attacker?.system.actions.engineer ?? 0,
       engineerMax: ENGINEER_ACTIONS,
+      needsCare: (attackerView?.rooms ?? []).some((r) => r.hp < r.maxHp || r.status === "panne" || r.status === "feu"),
       engineerLeft: ENGINEER_ACTIONS - (attacker?.system.actions.engineer ?? 0),
       boost: attacker?.system.boost,
       drones: game.actors.filter((a) => a.type === "ship" && a.system.drone.isDrone && a.system.drone.carrier === this.attackerId && a.testUserPermission(game.user, "OBSERVER"))
         .map((a) => ({ id: a.id, name: a.name, hull: `${a.system.hull.value} / ${a.system.hull.max}`, deployed: a.system.drone.deployed })),
       isDrone: attacker?.system.drone.isDrone ?? false,
-      ownRooms: (attackerView?.rooms ?? []).map((r) => ({
+      // seules les salles qui ont besoin de l'ingénieur sont listées
+      careRooms: (attackerView?.rooms ?? []).map((r) => ({
         ...r, canRepair: r.hp < r.maxHp || r.status === "panne", onFire: r.status === "feu"
-      })),
+      })).filter((r) => r.canRepair || r.onFire),
       prefabs: Object.entries(PREFABS).map(([key, p]) => ({ key, name: `${p.name} (${game.i18n.localize(`PRAZAN.Side.${p.side}`)})` }))
     };
   }
 
   _onRender(context, options) {
     super._onRender?.(context, options);
+    for (const d of this.element.querySelectorAll("details[data-section]")) {
+      d.open = this.#open.has(d.dataset.section);
+      d.addEventListener("toggle", () => d.open ? this.#open.add(d.dataset.section) : this.#open.delete(d.dataset.section));
+    }
     this.element.querySelector("[name=target]")?.addEventListener("change", (ev) => {
       this.targetId = ev.target.value;
       this.targetPlacementId = null;
@@ -122,22 +128,6 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onLaserEnergy(event, target) {
     await requestLaserEnergy({ shipId: this.attackerId, placementId: target.dataset.placementId, delta: Number(target.dataset.delta) });
-  }
-
-  static async #onMoveCrew(event, target) {
-    if (!this.shooterId) return;
-    await requestCrewMove({ shipId: this.attackerId, actorId: this.shooterId, x: Number(target.dataset.x), y: Number(target.dataset.y) });
-  }
-
-  // clic sur un jeton: un abordeur est attaqué par le personnage choisi, un personnage devient le personnage actif
-  static async #onCrewToken(event, target) {
-    event.stopPropagation();
-    if (target.dataset.boarder === "true") {
-      await requestRepel({ shipId: this.attackerId, actorId: this.shooterId, targetCrewId: target.dataset.crewId });
-    } else if (target.dataset.actorId) {
-      this.shooterId = target.dataset.actorId;
-      this.render();
-    }
   }
 
   static #onOpenShipMap() {
