@@ -159,5 +159,9 @@
   "PRAZAN.Dodge.Prompt": "{attacker} tire une torpille ({weapon}) sur {ship}. Esquiver (évasion +{bonus}) ?",
   "PRAZAN.Dodge.Left": "Points de mouvement restants: {left}",
   "PRAZAN.Dodge.Yes": "Esquiver (-{cost} mouvement)",
-  "PRAZAN.Dodge.No": "Encaisser"
+  "PRAZAN.Dodge.No": "Encaisser",
+  "PRAZAN.Construct": "Construction",
+  "PRAZAN.ConstructDone": "Terminer la construction",
+  "PRAZAN.GMTools": "Outils du MJ",
+  "PRAZAN.NothingToFix": "Rien à réparer."
 }

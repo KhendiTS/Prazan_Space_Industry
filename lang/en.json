@@ -159,5 +159,9 @@
   "PRAZAN.Dodge.Prompt": "{attacker} fires a torpedo ({weapon}) at {ship}. Dodge (evasion +{bonus})?",
   "PRAZAN.Dodge.Left": "Movement points left: {left}",
   "PRAZAN.Dodge.Yes": "Dodge (-{cost} movement)",
-  "PRAZAN.Dodge.No": "Take the hit"
+  "PRAZAN.Dodge.No": "Take the hit",
+  "PRAZAN.Construct": "Build mode",
+  "PRAZAN.ConstructDone": "Done building",
+  "PRAZAN.GMTools": "GM tools",
+  "PRAZAN.NothingToFix": "Nothing to repair."
 }
