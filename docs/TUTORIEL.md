@@ -105,3 +105,8 @@ Ce bouton **« Améliorer au niveau suivant »** reste réservé au **MJ** (réc
 ## Le déplacement des moteurs
 
 Un nouveau champ **« Déplacement (moteur, cases) »** de la fiche de salle donne les cases de déplacement ajoutées par ce moteur quand il est actif (en marche, alimenté). La valeur par défaut est 2, comme avant le catalogue, donc les anciens vaisseaux n'ont rien à changer. Un moteur en panne, en feu ou éteint ne compte plus. Les valeurs du catalogue sont dans `module/logic/catalog.mjs`; après un changement, `npm install` puis `npm run build:packs` régénère le compendium.
+
+
+## Ennemis construits avec le catalogue
+
+Six vaisseaux ennemis (drone d'essaim, chasseur éclaireur, cargo armé, chasseur d'assaut, frégate de bouclier, croiseur lourd torpilleur) sont faits uniquement d'objets du catalogue, de Mk I à Mk III. Le MJ les crée depuis le panneau de combat (Outils du MJ, groupe « Ennemis du catalogue ») ou depuis le compendium d'acteurs « Ennemis Prazan ». Leurs fiches (rôle, menace, conseils) sont dans `docs/ENNEMIS.md`.

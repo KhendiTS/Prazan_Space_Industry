@@ -1,9 +1,10 @@
-// Génère le compendium « Catalogue Prazan » (packs/catalogue) depuis module/logic/catalog.mjs.
+// Génère les compendiums « Catalogue Prazan » (packs/catalogue, depuis module/logic/catalog.mjs) et « Ennemis Prazan » (packs/ennemis, depuis module/logic/enemies.mjs).
 // Usage: npm install && npm run build:packs   (les sources JSON lisibles vont dans packs/_source/catalogue)
 import { createHash } from "node:crypto";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
 import { CATALOG, allItems } from "../module/logic/catalog.mjs";
+import { ENEMY_KEYS, enemyActorData } from "../module/logic/enemies.mjs";
 
 const SRC = new URL("../packs/_source/catalogue/", import.meta.url).pathname;
 const OUT = new URL("../packs/catalogue", import.meta.url).pathname;
@@ -38,3 +39,22 @@ allItems().forEach(({ name, line, level, system }, i) => {
 rmSync(OUT, { recursive: true, force: true });
 await compilePack(SRC, OUT, { log: false });
 console.log(`${CATALOG.length} lignes, ${allItems().length} objets -> ${OUT}`);
+
+// Compendium d'acteurs: les ennemis du catalogue, salles embarquées et déjà placées (mêmes ids à chaque génération).
+const ENEMY_SRC = new URL("../packs/_source/ennemis/", import.meta.url).pathname;
+const ENEMY_OUT = new URL("../packs/ennemis", import.meta.url).pathname;
+rmSync(ENEMY_SRC, { recursive: true, force: true });
+mkdirSync(ENEMY_SRC, { recursive: true });
+ENEMY_KEYS.forEach((enemyKey, i) => {
+  const { actor, items } = enemyActorData(enemyKey, (k) => idOf(k));
+  const _id = idOf(`actor:${enemyKey}`);
+  const doc = {
+    _id, ...actor, folder: null, sort: (i + 1) * 100, flags: {},
+    items: items.map((item, n) => ({ ...item, img: "icons/svg/item-bag.svg", folder: null, sort: (n + 1) * 100, ownership: { default: 0 }, flags: {}, effects: [], _stats: stats, _key: `!actors.items!${_id}.${item._id}` })),
+    effects: [], _stats: stats, _key: `!actors!${_id}`
+  };
+  writeFileSync(`${ENEMY_SRC}${enemyKey}.json`, JSON.stringify(doc, null, 2));
+});
+rmSync(ENEMY_OUT, { recursive: true, force: true });
+await compilePack(ENEMY_SRC, ENEMY_OUT, { log: false });
+console.log(`${ENEMY_KEYS.length} ennemis -> ${ENEMY_OUT}`);

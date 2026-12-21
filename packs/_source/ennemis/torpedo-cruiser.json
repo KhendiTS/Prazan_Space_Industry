@@ -1,0 +1,669 @@
+{
+  "_id": "iVicv5hqWEsQwQ6S",
+  "name": "Croiseur lourd torpilleur",
+  "type": "ship",
+  "img": "icons/svg/downgrade.svg",
+  "prototypeToken": {
+    "actorLink": true,
+    "displayName": 50,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/downgrade.svg"
+    }
+  },
+  "ownership": {
+    "default": 2
+  },
+  "system": {
+    "side": "enemy",
+    "evasion": 0,
+    "speed": 2,
+    "hull": {
+      "value": 28,
+      "max": 28
+    },
+    "grid": {
+      "width": 8,
+      "height": 5,
+      "hull": [
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 5,
+          "y": 0
+        },
+        {
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 4
+        }
+      ]
+    },
+    "placements": [
+      {
+        "id": "xK3b6WBO6A8O9RGK",
+        "roomId": "0MEEb1dKxwwlyOdR",
+        "x": 6,
+        "y": 0,
+        "rotation": 270,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 6
+      },
+      {
+        "id": "E658XMReyKaG3BlO",
+        "roomId": "9hY9TgNdmjpD2l9B",
+        "x": 1,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 10
+      },
+      {
+        "id": "h1iUHB6YzqDU3lcB",
+        "roomId": "quDkIluW41OaxDEs",
+        "x": 0,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 6
+      },
+      {
+        "id": "V6eQn8ZjqfffW8qQ",
+        "roomId": "VSbCAU2984uq0Ldi",
+        "x": 3,
+        "y": 0,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 6
+      },
+      {
+        "id": "yAuAIU56KHB3eYL0",
+        "roomId": "weryR3J2iDkZmP2M",
+        "x": 3,
+        "y": 3,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 8
+      },
+      {
+        "id": "HIjkcHWXd3ruJe3L",
+        "roomId": "OnRFSo2Y67E53pFQ",
+        "x": 5,
+        "y": 3,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 6
+      },
+      {
+        "id": "1iUTt9QOwOHZ2Sek",
+        "roomId": "iYMMiaT6pRmLkebY",
+        "x": 6,
+        "y": 3,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 4
+      }
+    ]
+  },
+  "folder": null,
+  "sort": 600,
+  "flags": {},
+  "items": [
+    {
+      "_id": "0MEEb1dKxwwlyOdR",
+      "name": "Pont de commandement Mk II",
+      "type": "room",
+      "system": {
+        "role": "bridge",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "hp": 6,
+        "power": 0,
+        "output": 0,
+        "evasion": 1,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "bridge-cruiser",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!iVicv5hqWEsQwQ6S.0MEEb1dKxwwlyOdR"
+    },
+    {
+      "_id": "9hY9TgNdmjpD2l9B",
+      "name": "Cœur de croiseur Mk III",
+      "type": "room",
+      "system": {
+        "role": "reactor",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "hp": 10,
+        "power": 0,
+        "output": 11,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "reactor-cruiser",
+          "level": 3
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!iVicv5hqWEsQwQ6S.9hY9TgNdmjpD2l9B"
+    },
+    {
+      "_id": "quDkIluW41OaxDEs",
+      "name": "Tuyère de croiseur Mk I",
+      "type": "room",
+      "system": {
+        "role": "engine",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "hp": 6,
+        "power": 2,
+        "output": 0,
+        "evasion": 5,
+        "speed": 2,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "engine-cruiser",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!iVicv5hqWEsQwQ6S.quDkIluW41OaxDEs"
+    },
+    {
+      "_id": "VSbCAU2984uq0Ldi",
+      "name": "Dôme de croiseur Mk I",
+      "type": "room",
+      "system": {
+        "role": "shield",
+        "shape": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "hp": 6,
+        "power": 2,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": true,
+          "stat": "shield",
+          "value": 2
+        },
+        "catalog": {
+          "id": "shield-cruiser",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!iVicv5hqWEsQwQ6S.VSbCAU2984uq0Ldi"
+    },
+    {
+      "_id": "weryR3J2iDkZmP2M",
+      "name": "Torpilleur lourd Mk III",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "hp": 8,
+        "power": 3,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "torpedo-heavy",
+          "level": 3
+        },
+        "weapon": {
+          "type": "torpedo",
+          "damage": 15,
+          "accuracy": 5,
+          "range": 14,
+          "cooldown": 3
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 500,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!iVicv5hqWEsQwQ6S.weryR3J2iDkZmP2M"
+    },
+    {
+      "_id": "OnRFSo2Y67E53pFQ",
+      "name": "Rack de missiles Mk II",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "hp": 6,
+        "power": 2,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "missile-rack",
+          "level": 2
+        },
+        "weapon": {
+          "type": "missile",
+          "damage": 5,
+          "accuracy": 10,
+          "range": 10,
+          "cooldown": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 600,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!iVicv5hqWEsQwQ6S.OnRFSo2Y67E53pFQ"
+    },
+    {
+      "_id": "iYMMiaT6pRmLkebY",
+      "name": "Canon laser Mk I",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "hp": 4,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "laser-medium",
+          "level": 1
+        },
+        "weapon": {
+          "type": "laser",
+          "damage": 3,
+          "accuracy": 0,
+          "range": 8,
+          "cooldown": 0
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 700,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!iVicv5hqWEsQwQ6S.iYMMiaT6pRmLkebY"
+    }
+  ],
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!actors!iVicv5hqWEsQwQ6S"
+}

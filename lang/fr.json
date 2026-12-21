@@ -191,5 +191,13 @@
   "PRAZAN.FuseHint": "Fusionne 3 salles identiques non posées du même vaisseau: celle-ci monte d'un niveau, les deux autres disparaissent. Retire d'abord de la grille les salles posées.",
   "PRAZAN.FuseTooltip": "Fusionner 3 salles identiques en une du niveau suivant",
   "PRAZAN.FusionImpossible": "Fusion impossible: il faut 3 salles identiques, du même niveau, non posées dans la grille, et pas au niveau maximum.",
-  "PRAZAN.FusionDone": "{name}: fusion réussie, niveau {level}."
+  "PRAZAN.FusionDone": "{name}: fusion réussie, niveau {level}.",
+  "PRAZAN.PrefabsBasic": "Vaisseaux de base",
+  "PRAZAN.PrefabsEnemies": "Ennemis du catalogue (★ = difficulté)",
+  "PRAZAN.Enemy.drone-swarm.role": "Essaim: petit, très esquivant, à lâcher en nombre.",
+  "PRAZAN.Enemy.scout.role": "Éclaireur: rapide et fragile, un seul laser.",
+  "PRAZAN.Enemy.armed-cargo.role": "Cargo armé: lent et encaissant, tire de loin.",
+  "PRAZAN.Enemy.assault.role": "Chasseur d'assaut: missiles et laser, un petit bouclier.",
+  "PRAZAN.Enemy.shield-frigate.role": "Frégate de bouclier: deux boucliers, longue portée.",
+  "PRAZAN.Enemy.torpedo-cruiser.role": "Croiseur lourd: torpille Mk III, très dangereux."
 }

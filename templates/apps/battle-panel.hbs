@@ -70,7 +70,10 @@
       <button type="button" data-action="placeTokens"><i class="fa-solid fa-map-pin"></i> {{localize "PRAZAN.PlaceAll"}}</button>
       <h4>{{localize "PRAZAN.Prefabs"}}</h4>
       <div class="stat">
-        <select name="prefab">{{#each prefabs}}<option value="{{key}}">{{name}}</option>{{/each}}</select>
+        <select name="prefab">
+          <optgroup label="{{localize 'PRAZAN.PrefabsBasic'}}">{{#each prefabs}}<option value="{{key}}">{{name}}</option>{{/each}}</optgroup>
+          <optgroup label="{{localize 'PRAZAN.PrefabsEnemies'}}">{{#each enemyPrefabs}}<option value="{{key}}" title="{{title}}">{{name}}</option>{{/each}}</optgroup>
+        </select>
         <button type="button" data-action="createPrefab"><i class="fa-solid fa-plus"></i></button>
       </div>
       </details>

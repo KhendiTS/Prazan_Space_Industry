@@ -1,0 +1,316 @@
+{
+  "_id": "XaI4dknaAqOFe6PT",
+  "name": "Chasseur éclaireur",
+  "type": "ship",
+  "img": "icons/svg/downgrade.svg",
+  "prototypeToken": {
+    "actorLink": true,
+    "displayName": 50,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/downgrade.svg"
+    }
+  },
+  "ownership": {
+    "default": 2
+  },
+  "system": {
+    "side": "enemy",
+    "evasion": 20,
+    "speed": 6,
+    "hull": {
+      "value": 8,
+      "max": 8
+    },
+    "grid": {
+      "width": 4,
+      "height": 3,
+      "hull": [
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    "placements": [
+      {
+        "id": "0Tf4Q4QJMnYMfydv",
+        "roomId": "nUZB3A7q3sNZelMB",
+        "x": 2,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      },
+      {
+        "id": "skPjRbSWUnPOmIaU",
+        "roomId": "fKsXxyZKnf5vXPdy",
+        "x": 1,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      },
+      {
+        "id": "sPs3IqGbfJYJOiEP",
+        "roomId": "x98YHKCB1tSm7cns",
+        "x": 3,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      },
+      {
+        "id": "panPA5RjYWBbeQku",
+        "roomId": "wR7D5a7zbYk2Orx7",
+        "x": 0,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      }
+    ]
+  },
+  "folder": null,
+  "sort": 200,
+  "flags": {},
+  "items": [
+    {
+      "_id": "nUZB3A7q3sNZelMB",
+      "name": "Cockpit Mk I",
+      "type": "room",
+      "system": {
+        "role": "bridge",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 0,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "bridge-fighter",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!XaI4dknaAqOFe6PT.nUZB3A7q3sNZelMB"
+    },
+    {
+      "_id": "fKsXxyZKnf5vXPdy",
+      "name": "Réacteur de chasse Mk I",
+      "type": "room",
+      "system": {
+        "role": "reactor",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 0,
+        "output": 3,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "reactor-fighter",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!XaI4dknaAqOFe6PT.fKsXxyZKnf5vXPdy"
+    },
+    {
+      "_id": "x98YHKCB1tSm7cns",
+      "name": "Moteur de chasse Mk I",
+      "type": "room",
+      "system": {
+        "role": "engine",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 1,
+        "output": 0,
+        "evasion": 10,
+        "speed": 2,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "engine-fighter",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!XaI4dknaAqOFe6PT.x98YHKCB1tSm7cns"
+    },
+    {
+      "_id": "wR7D5a7zbYk2Orx7",
+      "name": "Laser léger Mk II",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "laser-light",
+          "level": 2
+        },
+        "weapon": {
+          "type": "laser",
+          "damage": 3,
+          "accuracy": 5,
+          "range": 5,
+          "cooldown": 0
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!XaI4dknaAqOFe6PT.wR7D5a7zbYk2Orx7"
+    }
+  ],
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!actors!XaI4dknaAqOFe6PT"
+}
