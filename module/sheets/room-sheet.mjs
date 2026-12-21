@@ -1,4 +1,5 @@
 import { ROOM_ROLES, NEIGHBOR_STATS } from "../data/room.mjs";
+import { WEAPON_TYPES } from "../logic/weapons.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -22,6 +23,7 @@ export class RoomSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const context = await super._prepareContext(options);
     context.item = this.document;
     context.system = this.document.system;
+    context.weaponTypes = WEAPON_TYPES.map((id) => ({ id, label: game.i18n.localize(`PRAZAN.WeaponType.${id}`), selected: id === this.document.system.weapon.type }));
     context.roles = ROOM_ROLES.map((id) => ({ id, label: game.i18n.localize(`PRAZAN.Role.${id}`), selected: id === this.document.system.role }));
     context.stats = NEIGHBOR_STATS.map((id) => ({ id, label: game.i18n.localize(`PRAZAN.Stat.${id}`), selected: id === this.document.system.neighborEffect.stat }));
     const on = new Set(this.document.system.shape.map((c) => `${c.x},${c.y}`));

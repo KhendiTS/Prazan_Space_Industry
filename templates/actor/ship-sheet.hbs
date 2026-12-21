@@ -57,7 +57,7 @@
         {{#if anchor}}
         <div class="room-name">{{../name}}</div>
         <div class="room-hp">{{../hp}}/{{../maxHp}}</div>
-        {{#if ../isWeapon}}<div class="weapon-line">{{../weapon.damage}} dmg · {{#if ../cooldown}}⏳{{../cooldown}}{{else}}{{localize "PRAZAN.Ready"}}{{/if}}</div>{{/if}}
+        {{#if ../isWeapon}}<div class="weapon-line">{{../shownDamage}} dmg{{#if ../isLaser}} (⚡+{{../energy}}){{/if}} · {{#if ../cooldown}}⏳{{../cooldown}}{{else}}{{localize "PRAZAN.Ready"}}{{/if}}</div>{{/if}}
         {{#each ../summary}}<span class="effect-badge">{{this}}</span>{{/each}}
         {{#if ../disabled}}<span class="status-badge">{{../statusLabel}}</span>{{/if}}
         <div class="room-actions">

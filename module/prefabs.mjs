@@ -1,5 +1,5 @@
 const room = (name, role, at, extra = {}) => ({ name, role, at, ...extra });
-const gun = (name, at, damage, cooldown, accuracy = 0, range = 6) => room(name, "weapon", at, { power: 1, weapon: { damage, accuracy, cooldown, range }, hp: 4 });
+const gun = (name, at, type, damage, cooldown, accuracy = 0, range = 6) => room(name, "weapon", at, { power: 1, weapon: { type, damage, accuracy, cooldown, range }, hp: 4 });
 
 const TOKEN_IMG = { player: "icons/svg/upgrade.svg", enemy: "icons/svg/downgrade.svg", drone: "icons/svg/target.svg" };
 
@@ -9,11 +9,12 @@ export const PREFABS = {
     name: "Prazan I", side: "player", evasion: 10, hull: 20, grid: { width: 6, height: 4 },
     rooms: [
       room("Pont", "bridge", { x: 2, y: 0 }, { hp: 4 }),
-      room("Réacteur", "reactor", { x: 1, y: 1 }, { output: 6, hp: 5 }),
+      room("Réacteur", "reactor", { x: 1, y: 1 }, { output: 8, hp: 5 }),
       room("Générateur de bouclier", "shield", { x: 2, y: 1 }, { power: 1, hp: 3, neighbor: { stat: "shield", value: 2 } }),
       room("Moteur", "engine", { x: 3, y: 1 }, { power: 1, evasion: 8, hp: 4 }),
-      gun("Canon laser", { x: 0, y: 1 }, 3, 0, 10, 8),
-      gun("Missile lourd", { x: 4, y: 1 }, 6, 2, 0, 12),
+      gun("Canon laser", { x: 0, y: 1 }, "laser", 3, 0, 0, 8),
+      gun("Lance-torpilles", { x: 4, y: 1 }, "torpedo", 8, 3, 0, 12),
+      gun("Lance-missiles", { x: 4, y: 2 }, "missile", 5, 1, 0, 12),
       room("Hangar à drone", "drone", { x: 5, y: 1 }, { power: 1, hp: 4 })
     ]
   },
@@ -21,7 +22,7 @@ export const PREFABS = {
     name: "Drone d'attaque", side: "player", evasion: 30, hull: 5, grid: { width: 2, height: 2 }, drone: true,
     rooms: [
       room("Noyau", "reactor", { x: 0, y: 0 }, { output: 2, hp: 2 }),
-      gun("Mitrailleuse légère", { x: 1, y: 0 }, 2, 0, 5, 4)
+      gun("Laser léger", { x: 1, y: 0 }, "laser", 2, 0, 0, 4)
     ]
   },
   fighter: {
@@ -30,7 +31,7 @@ export const PREFABS = {
       room("Cockpit", "bridge", { x: 1, y: 0 }, { hp: 3 }),
       room("Réacteur", "reactor", { x: 1, y: 1 }, { output: 3, hp: 3 }),
       room("Moteur", "engine", { x: 2, y: 1 }, { power: 1, evasion: 10, hp: 3 }),
-      gun("Mitrailleuse", { x: 0, y: 1 }, 2, 0, 0, 5)
+      gun("Laser de chasse", { x: 0, y: 1 }, "laser", 2, 0, 0, 5)
     ]
   },
   cruiser: {
@@ -39,8 +40,9 @@ export const PREFABS = {
       room("Pont", "bridge", { x: 2, y: 0 }, { hp: 5 }),
       room("Réacteur", "reactor", { x: 2, y: 1 }, { output: 6, hp: 6 }),
       room("Générateur de bouclier", "shield", { x: 3, y: 1 }, { power: 1, hp: 4, neighbor: { stat: "shield", value: 2 } }),
-      gun("Canon avant", { x: 1, y: 1 }, 4, 1, 5, 9),
-      gun("Canon arrière", { x: 4, y: 1 }, 3, 0, 0, 6),
+      gun("Lance-missiles avant", { x: 1, y: 1 }, "missile", 4, 1, 5, 9),
+      gun("Laser arrière", { x: 4, y: 1 }, "laser", 3, 0, 0, 6),
+      gun("Torpilleur", { x: 3, y: 2 }, "torpedo", 7, 3, 0, 10),
       room("Moteur", "engine", { x: 2, y: 2 }, { power: 1, evasion: 4, hp: 4 })
     ]
   }
@@ -61,7 +63,7 @@ export async function createPrefab(key, { carrierId = "" } = {}) {
     system: {
       role: r.role, hp: r.hp ?? 4, power: r.power ?? 0, output: r.output ?? 0, evasion: r.evasion ?? 0,
       shape: [{ x: 0, y: 0 }],
-      weapon: r.weapon ?? { damage: 3, accuracy: 0, cooldown: 0, range: 6 },
+      weapon: r.weapon ?? { type: "laser", damage: 3, accuracy: 0, cooldown: 0, range: 6 },
       neighborEffect: r.neighbor ? { enabled: true, ...r.neighbor } : { enabled: false }
     }
   })));
