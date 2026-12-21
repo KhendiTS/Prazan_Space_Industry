@@ -1,0 +1,9 @@
+# Fins de ligne: LF partout dans le dépôt, sans conversion CRLF par git sous Windows.
+* text=auto eol=lf
+
+# Fichiers binaires
+*.png binary
+*.jpg binary
+*.otf binary
+*.ldb binary
+*.log binary
