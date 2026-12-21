@@ -7,7 +7,7 @@ const { ItemSheetV2 } = foundry.applications.sheets;
 export class RoomSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["prazan", "room"],
-    position: { width: 420, height: "auto" },
+    position: { width: 520, height: "auto" },
     form: { submitOnChange: true },
     actions: { toggleShapeCell: RoomSheet.#onToggleShapeCell }
   };

@@ -144,7 +144,7 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 .prazan .window-title, .prazan.window-app .window-header .window-title { font-family: var(--prazan-font); letter-spacing: 0.12em; text-transform: uppercase; }
 .prazan .window-content { background: radial-gradient(ellipse at top, rgba(30, 60, 95, 0.45), rgba(6, 12, 22, 0.92) 70%); }
 .prazan h3, .prazan h4, .prazan summary, .prazan .stat label, .prazan fieldset legend, .prazan .room-name,
-.prazan .weapon-name, .prazan .chip, .prazan .battle-bar strong, .prazan .ship-map-bar strong, .prazan button:not(.crew-token),
+.prazan .weapon-name, .prazan .chip, .prazan .battle-bar strong, .prazan .ship-map-bar strong, .prazan .window-content button:not(.crew-token),
 .prazan .token-name, .prazan .weapon-type, .prazan .status-badge, .prazan .effect-badge, .prazan .battle-bar label {
   font-family: var(--prazan-font); letter-spacing: 0.08em; text-transform: uppercase; }
 .prazan h3, .prazan h4 { color: var(--prazan-accent); letter-spacing: 0.14em; }
@@ -153,9 +153,9 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
   background: transparent; border: 0; border-bottom: 1px solid var(--prazan-line); border-radius: 0; color: #fff; }
 .prazan .stat label { color: var(--prazan-accent); font-weight: normal; font-size: 0.85rem; }
 .prazan .stat input[type="number"] { background: var(--prazan-panel); border-color: var(--prazan-line); color: #fff; }
-.prazan button { background: var(--prazan-panel); border: 1px solid var(--prazan-line); color: #dff3ff; font-size: 0.75rem; }
-.prazan button:hover:not(:disabled) { border-color: var(--prazan-accent); box-shadow: 0 0 8px rgba(127, 212, 255, 0.45); }
-.prazan button.active { border-color: var(--prazan-warm); }
+.prazan .window-content button { background: var(--prazan-panel); border: 1px solid var(--prazan-line); color: #dff3ff; font-size: 0.75rem; }
+.prazan .window-content button:hover:not(:disabled) { border-color: var(--prazan-accent); box-shadow: 0 0 8px rgba(127, 212, 255, 0.45); }
+.prazan .window-content button.active { border-color: var(--prazan-warm); }
 .prazan .ship-grid { border-color: var(--prazan-line); box-shadow: inset 0 0 18px rgba(63, 111, 143, 0.35); }
 .prazan .ship-room-cell { background: linear-gradient(160deg, #3d5670, #2a3c50); border-color: var(--prazan-accent); }
 .prazan .ship-room-cell .room-name { font-size: 0.72rem; }
@@ -165,3 +165,30 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 .prazan .hint { font-family: var(--font-primary, sans-serif); }
 .prazan h3 { font-size: 1.15rem; }
 .prazan h4 { font-size: 0.95rem; }
+
+/* Icônes: la police Celestial ne s'applique qu'au texte, jamais aux icônes Font Awesome
+   (boutons de la barre de titre, liens d'action). Foundry v14 expose --font-awesome (FA 7). */
+.prazan .window-header button,
+.prazan .header-control,
+.prazan .fa-solid, .prazan .fas, .prazan .fa-regular, .prazan .far, .prazan .fa-light, .prazan .fal,
+.prazan [class*="fa-"]:not([class*="fa-brands"]) {
+  font-family: var(--font-awesome, "Font Awesome 7 Pro", "Font Awesome 6 Pro", "Font Awesome 6 Free");
+  letter-spacing: normal; text-transform: none; }
+.prazan .fa-brands, .prazan .fab { font-family: var(--font-awesome-brands, "Font Awesome 7 Brands"); }
+
+/* Fiches d'objet et de personnage: libellé à gauche, champ à droite, sans débordement */
+.prazan.room .window-content, .prazan.character .window-content { overflow-x: hidden; }
+.prazan.room .prazan-sheet, .prazan.character .prazan-sheet { box-sizing: border-box; width: 100%; gap: 0.6rem; padding: 0.75rem 1rem; }
+.prazan.room .stat, .prazan.character .stat { display: grid; grid-template-columns: minmax(8rem, 40%) minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.prazan.room .stat > label, .prazan.character .stat > label { line-height: 1.2; overflow-wrap: anywhere; }
+.prazan.room .stat input[type="number"], .prazan.character .stat input[type="number"] { width: 100%; min-width: 0; box-sizing: border-box; justify-self: stretch; }
+.prazan.room .stat input[type="checkbox"] { justify-self: start; margin: 0; }
+.prazan.room .stat select, .prazan.character .stat select { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.prazan.character .stat { grid-template-columns: minmax(8rem, 40%) minmax(0, 1fr) auto minmax(0, 1fr); }
+.prazan.character .stat:has(> input:only-of-type) { grid-template-columns: minmax(8rem, 40%) minmax(0, 1fr); }
+.prazan.room fieldset { border: 1px solid var(--prazan-line); border-radius: 4px; padding: 0.5rem 0.75rem 0.75rem; margin: 0; min-width: 0; }
+.prazan.room fieldset legend { padding: 0 0.5rem; color: var(--prazan-accent); font-size: 0.85rem; }
+.prazan.room .shape-editor { display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start; }
+.prazan.room .shape-editor > label { color: var(--prazan-accent); font-family: var(--prazan-font); text-transform: uppercase; letter-spacing: 0.08em; }
+.prazan .window-content select { background: var(--prazan-panel); border: 1px solid var(--prazan-line); color: #fff; border-radius: 4px; }
+.prazan .window-content select option { background: #0b1626; color: #fff; }
