@@ -2,13 +2,56 @@
   "id": "prazan",
   "title": "Prazan Space Industry",
   "description": "Système de combat spatial inspiré de Faster Than Light.",
-  "version": "0.0.3",
-  "compatibility": { "minimum": "14", "verified": "14.371" },
-  "authors": [{ "name": "KhendiTS" }],
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    {
+      "name": "KhendiTS"
+    }
+  ],
   "socket": true,
-  "esmodules": ["module/prazan.mjs"],
-  "styles": ["styles/prazan.css"],
-  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }, { "lang": "fr", "name": "Français", "path": "lang/fr.json" }],
-  "documentTypes": { "Actor": { "character": {}, "ship": {} }, "Item": { "room": {} } },
-  "primaryTokenAttribute": "hp"
+  "esmodules": [
+    "module/prazan.mjs"
+  ],
+  "styles": [
+    "styles/prazan.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "ship": {}
+    },
+    "Item": {
+      "room": {}
+    }
+  },
+  "primaryTokenAttribute": "hp",
+  "packs": [
+    {
+      "name": "catalogue",
+      "label": "Catalogue Prazan: moteurs et canons",
+      "path": "packs/catalogue",
+      "type": "Item",
+      "system": "prazan",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ]
 }

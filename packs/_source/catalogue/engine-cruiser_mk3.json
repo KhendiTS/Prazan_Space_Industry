@@ -1,0 +1,52 @@
+{
+  "_id": "pgIwCp4yVDqjler4",
+  "name": "Tuyère de croiseur Mk III",
+  "type": "room",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "role": "engine",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "hp": 10,
+    "power": 3,
+    "output": 0,
+    "evasion": 9,
+    "speed": 4,
+    "catalog": {
+      "id": "engine-cruiser",
+      "level": 3
+    }
+  },
+  "folder": "sF5rYtzsjm8WA24H",
+  "sort": 1100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!pgIwCp4yVDqjler4"
+}

@@ -1,0 +1,40 @@
+// Génère le compendium « Catalogue Prazan » (packs/catalogue) depuis module/logic/catalog.mjs.
+// Usage: npm install && npm run build:packs   (les sources JSON lisibles vont dans packs/_source/catalogue)
+import { createHash } from "node:crypto";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { compilePack } from "@foundryvtt/foundryvtt-cli";
+import { CATALOG, allItems } from "../module/logic/catalog.mjs";
+
+const SRC = new URL("../packs/_source/catalogue/", import.meta.url).pathname;
+const OUT = new URL("../packs/catalogue", import.meta.url).pathname;
+
+/** Identifiant stable de 16 caractères (les mêmes objets gardent le même id à chaque génération). */
+const idOf = (key) => createHash("sha1").update(`prazan:${key}`).digest("base64").replace(/[^A-Za-z0-9]/g, "").slice(0, 16);
+
+const FOLDERS = { engine: "Moteurs", laser: "Canons laser", missile: "Lance-missiles", torpedo: "Lance-torpilles" };
+const IMG = { engine: "icons/svg/upgrade.svg", laser: "icons/svg/lightning.svg", missile: "icons/svg/target.svg", torpedo: "icons/svg/explosion.svg" };
+const folderKey = (line) => (line.kind === "engine" ? "engine" : line.type);
+const stats = { coreVersion: "14.371", systemId: "prazan", systemVersion: "0.1.0", createdTime: 0, modifiedTime: 0, lastModifiedBy: null };
+
+rmSync(SRC, { recursive: true, force: true });
+mkdirSync(SRC, { recursive: true });
+
+const folderIds = {};
+Object.entries(FOLDERS).forEach(([key, name], i) => {
+  const _id = (folderIds[key] = idOf(`folder:${key}`));
+  writeFileSync(`${SRC}folder_${key}.json`, JSON.stringify({ _id, name, type: "Item", folder: null, sorting: "a", sort: (i + 1) * 100, color: null, flags: {}, description: "", _stats: stats, _key: `!folders!${_id}` }, null, 2));
+});
+
+allItems().forEach(({ name, line, level, system }, i) => {
+  const _id = idOf(`${line.id}:${level}`);
+  const doc = {
+    _id, name, type: "room", img: IMG[folderKey(line)], system,
+    folder: folderIds[folderKey(line)], sort: i * 100, ownership: { default: 0 }, flags: {}, effects: [], _stats: stats,
+    _key: `!items!${_id}`
+  };
+  writeFileSync(`${SRC}${line.id}_mk${level}.json`, JSON.stringify(doc, null, 2));
+});
+
+rmSync(OUT, { recursive: true, force: true });
+await compilePack(SRC, OUT, { log: false });
+console.log(`${CATALOG.length} lignes, ${allItems().length} objets -> ${OUT}`);

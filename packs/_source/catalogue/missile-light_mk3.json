@@ -1,0 +1,47 @@
+{
+  "_id": "e0uRFbYjGndvTqVI",
+  "name": "Lance-missiles léger Mk III",
+  "type": "room",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "role": "weapon",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "hp": 4,
+    "power": 1,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "catalog": {
+      "id": "missile-light",
+      "level": 3
+    },
+    "weapon": {
+      "type": "missile",
+      "damage": 5,
+      "accuracy": 10,
+      "range": 10,
+      "cooldown": 1
+    }
+  },
+  "folder": "r8yeOLpuWCIPZ7Ds",
+  "sort": 2600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!e0uRFbYjGndvTqVI"
+}

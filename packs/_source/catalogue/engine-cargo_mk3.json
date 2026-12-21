@@ -1,0 +1,52 @@
+{
+  "_id": "4nkLbNX4HjR1Gyvq",
+  "name": "Réacteur de manœuvre cargo Mk III",
+  "type": "room",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "role": "engine",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "hp": 12,
+    "power": 3,
+    "output": 0,
+    "evasion": 4,
+    "speed": 3,
+    "catalog": {
+      "id": "engine-cargo",
+      "level": 3
+    }
+  },
+  "folder": "sF5rYtzsjm8WA24H",
+  "sort": 1400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!4nkLbNX4HjR1Gyvq"
+}

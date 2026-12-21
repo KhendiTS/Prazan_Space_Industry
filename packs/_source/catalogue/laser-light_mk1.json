@@ -1,0 +1,47 @@
+{
+  "_id": "UJlpjeeo38akKtUh",
+  "name": "Laser léger Mk I",
+  "type": "room",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "role": "weapon",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "hp": 2,
+    "power": 1,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "catalog": {
+      "id": "laser-light",
+      "level": 1
+    },
+    "weapon": {
+      "type": "laser",
+      "damage": 2,
+      "accuracy": 0,
+      "range": 4,
+      "cooldown": 0
+    }
+  },
+  "folder": "V3qxCmbe6W3hnqCy",
+  "sort": 1500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!UJlpjeeo38akKtUh"
+}

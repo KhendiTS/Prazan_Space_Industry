@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { squareDistance, moveBudget, inRange, canMove, MOVE_PER_ENGINE } from "../module/logic/map.mjs";
+import { squareDistance, moveBudget, moveBudgetFrom, inRange, canMove, MOVE_PER_ENGINE } from "../module/logic/map.mjs";
 
 test("squareDistance: distance en cases, diagonale comptée comme 1 (Chebyshev)", () => {
   assert.equal(squareDistance({ x: 0, y: 0 }, { x: 3, y: 1 }), 3);
@@ -23,4 +23,10 @@ test("canMove: le déplacement déjà fait plus le pas ne dépasse pas le budget
   assert.equal(canMove({ budget: 6, used: 4, step: 2 }), true);
   assert.equal(canMove({ budget: 6, used: 4, step: 3 }), false);
   assert.equal(canMove({ budget: 6, used: 0, step: 0 }), true);
+});
+
+test("moveBudgetFrom: vitesse de base plus le bonus de chaque moteur actif", () => {
+  assert.equal(moveBudgetFrom(4, []), 4);
+  assert.equal(moveBudgetFrom(4, [2, 2]), 8);
+  assert.equal(moveBudgetFrom(4, [4, 1]), 9);
 });

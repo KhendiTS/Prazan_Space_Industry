@@ -1,0 +1,51 @@
+{
+  "_id": "915Q3MxTYspkmozt",
+  "name": "Lance-missiles Mk II",
+  "type": "room",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "role": "weapon",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "hp": 5,
+    "power": 1,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "catalog": {
+      "id": "missile-medium",
+      "level": 2
+    },
+    "weapon": {
+      "type": "missile",
+      "damage": 6,
+      "accuracy": 5,
+      "range": 12,
+      "cooldown": 1
+    }
+  },
+  "folder": "r8yeOLpuWCIPZ7Ds",
+  "sort": 2800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!915Q3MxTYspkmozt"
+}

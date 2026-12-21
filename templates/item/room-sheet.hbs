@@ -9,6 +9,16 @@
     </div>
     <p class="hint">{{localize "PRAZAN.ShapeHint"}}</p>
   </div>
+  {{#if catalog}}
+  <fieldset class="catalog-box">
+    <legend>{{localize "PRAZAN.Catalog"}} · {{localize "PRAZAN.Level"}} {{catalog.level}}/{{catalog.max}}</legend>
+    <p class="hint">{{localize "PRAZAN.SuitedFor"}}: {{catalog.classes}}</p>
+    {{#if catalog.canUpgrade}}
+    <button type="button" data-action="upgradeRoom"><i class="fa-solid fa-arrow-up"></i> {{localize "PRAZAN.UpgradeAction"}}</button>
+    <p class="hint">{{catalog.diff}}</p>
+    {{else if catalog.maxed}}<p class="hint">{{localize "PRAZAN.LevelMax"}}</p>{{/if}}
+  </fieldset>
+  {{/if}}
   <div class="stat">
     <label>{{localize "PRAZAN.HPRoom"}}</label>
     <input type="number" name="system.hp" value="{{system.hp}}" min="1">
@@ -24,6 +34,10 @@
   <div class="stat">
     <label>{{localize "PRAZAN.EvasionBonus"}}</label>
     <input type="number" name="system.evasion" value="{{system.evasion}}" min="0">
+  </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.SpeedBonus"}}</label>
+    <input type="number" name="system.speed" value="{{system.speed}}" min="0">
   </div>
   <fieldset>
     <legend>{{localize "PRAZAN.Weapon"}}</legend>

@@ -19,6 +19,13 @@ export class RoomData extends foundry.abstract.TypeDataModel {
       // Énergie produite (réacteurs) et bonus d'évasion (moteurs) quand la salle est active.
       output: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
       evasion: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+      // Cases de déplacement ajoutées par ce moteur quand il est actif (2 par défaut, comme avant le catalogue).
+      speed: new NumberField({ required: true, integer: true, min: 0, initial: 2 }),
+      // Objet du catalogue (voir logic/catalog.mjs): identifiant de la ligne et niveau (Mk). Vide = salle sur mesure, non améliorable.
+      catalog: new SchemaField({
+        id: new StringField({ required: true, blank: true, initial: "" }),
+        level: new NumberField({ required: true, integer: true, min: 1, initial: 1 })
+      }),
       weapon: new SchemaField({
         type: new StringField({ required: true, choices: WEAPON_TYPES, initial: "laser" }),
         damage: new NumberField({ required: true, integer: true, min: 0, initial: 3 }),

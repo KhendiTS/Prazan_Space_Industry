@@ -71,6 +71,7 @@ export class ShipData extends foundry.abstract.TypeDataModel {
         power: s.power,
         output: s.output,
         evasion: s.evasion,
+        speed: s.speed,
         weapon: { type: s.weapon.type, damage: s.weapon.damage, accuracy: s.weapon.accuracy, cooldown: s.weapon.cooldown, range: s.weapon.range },
         role: s.role,
         hp: s.hp,

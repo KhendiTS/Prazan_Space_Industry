@@ -1,0 +1,20 @@
+{
+  "_id": "r8yeOLpuWCIPZ7Ds",
+  "name": "Lance-missiles",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 300,
+  "color": null,
+  "flags": {},
+  "description": "",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!folders!r8yeOLpuWCIPZ7Ds"
+}

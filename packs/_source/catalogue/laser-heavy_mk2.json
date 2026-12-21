@@ -1,0 +1,59 @@
+{
+  "_id": "ScCRl1UBWuRqHMTn",
+  "name": "Laser lourd Mk II",
+  "type": "room",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "role": "weapon",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "hp": 7,
+    "power": 2,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "catalog": {
+      "id": "laser-heavy",
+      "level": 2
+    },
+    "weapon": {
+      "type": "laser",
+      "damage": 6,
+      "accuracy": 5,
+      "range": 9,
+      "cooldown": 0
+    }
+  },
+  "folder": "V3qxCmbe6W3hnqCy",
+  "sort": 2200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!ScCRl1UBWuRqHMTn"
+}

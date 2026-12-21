@@ -1,0 +1,51 @@
+{
+  "_id": "EdX5Vf44Oe51Zqst",
+  "name": "Lance-missiles Mk III",
+  "type": "room",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "role": "weapon",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "hp": 6,
+    "power": 2,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "catalog": {
+      "id": "missile-medium",
+      "level": 3
+    },
+    "weapon": {
+      "type": "missile",
+      "damage": 7,
+      "accuracy": 10,
+      "range": 12,
+      "cooldown": 1
+    }
+  },
+  "folder": "r8yeOLpuWCIPZ7Ds",
+  "sort": 2900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!EdX5Vf44Oe51Zqst"
+}

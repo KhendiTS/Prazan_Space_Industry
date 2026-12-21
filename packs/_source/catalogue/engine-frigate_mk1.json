@@ -1,0 +1,44 @@
+{
+  "_id": "9jCQAcs2gSCyq7ac",
+  "name": "Propulseur de frégate Mk I",
+  "type": "room",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "role": "engine",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "hp": 4,
+    "power": 1,
+    "output": 0,
+    "evasion": 8,
+    "speed": 2,
+    "catalog": {
+      "id": "engine-frigate",
+      "level": 1
+    }
+  },
+  "folder": "sF5rYtzsjm8WA24H",
+  "sort": 600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!9jCQAcs2gSCyq7ac"
+}

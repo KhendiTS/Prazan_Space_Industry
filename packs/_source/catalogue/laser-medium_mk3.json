@@ -1,0 +1,51 @@
+{
+  "_id": "XBf5hl5HRjHo0c1B",
+  "name": "Canon laser Mk III",
+  "type": "room",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "role": "weapon",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "hp": 6,
+    "power": 2,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "catalog": {
+      "id": "laser-medium",
+      "level": 3
+    },
+    "weapon": {
+      "type": "laser",
+      "damage": 5,
+      "accuracy": 10,
+      "range": 10,
+      "cooldown": 0
+    }
+  },
+  "folder": "V3qxCmbe6W3hnqCy",
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!XBf5hl5HRjHo0c1B"
+}
