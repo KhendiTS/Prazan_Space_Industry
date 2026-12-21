@@ -20,6 +20,11 @@
     "output": 0,
     "evasion": 11,
     "speed": 3,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "engine-frigate",
       "level": 2

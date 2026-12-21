@@ -28,6 +28,11 @@
     "output": 0,
     "evasion": 0,
     "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "laser-heavy",
       "level": 3
@@ -41,7 +46,7 @@
     }
   },
   "folder": "V3qxCmbe6W3hnqCy",
-  "sort": 2300,
+  "sort": 6800,
   "ownership": {
     "default": 0
   },

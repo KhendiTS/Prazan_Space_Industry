@@ -1,0 +1,45 @@
+{
+  "_id": "XS0yz06OQA3kadWc",
+  "name": "Micro-bouclier Mk II",
+  "type": "room",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "role": "shield",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "hp": 3,
+    "power": 1,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "neighborEffect": {
+      "enabled": true,
+      "stat": "shield",
+      "value": 1
+    },
+    "catalog": {
+      "id": "shield-micro",
+      "level": 2
+    }
+  },
+  "folder": "f5sCzU61wB23l1Ov",
+  "sort": 4600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!XS0yz06OQA3kadWc"
+}

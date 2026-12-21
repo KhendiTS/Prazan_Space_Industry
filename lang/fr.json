@@ -184,5 +184,7 @@
   "PRAZAN.Upgrade.damage": "Dégâts",
   "PRAZAN.Upgrade.accuracy": "Précision",
   "PRAZAN.Upgrade.range": "Portée",
+  "PRAZAN.Upgrade.output": "Énergie produite",
+  "PRAZAN.Upgrade.shield": "Bouclier voisin",
   "PRAZAN.Upgrade.cooldown": "Recharge"
 }

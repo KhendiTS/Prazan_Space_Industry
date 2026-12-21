@@ -24,6 +24,11 @@
     "output": 0,
     "evasion": 0,
     "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "missile-rack",
       "level": 2
@@ -37,7 +42,7 @@
     }
   },
   "folder": "r8yeOLpuWCIPZ7Ds",
-  "sort": 3100,
+  "sort": 7600,
   "ownership": {
     "default": 0
   },

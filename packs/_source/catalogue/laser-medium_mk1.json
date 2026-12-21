@@ -20,6 +20,11 @@
     "output": 0,
     "evasion": 0,
     "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "laser-medium",
       "level": 1
@@ -33,7 +38,7 @@
     }
   },
   "folder": "V3qxCmbe6W3hnqCy",
-  "sort": 1800,
+  "sort": 6300,
   "ownership": {
     "default": 0
   },

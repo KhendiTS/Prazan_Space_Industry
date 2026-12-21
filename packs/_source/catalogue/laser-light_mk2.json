@@ -16,6 +16,11 @@
     "output": 0,
     "evasion": 0,
     "speed": 0,
+    "neighborEffect": {
+      "enabled": false,
+      "stat": "shield",
+      "value": 1
+    },
     "catalog": {
       "id": "laser-light",
       "level": 2
@@ -29,7 +34,7 @@
     }
   },
   "folder": "V3qxCmbe6W3hnqCy",
-  "sort": 1600,
+  "sort": 6100,
   "ownership": {
     "default": 0
   },
