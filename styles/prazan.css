@@ -1,3 +1,20 @@
+/* Police Celestial Modern: titres et libellés seulement. Les chiffres (U+0030-0039) sont exclus
+   car glyphes trop décoratifs: ils restent dans la police de Foundry pour rester lisibles. */
+@font-face {
+  font-family: "Celestial";
+  src: url("../fonts/CelestialModern.otf") format("opentype");
+  font-display: swap;
+  unicode-range: U+0020-002F, U+003A-007E, U+00A0-024F;
+}
+
+.prazan {
+  --prazan-font: "Celestial", var(--font-primary, sans-serif);
+  --prazan-line: #3f6f8f;
+  --prazan-accent: #7fd4ff;
+  --prazan-warm: #ffb347;
+  --prazan-panel: rgba(8, 18, 32, 0.55);
+}
+
 .prazan-sheet { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.5rem; }
 .prazan-sheet header input { width: 100%; font-size: 1.5rem; }
 .prazan-sheet .stat { display: flex; align-items: center; gap: 0.5rem; }
@@ -12,7 +29,7 @@
 .ship-layout { display: flex; gap: 0.75rem; align-items: flex-start; }
 .ship-grid { position: relative; flex: 1; display: grid; gap: 2px;
   grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 7.5rem);
-  padding: 4px; background: rgba(0, 0, 0, 0.35); border: 1px solid #6b5a3a; border-radius: 4px; }
+  padding: 4px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--prazan-line); border-radius: 4px; }
 .ship-cell { background: rgba(255, 255, 255, 0.06); border: 1px dashed rgba(255, 255, 255, 0.18); }
 .ship-room-cell { z-index: 1; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 4px;
   background: #3b4a5c; color: #fff; font-size: 0.8rem; overflow: visible; cursor: grab; margin: -1px; border: 0 solid #8fb4d9; }
@@ -39,7 +56,7 @@
 .prazan-sheet .hint { font-size: 0.75rem; opacity: 0.7; margin: 0; }
 .room-list { width: 11rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .room-list h3 { margin: 0; font-size: 1.1rem; border: none; }
-.room-entry { display: flex; align-items: center; gap: 0.4rem; padding: 3px 6px; border: 1px solid #6b5a3a; border-radius: 4px; cursor: pointer; }
+.room-entry { display: flex; align-items: center; gap: 0.4rem; padding: 3px 6px; border: 1px solid var(--prazan-line); border-radius: 4px; cursor: pointer; }
 .room-entry.selected { background: rgba(240, 160, 50, 0.35); border-color: #f0a032; }
 .room-entry img { width: 24px; height: 24px; border: none; }
 .room-entry small { margin-left: auto; opacity: 0.7; }
@@ -54,7 +71,7 @@
 .battle-columns { display: flex; gap: 1rem; align-items: flex-start; }
 .battle-side { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
 .battle-side h3, .battle-side h4 { margin: 0; border: none; }
-.weapon-row { display: flex; align-items: center; gap: 0.6rem; padding: 3px 6px; border: 1px solid #6b5a3a; border-radius: 4px; }
+.weapon-row { display: flex; align-items: center; gap: 0.6rem; padding: 3px 6px; border: 1px solid var(--prazan-line); border-radius: 4px; }
 .weapon-row.off { opacity: 0.5; }
 .weapon-row .weapon-name { flex: 1; font-weight: bold; }
 .weapon-row button { width: auto; padding: 0 8px; }
@@ -115,10 +132,36 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 .weapon-row .laser-energy button { display: inline-block; flex: none; width: 1.5rem; padding: 0; line-height: 1.3rem; }
 
 /* Interface allégée: sections repliables, lignes compactes */
-.battle-side details { border: 1px solid #6b5a3a; border-radius: 4px; padding: 2px 6px; }
+.battle-side details { border: 1px solid var(--prazan-line); border-radius: 4px; padding: 2px 6px; }
 .battle-side details > summary { cursor: pointer; font-weight: bold; }
 .battle-side details[open] > summary { margin-bottom: 0.3rem; }
 .battle-side details[open] { display: flex; flex-direction: column; gap: 0.4rem; }
 .battle-side .attention { color: #ffb347; }
 .crew-line { justify-content: space-between; }
 .crew-line .hint { flex: 1; }
+
+/* Style SF: police Celestial sur titres et libellés, cadres bleu acier, sans nouvel élément */
+.prazan .window-title, .prazan.window-app .window-header .window-title { font-family: var(--prazan-font); letter-spacing: 0.12em; text-transform: uppercase; }
+.prazan .window-content { background: radial-gradient(ellipse at top, rgba(30, 60, 95, 0.45), rgba(6, 12, 22, 0.92) 70%); }
+.prazan h3, .prazan h4, .prazan summary, .prazan .stat label, .prazan fieldset legend, .prazan .room-name,
+.prazan .weapon-name, .prazan .chip, .prazan .battle-bar strong, .prazan .ship-map-bar strong, .prazan button:not(.crew-token),
+.prazan .token-name, .prazan .weapon-type, .prazan .status-badge, .prazan .effect-badge, .prazan .battle-bar label {
+  font-family: var(--prazan-font); letter-spacing: 0.08em; text-transform: uppercase; }
+.prazan h3, .prazan h4 { color: var(--prazan-accent); letter-spacing: 0.14em; }
+.prazan summary { color: var(--prazan-accent); }
+.prazan .prazan-sheet header input { font-family: var(--prazan-font); letter-spacing: 0.14em; text-transform: uppercase; text-align: center;
+  background: transparent; border: 0; border-bottom: 1px solid var(--prazan-line); border-radius: 0; color: #fff; }
+.prazan .stat label { color: var(--prazan-accent); font-weight: normal; font-size: 0.85rem; }
+.prazan .stat input[type="number"] { background: var(--prazan-panel); border-color: var(--prazan-line); color: #fff; }
+.prazan button { background: var(--prazan-panel); border: 1px solid var(--prazan-line); color: #dff3ff; font-size: 0.75rem; }
+.prazan button:hover:not(:disabled) { border-color: var(--prazan-accent); box-shadow: 0 0 8px rgba(127, 212, 255, 0.45); }
+.prazan button.active { border-color: var(--prazan-warm); }
+.prazan .ship-grid { border-color: var(--prazan-line); box-shadow: inset 0 0 18px rgba(63, 111, 143, 0.35); }
+.prazan .ship-room-cell { background: linear-gradient(160deg, #3d5670, #2a3c50); border-color: var(--prazan-accent); }
+.prazan .ship-room-cell .room-name { font-size: 0.72rem; }
+.prazan .weapon-row, .prazan .room-entry, .prazan .battle-side details { background: var(--prazan-panel); }
+.prazan .chip { background: var(--prazan-panel); border: 1px solid var(--prazan-line); font-size: 0.72rem; }
+.prazan .map-token .token-name { font-size: 0.6rem; }
+.prazan .hint { font-family: var(--font-primary, sans-serif); }
+.prazan h3 { font-size: 1.15rem; }
+.prazan h4 { font-size: 0.95rem; }
