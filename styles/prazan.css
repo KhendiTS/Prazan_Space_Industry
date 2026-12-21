@@ -210,3 +210,7 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 .room-entry .room-delete:hover { opacity: 1; }
 .room-entry .room-fuse { margin-left: 4px; font-size: 0.8em; color: #8fd6ff; white-space: nowrap; }
 .room-entry .room-fuse.disabled { opacity: 0.4; cursor: default; }
+
+/* Case « Niveaux aléatoires » du panneau de combat: sur une ligne, à côté du bouton + */
+.prazan .battle-panel .random-levels { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 0.8em; }
+.prazan .battle-panel .random-levels input { margin: 0; }
