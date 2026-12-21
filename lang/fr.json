@@ -37,6 +37,8 @@
   "PRAZAN.PlaceOverlap": "Cet emplacement est déjà occupé.",
   "PRAZAN.ResizeBlocked": "Impossible de réduire la grille sous une salle déjà placée.",
   "PRAZAN.RemoveRoom": "Retirer de la grille",
+  "PRAZAN.DeleteRoom": "Supprimer la salle",
+  "PRAZAN.DeleteRoomConfirm": "Supprimer « {name} » ? La salle sera retirée définitivement du vaisseau.",
   "PRAZAN.OpenRoom": "Ouvrir la salle",
   "PRAZAN.Gives": "Donne",
   "PRAZAN.ReceivedFrom": "Reçoit de",
