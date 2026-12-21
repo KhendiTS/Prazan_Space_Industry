@@ -20,6 +20,7 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       rotatePlacement: ShipSheet.#onRotatePlacement,
       removePlacement: ShipSheet.#onRemovePlacement,
       openRoom: ShipSheet.#onOpenRoom,
+      toggleConstruct: ShipSheet.#onToggleConstruct,
       toggleHullEdit: ShipSheet.#onToggleHullEdit,
       togglePower: ShipSheet.#onTogglePower,
       openBattle: ShipSheet.#onOpenBattle,
@@ -37,6 +38,8 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   #pendingRotation = 0;
   /** Mode « créateur de vaisseau »: un clic sur la grille ajoute ou retire une case de coque. */
   #editHull = false;
+  /** Outils de construction (MJ): masqués par défaut pour ne montrer que l'état du vaisseau. */
+  #construct = false;
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
@@ -46,7 +49,8 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.actor = actor;
     context.system = actor.system;
     context.isGM = game.user.isGM;
-    context.editHull = this.#editHull;
+    context.construct = game.user.isGM && this.#construct;
+    context.editHull = context.construct && this.#editHull;
     context.unplaced = actor.items
       .filter((i) => i.type === "room" && !view.placed.has(i.id))
       .map((i) => ({
@@ -85,6 +89,7 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     grid.addEventListener("click", (ev) => {
       if (ev.target.closest("[data-action]") || ev.target.closest("select")) return;
       const cell = this.#cellAt(grid, ev);
+      if (!this.#construct) return;
       if (this.#editHull) return this.#toggleHull(cell);
       if (this.#selectedRoomId) this.#drop({ kind: "new", roomId: this.#selectedRoomId }, cell);
     });
@@ -215,6 +220,12 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static #onOpenShipMap() {
     game.prazan.openShipMap(this.document);
+  }
+
+  static #onToggleConstruct() {
+    this.#construct = !this.#construct;
+    if (!this.#construct) this.#editHull = false;
+    this.render();
   }
 
   static #onToggleHullEdit() {

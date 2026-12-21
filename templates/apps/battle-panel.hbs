@@ -16,29 +16,16 @@
         <label>{{localize "PRAZAN.EvasionTotal"}}</label><span>{{attackerView.evasion}}</span></div>
       {{#if move}}<div class="stat"><label>{{localize "PRAZAN.MoveBudget"}}</label><span>{{move.used}} / {{move.budget}}</span>
         {{#if distance}}<label>{{localize "PRAZAN.Distance"}}</label><span>{{distance}}</span>{{/if}}</div>{{/if}}
-      <h4>{{localize "PRAZAN.Crew"}} <button type="button" data-action="openShipMap" class="inline"><i class="fa-solid fa-people-group"></i> {{localize "PRAZAN.ShipMap"}}</button></h4>
-      <p class="hint">{{#if crewInfo.aboard}}{{localize "PRAZAN.CrewAt"}} {{crewInfo.x}},{{crewInfo.y}} · {{localize "PRAZAN.MoveBudget"}} {{crewInfo.used}}/{{crewInfo.speed}}{{else}}{{localize "PRAZAN.CrewPlace"}}{{/if}}</p>
-      <div class="ship-grid crew-grid" style="--cols: {{attackerView.cols}}; --rows: {{attackerView.rows}};">
-        {{#each attackerView.cells}}{{#unless void}}<div class="ship-cell" data-action="moveCrew" data-x="{{x}}" data-y="{{y}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{else}}<div class="ship-cell void" style="grid-column: {{col}}; grid-row: {{row}};"></div>{{/unless}}{{/each}}
-        {{#each attackerView.rooms}}
-        {{#each cells}}
-        <div class="ship-room-cell {{#if ../disabled}}inactive status-{{../status}}{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
-             data-action="moveCrew" data-x="{{x}}" data-y="{{y}}" data-tooltip="{{../tooltip}}" style="grid-column: {{col}}; grid-row: {{row}};">
-          {{#if anchor}}<div class="room-name">{{../name}}</div><div class="room-hp">{{../hp}}/{{../maxHp}}</div>{{/if}}
-        </div>
-        {{/each}}
-        {{/each}}
-        {{#each attackerView.crew}}
-        <div class="crew-token {{#if boarder}}boarder{{/if}}" data-action="crewToken" data-crew-id="{{id}}" data-actor-id="{{actorId}}" data-boarder="{{boarder}}" data-tooltip="{{name}}"
-             style="grid-column: {{col}}; grid-row: {{row}};">{{initial}}</div>
-        {{/each}}
+      <div class="stat crew-line">
+        <span class="hint">{{#if crewInfo.aboard}}{{localize "PRAZAN.CrewAt"}} {{crewInfo.x}},{{crewInfo.y}} · {{localize "PRAZAN.MoveBudget"}} {{crewInfo.used}}/{{crewInfo.speed}}{{else}}{{localize "PRAZAN.CrewPlace"}}{{/if}}</span>
+        <button type="button" data-action="openShipMap" class="inline"><i class="fa-solid fa-people-group"></i> {{localize "PRAZAN.ShipMap"}}</button>
       </div>
       <h4>{{localize "PRAZAN.Weapons"}}</h4>
       {{#each weapons}}
       <div class="weapon-row {{#unless active}}off{{/unless}}">
         <span class="weapon-name">{{name}}</span>
-        <span class="weapon-type weapon-{{weaponType}}" data-tooltip="{{weaponHint}}"><i class="fa-solid {{weaponIcon}}"></i> {{weaponLabel}}</span>
-        <span>{{shownDamage}} dmg · {{localize "PRAZAN.Range"}} {{weapon.range}}</span>
+        <span class="weapon-type weapon-{{weaponType}}" data-tooltip="{{weaponLabel}} — {{weaponHint}}"><i class="fa-solid {{weaponIcon}}"></i></span>
+        <span data-tooltip="{{localize 'PRAZAN.Range'}} {{weapon.range}}">{{shownDamage}} dmg · {{weapon.range}}</span>
         {{#if isLaser}}<span class="laser-energy" data-tooltip="{{localize 'PRAZAN.LaserEnergyHint'}}">
           <button type="button" data-action="laserEnergy" data-delta="-1" data-placement-id="{{id}}" {{#unless canRemoveEnergy}}disabled{{/unless}}>−</button>
           ⚡ +{{energy}}
@@ -51,7 +38,7 @@
       </div>
       {{else}}<p class="hint">{{localize "PRAZAN.NoWeapons"}}</p>{{/each}}
       {{#if drones.length}}
-      <h4>{{localize "PRAZAN.Drones"}}</h4>
+      <details data-section="drones"><summary>{{localize "PRAZAN.Drones"}} ({{drones.length}})</summary>
       {{#each drones}}
       <div class="weapon-row {{#unless deployed}}off{{/unless}}">
         <span class="weapon-name">{{name}}</span>
@@ -61,13 +48,14 @@
         <button type="button" data-action="pilotDrone" data-drone-id="{{id}}" {{#unless deployed}}disabled{{/unless}}><i class="fa-solid fa-gamepad"></i></button>
       </div>
       {{/each}}
+      </details>
       {{/if}}
-      <h4>{{localize "PRAZAN.Engineer"}} ({{localize "PRAZAN.EngineerActions"}} {{engineerLeft}}/{{engineerMax}})</h4>
+      <details data-section="engineer"><summary>{{localize "PRAZAN.Engineer"}} ({{localize "PRAZAN.EngineerActions"}} {{engineerLeft}}/{{engineerMax}}){{#if needsCare}} <i class="fa-solid fa-triangle-exclamation attention"></i>{{/if}}</summary>
       <div class="stat">
         <button type="button" data-action="engineer" data-kind="boostAim" {{#unless engineerLeft}}disabled{{/unless}} class="{{#if boost.aim}}active{{/if}}">{{localize "PRAZAN.BoostAim"}}</button>
         <button type="button" data-action="engineer" data-kind="boostEvasion" {{#unless engineerLeft}}disabled{{/unless}} class="{{#if boost.evasion}}active{{/if}}">{{localize "PRAZAN.BoostEvasion"}}</button>
       </div>
-      {{#each ownRooms}}
+      {{#each careRooms}}
       <div class="weapon-row {{#if active}}{{else}}off{{/if}}">
         <span class="weapon-name">{{name}}</span>
         <span>{{hp}}/{{maxHp}}</span>
@@ -75,14 +63,17 @@
         {{#if canRepair}}<button type="button" data-action="engineer" data-kind="repair" data-placement-id="{{id}}" {{#unless ../engineerLeft}}disabled{{/unless}}><i class="fa-solid fa-wrench"></i></button>{{/if}}
         {{#if onFire}}<button type="button" data-action="engineer" data-kind="extinguish" data-placement-id="{{id}}" {{#unless ../engineerLeft}}disabled{{/unless}}><i class="fa-solid fa-fire-extinguisher"></i></button>{{/if}}
       </div>
-      {{/each}}
+      {{else}}<p class="hint">{{localize "PRAZAN.NothingToFix"}}</p>{{/each}}
+      </details>
       {{#if isGM}}
+      <details data-section="gm"><summary>{{localize "PRAZAN.GMTools"}}</summary>
       <button type="button" data-action="placeTokens"><i class="fa-solid fa-map-pin"></i> {{localize "PRAZAN.PlaceAll"}}</button>
       <h4>{{localize "PRAZAN.Prefabs"}}</h4>
       <div class="stat">
         <select name="prefab">{{#each prefabs}}<option value="{{key}}">{{name}}</option>{{/each}}</select>
         <button type="button" data-action="createPrefab"><i class="fa-solid fa-plus"></i></button>
       </div>
+      </details>
       {{/if}}
     </div>
 

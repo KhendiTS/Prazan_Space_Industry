@@ -4,10 +4,20 @@
   </header>
   <div class="stat">
     <label>{{localize "PRAZAN.Hull"}}</label>
+    {{#if construct}}
     <input type="number" name="system.hull.value" value="{{system.hull.value}}" min="0">
     <span>/</span>
     <input type="number" name="system.hull.max" value="{{system.hull.max}}" min="1">
+    {{else}}<span>{{system.hull.value}} / {{system.hull.max}}</span>{{/if}}
+    <label>{{localize "PRAZAN.Energy"}}</label>
+    <span class="energy {{#if (gt energy.used energy.available)}}over{{/if}}">{{energy.used}} / {{energy.available}}</span>
+    <label>{{localize "PRAZAN.EvasionTotal"}}</label>
+    <span>{{evasion}}</span>
+    <button type="button" data-action="openBattle"><i class="fa-solid fa-crosshairs"></i> {{localize "PRAZAN.Battle"}}</button>
+    <button type="button" data-action="openShipMap"><i class="fa-solid fa-people-group"></i> {{localize "PRAZAN.ShipMap"}}</button>
+    {{#if isGM}}<button type="button" data-action="toggleConstruct" class="{{#if construct}}active{{/if}}"><i class="fa-solid fa-screwdriver-wrench"></i> {{#if construct}}{{localize "PRAZAN.ConstructDone"}}{{else}}{{localize "PRAZAN.Construct"}}{{/if}}</button>{{/if}}
   </div>
+  {{#if construct}}
   <div class="stat">
     <label>{{localize "PRAZAN.Grid"}}</label>
     <input type="number" name="system.grid.width" value="{{system.grid.width}}" min="1">
@@ -16,19 +26,11 @@
     <button type="button" data-action="toggleHullEdit" class="{{#if editHull}}active{{/if}}">
       <i class="fa-solid fa-pen-ruler"></i> {{#if editHull}}{{localize "PRAZAN.EditHullDone"}}{{else}}{{localize "PRAZAN.EditHull"}}{{/if}}
     </button>
-  </div>
-  <div class="stat">
-    <label>{{localize "PRAZAN.Energy"}}</label>
-    <span class="energy {{#if (gt energy.used energy.available)}}over{{/if}}">{{energy.used}} / {{energy.available}}</span>
-    <label>{{localize "PRAZAN.EvasionTotal"}}</label>
-    <span>{{evasion}}</span>
     <label>{{localize "PRAZAN.SideLabel"}}</label>
     <select name="system.side">
       <option value="player" {{#if (eq system.side "player")}}selected{{/if}}>{{localize "PRAZAN.Side.player"}}</option>
       <option value="enemy" {{#if (eq system.side "enemy")}}selected{{/if}}>{{localize "PRAZAN.Side.enemy"}}</option>
     </select>
-    <button type="button" data-action="openBattle"><i class="fa-solid fa-crosshairs"></i> {{localize "PRAZAN.Battle"}}</button>
-    <button type="button" data-action="openShipMap"><i class="fa-solid fa-people-group"></i> {{localize "PRAZAN.ShipMap"}}</button>
   </div>
   <div class="stat">
     <label>{{localize "PRAZAN.Drone"}}</label>
@@ -36,15 +38,13 @@
     {{#if system.drone.isDrone}}
     <label>{{localize "PRAZAN.Carrier"}}</label>
     <select name="system.drone.carrier"><option value="">—</option>{{#each carriers}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
-    {{#if isGM}}<label>{{localize "PRAZAN.Deployed"}}</label><input type="checkbox" name="system.drone.deployed" {{#if system.drone.deployed}}checked{{/if}}>{{/if}}
+    <label>{{localize "PRAZAN.Deployed"}}</label><input type="checkbox" name="system.drone.deployed" {{#if system.drone.deployed}}checked{{/if}}>
     {{/if}}
-  </div>
-  <div class="stat">
     <label>{{localize "PRAZAN.Speed"}}</label>
     <input type="number" name="system.speed" value="{{system.speed}}" min="0">
-    <label>{{localize "PRAZAN.Moved"}}</label><span>{{system.moved}}</span>
   </div>
   {{#if editHull}}<p class="hint">{{localize "PRAZAN.HullHint"}}</p>{{/if}}
+  {{/if}}
 
   <div class="ship-layout">
     <div class="ship-grid {{#if editHull}}editing{{/if}}" style="--cols: {{cols}}; --rows: {{rows}};">
@@ -52,7 +52,7 @@
       {{#each rooms}}
       {{#each cells}}
       <div class="ship-room-cell {{#if ../disabled}}inactive status-{{../status}}{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
-           draggable="true" data-room-drag data-placement-id="{{../id}}" data-tooltip="{{../tooltip}}"
+           {{#if @root.construct}}draggable="true" data-room-drag{{/if}} data-placement-id="{{../id}}" data-tooltip="{{../tooltip}}"
            style="grid-column: {{col}}; grid-row: {{row}};">
         {{#if anchor}}
         <div class="room-name">{{../name}}</div>
@@ -67,9 +67,11 @@
           </select>
           {{/if}}
           {{#if ../power}}<a data-action="togglePower" data-placement-id="{{../id}}" class="power {{#if ../powered}}on{{/if}}" data-tooltip="{{../power}}"><i class="fa-solid fa-bolt"></i></a>{{/if}}
+          {{#if @root.construct}}
           <a data-action="rotatePlacement" data-placement-id="{{../id}}" data-tooltip="{{localize 'PRAZAN.Rotate'}}"><i class="fa-solid fa-rotate-right"></i></a>
           <a data-action="openRoom" data-placement-id="{{../id}}" data-tooltip="{{localize 'PRAZAN.OpenRoom'}}"><i class="fa-solid fa-gear"></i></a>
           <a data-action="removePlacement" data-placement-id="{{../id}}" data-tooltip="{{localize 'PRAZAN.RemoveRoom'}}"><i class="fa-solid fa-xmark"></i></a>
+          {{/if}}
         </div>
         {{/if}}
       </div>
@@ -77,7 +79,7 @@
       {{/each}}
     </div>
 
-    <aside class="room-list">
+    {{#if construct}}<aside class="room-list">
       <h3>{{localize "PRAZAN.Rooms"}}</h3>
       {{#each unplaced}}
       <div class="room-entry {{#if selected}}selected{{/if}}" draggable="true" data-room-drag data-room-id="{{id}}" data-action="selectRoom">
@@ -88,6 +90,6 @@
       <p class="hint">{{localize "PRAZAN.NoRooms"}}</p>
       {{/each}}
       <p class="hint">{{localize "PRAZAN.PlaceHint"}}</p>
-    </aside>
+    </aside>{{/if}}
   </div>
 </section>
