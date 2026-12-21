@@ -1,1 +1,6 @@
 node_modules/
+
+# Compendiums générés (LevelDB): Foundry les réécrit à chaque ouverture du monde.
+# On versionne seulement les sources lisibles dans packs/_source; reconstruire avec `npm run build:packs`.
+/packs/catalogue/
+/packs/ennemis/
