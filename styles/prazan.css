@@ -172,12 +172,11 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 .prazan .header-control,
 .prazan .fa-solid, .prazan .fas, .prazan .fa-regular, .prazan .far, .prazan .fa-light, .prazan .fal,
 .prazan [class*="fa-"]:not([class*="fa-brands"]) {
-  font-family: var(--font-awesome, "Font Awesome 7 Pro", "Font Awesome 6 Pro", "Font Awesome 6 Free");
-  letter-spacing: normal; text-transform: none; }
+  font-family: var(--font-awesome, "Font Awesome 7 Pro", "Font Awesome 6 Pro", "Font Awesome 6 Free") !important;
+  letter-spacing: normal !important; text-transform: none !important; }
 .prazan .fa-brands, .prazan .fab { font-family: var(--font-awesome-brands, "Font Awesome 7 Brands"); }
 
 /* Fiches d'objet et de personnage: libellé à gauche, champ à droite, sans débordement */
-.prazan.room .window-content, .prazan.character .window-content { overflow-x: hidden; }
 .prazan.room .prazan-sheet, .prazan.character .prazan-sheet { box-sizing: border-box; width: 100%; gap: 0.6rem; padding: 0.75rem 1rem; }
 .prazan.room .stat, .prazan.character .stat { display: grid; grid-template-columns: minmax(8rem, 40%) minmax(0, 1fr); align-items: center; gap: 0.75rem; }
 .prazan.room .stat > label, .prazan.character .stat > label { line-height: 1.2; overflow-wrap: anywhere; }
@@ -192,3 +191,7 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 .prazan.room .shape-editor > label { color: var(--prazan-accent); font-family: var(--prazan-font); text-transform: uppercase; letter-spacing: 0.08em; }
 .prazan .window-content select { background: var(--prazan-panel); border: 1px solid var(--prazan-line); color: #fff; border-radius: 4px; }
 .prazan .window-content select option { background: #0b1626; color: #fff; }
+
+/* Défilement: Foundry masque le débordement du contenu des fenêtres; on le rend défilable. */
+.application.prazan .window-content { overflow-x: hidden; overflow-y: auto; min-height: 0; }
+.application.prazan .window-content > form, .application.prazan .window-content > section { min-height: min-content; }
