@@ -9,6 +9,8 @@ import { openShipMap, refreshShipMap } from "./apps/ship-map.mjs";
 import { registerSocket, endTurn, resolveFire } from "./combat/actions.mjs";
 import { createPrefab } from "./prefabs.mjs";
 import { placeAllTokens, registerMapHooks } from "./combat/map.mjs";
+import { openLaunchDialog } from "./apps/launch-dialog.mjs";
+import { endBattle, launchBattle } from "./combat/encounter.mjs";
 
 Hooks.once("init", () => {
   CONFIG.Actor.dataModels.character = CharacterData;
@@ -38,7 +40,8 @@ Hooks.once("init", () => {
   registerShipHooks();
 
   game.settings.register("prazan", "round", { scope: "world", config: false, type: Number, default: 1 });
-  game.prazan = { openBattle, openShipMap, endTurn, createPrefab, resolveFire, placeAllTokens };
+  game.settings.register("prazan", "battle", { scope: "world", config: false, type: Object, default: null });
+  game.prazan = { openBattle, openShipMap, endTurn, createPrefab, resolveFire, placeAllTokens, openLaunchDialog, launchBattle, endBattle };
   registerMapHooks();
 });
 

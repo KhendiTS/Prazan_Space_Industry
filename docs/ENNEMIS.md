@@ -7,6 +7,8 @@ Six vaisseaux ennemis prêts à l'emploi, **construits uniquement avec les objet
 - **Depuis le panneau de combat** (MJ): ouvre « Outils du MJ » (liste repliée), choisis dans **« Ennemis du catalogue »** (le nombre d'étoiles ★ est la difficulté, de 1 à 4; passe la souris sur un nom pour voir son rôle), puis clique `+`. Le vaisseau est créé côté ennemi, salles déjà placées, jeton lié. « Placer les jetons » le pose sur la scène. Crée-en plusieurs pour une flotte (l'essaim s'y prête bien).
 - **Depuis le compendium d'acteurs « Ennemis Prazan »** (onglet Compendiums, acteurs): glisse un ennemi sur la scène ou dans la liste des acteurs. Même contenu, et tu peux le modifier librement ensuite.
 
+> Pour lancer un combat complet (scène, obstacles, ennemis choisis selon la difficulté et le nombre de joueurs), voir `docs/LANCER-UN-COMBAT.md`.
+
 ## Niveaux aléatoires
 
 À la création depuis le panneau, la case **« Niveaux aléatoires »** (cochée par défaut) tire au hasard le niveau Mk I, II ou III de **chaque salle**, selon la difficulté de l'ennemi:

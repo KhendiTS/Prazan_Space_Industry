@@ -214,3 +214,20 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 /* Case « Niveaux aléatoires » du panneau de combat: sur une ligne, à côté du bouton + */
 .prazan .battle-panel .random-levels { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 0.8em; }
 .prazan .battle-panel .random-levels input { margin: 0; }
+
+/* Dialogue « Lancer un combat » */
+.prazan .launch-dialog .launch-controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 8px; }
+.prazan .launch-dialog .launch-controls label { display: flex; flex-direction: column; gap: 2px; font-size: 0.85em; }
+.prazan .launch-dialog .seed-field { display: flex; gap: 4px; }
+.prazan .launch-dialog .seed-field input { width: 90px; }
+.prazan .launch-dialog .launch-map { width: 100%; height: auto; border: 1px solid #556; border-radius: 4px; display: block; }
+.prazan .launch-dialog .launch-legend { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; font-size: 0.8em; }
+.prazan .launch-dialog .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.prazan .launch-dialog .launch-enemies { margin: 0; padding-left: 18px; }
+.prazan .launch-dialog .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 2px 0 6px; }
+.prazan .launch-dialog .dot.player { background: #3b82f6; }
+.prazan .launch-dialog .dot.enemy { background: #ef4444; }
+.prazan .launch-dialog .launch-actions { text-align: right; margin-top: 8px; }
+
+/* Outils du MJ: lancer / terminer un combat */
+.prazan .battle-panel .gm-battle { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }

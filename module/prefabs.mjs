@@ -86,9 +86,9 @@ export async function createPrefab(key, { carrierId = "", random = false } = {})
 export const ENEMY_PREFABS = ENEMY_KEYS.map((key) => ({ key, name: ENEMIES[key].name, difficulty: ENEMIES[key].difficulty, shipClass: ENEMIES[key].class }));
 
 /** Crée un vaisseau ennemi du catalogue, salles déjà placées. `random`: niveaux Mk tirés au sort selon la difficulté. */
-export async function createEnemy(key, { random = false } = {}) {
+export async function createEnemy(key, { random = false, flags = {} } = {}) {
   const { actor, items } = enemyActorData(key, () => foundry.utils.randomID(), random ? rollLevels(key) : {});
-  const ship = await Actor.create({ ...actor, items });
+  const ship = await Actor.create({ ...actor, items, flags });
   // les salles gardent leur _id; si Foundry en avait donné d'autres, on rattache les placements dans l'ordre
   const ids = new Set(ship.items.map((i) => i.id));
   if (items.every((i) => ids.has(i._id))) return ship;

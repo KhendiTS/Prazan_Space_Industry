@@ -4,7 +4,7 @@ import { canDodge, effectiveShield, laserDamage, needsRoll, splashDamage, TORPED
 import { canAddEnergy } from "../logic/power.mjs";
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { canToggleDrone, isTargetable } from "../logic/drone.mjs";
-import { budgetOf, distanceBetween, setDroneToken, weaponInRange } from "./map.mjs";
+import { budgetOf, distanceBetween, fireBlockedBetween, setDroneToken, weaponInRange } from "./map.mjs";
 import { crewTurn, hasPilot, isAtPost, resolveBoard, resolveCrewMove, resolveRepel } from "./crew.mjs";
 
 const SOCKET = "system.prazan";
@@ -34,6 +34,11 @@ export async function resolveFire({ attackerId, placementId, targetId, targetPla
 
   if (!weaponInRange(distanceBetween(attacker, target), weaponRoom.weapon.range)) {
     ui.notifications.warn(t("PRAZAN.OutOfRange"));
+    return null;
+  }
+  const blocked = fireBlockedBetween(attacker, target);
+  if (blocked) {
+    ui.notifications.warn(t(`PRAZAN.FireBlocked.${blocked}`));
     return null;
   }
   const tView = buildShipView(target);
