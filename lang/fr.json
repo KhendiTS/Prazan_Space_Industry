@@ -186,5 +186,10 @@
   "PRAZAN.Upgrade.range": "Portée",
   "PRAZAN.Upgrade.output": "Énergie produite",
   "PRAZAN.Upgrade.shield": "Bouclier voisin",
-  "PRAZAN.Upgrade.cooldown": "Recharge"
+  "PRAZAN.Upgrade.cooldown": "Recharge",
+  "PRAZAN.FuseAction": "Fusionner ×3",
+  "PRAZAN.FuseHint": "Fusionne 3 salles identiques non posées du même vaisseau: celle-ci monte d'un niveau, les deux autres disparaissent. Retire d'abord de la grille les salles posées.",
+  "PRAZAN.FuseTooltip": "Fusionner 3 salles identiques en une du niveau suivant",
+  "PRAZAN.FusionImpossible": "Fusion impossible: il faut 3 salles identiques, du même niveau, non posées dans la grille, et pas au niveau maximum.",
+  "PRAZAN.FusionDone": "{name}: fusion réussie, niveau {level}."
 }

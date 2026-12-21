@@ -16,6 +16,10 @@
     {{#if catalog.canUpgrade}}
     <button type="button" data-action="upgradeRoom"><i class="fa-solid fa-arrow-up"></i> {{localize "PRAZAN.UpgradeAction"}}</button>
     <p class="hint">{{catalog.diff}}</p>
+    {{/if}}
+    {{#if catalog.canFuse}}
+    <button type="button" {{#if catalog.canFuseNow}}data-action="fuseRoom"{{else}}disabled{{/if}}><i class="fa-solid fa-code-merge"></i> {{localize "PRAZAN.FuseAction"}} ({{catalog.fuseHave}}/{{catalog.fuseCount}})</button>
+    <p class="hint">{{localize "PRAZAN.FuseHint"}}</p>
     {{else if catalog.maxed}}<p class="hint">{{localize "PRAZAN.LevelMax"}}</p>{{/if}}
   </fieldset>
   {{/if}}

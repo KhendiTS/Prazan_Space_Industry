@@ -208,3 +208,5 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 
 .room-entry .room-delete { margin-left: 4px; opacity: 0.6; color: #ff8a7a; }
 .room-entry .room-delete:hover { opacity: 1; }
+.room-entry .room-fuse { margin-left: 4px; font-size: 0.8em; color: #8fd6ff; white-space: nowrap; }
+.room-entry .room-fuse.disabled { opacity: 0.4; cursor: default; }
