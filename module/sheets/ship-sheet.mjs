@@ -20,6 +20,7 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       rotatePlacement: ShipSheet.#onRotatePlacement,
       removePlacement: ShipSheet.#onRemovePlacement,
       openRoom: ShipSheet.#onOpenRoom,
+      deleteRoom: ShipSheet.#onDeleteRoom,
       toggleConstruct: ShipSheet.#onToggleConstruct,
       toggleHullEdit: ShipSheet.#onToggleHullEdit,
       togglePower: ShipSheet.#onTogglePower,
@@ -194,6 +195,21 @@ export class ShipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       .map(copy)
       .filter((pl) => pl.id !== target.dataset.placementId);
     await this.document.update({ "system.placements": placements });
+  }
+
+  /** Supprime définitivement une salle non posée de la liste « Salles à placer » (après confirmation). */
+  static async #onDeleteRoom(event, target) {
+    event.stopPropagation();
+    const item = this.document.items.get(target.dataset.roomId);
+    if (!item) return;
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.localize("PRAZAN.DeleteRoom") },
+      content: `<p>${game.i18n.format("PRAZAN.DeleteRoomConfirm", { name: foundry.utils.escapeHTML(item.name) })}</p>`,
+      rejectClose: false
+    });
+    if (!ok) return;
+    if (this.#selectedRoomId === item.id) this.#selectedRoomId = null;
+    await item.delete();
   }
 
   static #onOpenRoom(event, target) {

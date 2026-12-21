@@ -37,6 +37,8 @@
   "PRAZAN.PlaceOverlap": "That spot is already taken.",
   "PRAZAN.ResizeBlocked": "Cannot shrink the grid below a placed room.",
   "PRAZAN.RemoveRoom": "Remove from grid",
+  "PRAZAN.DeleteRoom": "Delete room",
+  "PRAZAN.DeleteRoomConfirm": "Delete “{name}”? The room will be permanently removed from the ship.",
   "PRAZAN.OpenRoom": "Open room",
   "PRAZAN.Gives": "Gives",
   "PRAZAN.ReceivedFrom": "Receives from",

@@ -205,3 +205,6 @@ button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8
 .ship-sheet .ship-layout { min-width: 0; }
 .prazan .ship-room-cell .room-actions select { min-width: 0; width: auto; max-width: 100%; padding: 0 2px; }
 .prazan .ship-room-cell .room-actions a { color: #dff3ff; }
+
+.room-entry .room-delete { margin-left: 4px; opacity: 0.6; color: #ff8a7a; }
+.room-entry .room-delete:hover { opacity: 1; }
