@@ -199,5 +199,7 @@
   "PRAZAN.Enemy.armed-cargo.role": "Cargo armé: lent et encaissant, tire de loin.",
   "PRAZAN.Enemy.assault.role": "Chasseur d'assaut: missiles et laser, un petit bouclier.",
   "PRAZAN.Enemy.shield-frigate.role": "Frégate de bouclier: deux boucliers, longue portée.",
-  "PRAZAN.Enemy.torpedo-cruiser.role": "Croiseur lourd: torpille Mk III, très dangereux."
+  "PRAZAN.Enemy.torpedo-cruiser.role": "Croiseur lourd: torpille Mk III, très dangereux.",
+  "PRAZAN.RandomLevels": "Niveaux aléatoires",
+  "PRAZAN.RandomLevelsHint": "Ennemis du catalogue: chaque salle tire un niveau Mk I à III, plus souvent Mk III quand l'ennemi est difficile. Décoché: niveaux de référence du compendium."
 }

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ENEMIES, ENEMY_KEYS, enemyActorData, fitShape, layoutOf, parseMap, statsOf } from "../module/logic/enemies.mjs";
+import { ENEMIES, ENEMY_KEYS, LEVEL_WEIGHTS, enemyActorData, fitShape, layoutOf, parseMap, pickLevel, rollLevels, statsOf } from "../module/logic/enemies.mjs";
 import { SHIP_CLASSES, lineOf } from "../module/logic/catalog.mjs";
 import { canPlace, cellsOf, neighborsOf } from "../module/logic/grid.mjs";
 import { WEAPON_TYPES } from "../module/logic/weapons.mjs";
@@ -154,4 +154,62 @@ test("compendium d'ennemis: déclaré dans system.json et à jour avec les sourc
     assert.equal(src.items.length, layoutOf(k).roomList.length);
     assert.equal(src.system.placements.length, src.items.length);
   }
+});
+
+/** Générateur pseudo-aléatoire reproductible (mulberry32). */
+const seeded = (seed) => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+test("pickLevel: respecte les poids (un poids nul n'est jamais tiré)", () => {
+  assert.equal(pickLevel([0, 0, 1], () => 0), 3);
+  assert.equal(pickLevel([1, 1, 1], () => 0), 1);
+  assert.equal(pickLevel([1, 1, 1], () => 0.5), 2);
+  assert.equal(pickLevel([1, 1, 1], () => 0.99), 3);
+  assert.equal(pickLevel([0, 1, 4], () => 0), 2);
+});
+
+test("rollLevels: chaque tirage reste jouable (énergie suffisante, niveaux de 1 à 3)", () => {
+  for (const k of ENEMY_KEYS) {
+    for (let seed = 1; seed <= 300; seed++) {
+      const levels = rollLevels(k, seeded(seed));
+      assert.deepEqual(Object.keys(levels).sort(), Object.keys(ENEMIES[k].rooms).sort());
+      assert.ok(Object.values(levels).every((lv) => [1, 2, 3].includes(lv)), k);
+      const s = statsOf(k, levels);
+      assert.ok(s.energy.used <= s.energy.available, `${k} seed ${seed}: énergie ${s.energy.used}/${s.energy.available}`);
+      assert.equal(s.bridges, 1);
+      assert.ok(s.weapons.length >= 1);
+    }
+  }
+});
+
+test("rollLevels: les ennemis faciles mélangent les niveaux 1 à 3, les durs ont surtout du Mk III", () => {
+  const mean = (k) => {
+    let sum = 0; let n = 0; const seen = new Set();
+    for (let seed = 1; seed <= 300; seed++) for (const lv of Object.values(rollLevels(k, seeded(seed)))) { sum += lv; n++; seen.add(lv); }
+    return { avg: sum / n, seen };
+  };
+  const easy = mean("scout");
+  assert.deepEqual([...easy.seen].sort(), [1, 2, 3]);
+  const hard = mean("torpedo-cruiser");
+  assert.ok(hard.avg > 2.4, `croiseur: ${hard.avg}`);
+  assert.ok(hard.avg > mean("drone-swarm").avg + 0.3);
+});
+
+test("rollLevels: les poids existent pour chaque difficulté", () => {
+  for (const k of ENEMY_KEYS) assert.equal(LEVEL_WEIGHTS[ENEMIES[k].difficulty].length, 3);
+});
+
+test("enemyActorData: les niveaux tirés changent les salles (nom Mk et chiffres du catalogue) et gardent les placements valides", () => {
+  const levels = rollLevels("shield-frigate", seeded(7));
+  const { actor, items } = enemyActorData("shield-frigate", (seed) => seed, levels);
+  for (const pl of actor.system.placements) {
+    const item = items.find((i) => i._id === pl.roomId);
+    assert.equal(pl.hp, item.system.hp);
+  }
+  const e = layoutOf("shield-frigate", levels);
+  assert.deepEqual(items.map((i) => i.system.catalog.level), e.roomList.map((r) => levels[r.letter]));
 });

@@ -7,6 +7,19 @@ Six vaisseaux ennemis prêts à l'emploi, **construits uniquement avec les objet
 - **Depuis le panneau de combat** (MJ): ouvre « Outils du MJ » (liste repliée), choisis dans **« Ennemis du catalogue »** (le nombre d'étoiles ★ est la difficulté, de 1 à 4; passe la souris sur un nom pour voir son rôle), puis clique `+`. Le vaisseau est créé côté ennemi, salles déjà placées, jeton lié. « Placer les jetons » le pose sur la scène. Crée-en plusieurs pour une flotte (l'essaim s'y prête bien).
 - **Depuis le compendium d'acteurs « Ennemis Prazan »** (onglet Compendiums, acteurs): glisse un ennemi sur la scène ou dans la liste des acteurs. Même contenu, et tu peux le modifier librement ensuite.
 
+## Niveaux aléatoires
+
+À la création depuis le panneau, la case **« Niveaux aléatoires »** (cochée par défaut) tire au hasard le niveau Mk I, II ou III de **chaque salle**, selon la difficulté de l'ennemi:
+
+| Difficulté | Mk I | Mk II | Mk III |
+|---|---|---|---|
+| ★ | 1/3 | 1/3 | 1/3 |
+| ★★ | 2/7 | 3/7 | 2/7 |
+| ★★★ | 1/9 | 3/9 | 5/9 |
+| ★★★★ | 0 | 1/5 | 4/5 |
+
+Un ennemi facile mélange donc des salles de niveau 1 à 3; un ennemi difficile a presque que du Mk III. Pour que le vaisseau reste jouable, le générateur est monté au besoin pour couvrir l'énergie consommée (et, en dernier recours, la plus gourmande des salles baisse d'un niveau). Les chiffres des fiches ci-dessous et du compendium sont les **niveaux de référence**; avec la case décochée, tu obtiens exactement ceux-là. Les valeurs de ce tableau sont dans `LEVEL_WEIGHTS` (`module/logic/enemies.mjs`).
+
 Si tu modifies `module/logic/enemies.mjs`, lance `npm install` puis `npm run build:packs` pour régénérer les compendiums.
 
 ## Tableau récapitulatif

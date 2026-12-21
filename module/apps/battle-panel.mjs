@@ -170,7 +170,8 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onCreatePrefab() {
     const key = this.element.querySelector("[name=prefab]").value;
-    await createPrefab(key, { carrierId: this.attackerId });
+    const random = this.element.querySelector("[name=randomLevels]")?.checked ?? false;
+    await createPrefab(key, { carrierId: this.attackerId, random });
   }
 }
 

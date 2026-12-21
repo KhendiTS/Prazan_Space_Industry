@@ -74,6 +74,7 @@
           <optgroup label="{{localize 'PRAZAN.PrefabsBasic'}}">{{#each prefabs}}<option value="{{key}}">{{name}}</option>{{/each}}</optgroup>
           <optgroup label="{{localize 'PRAZAN.PrefabsEnemies'}}">{{#each enemyPrefabs}}<option value="{{key}}" title="{{title}}">{{name}}</option>{{/each}}</optgroup>
         </select>
+        <label class="inline" data-tooltip="{{localize 'PRAZAN.RandomLevelsHint'}}"><input type="checkbox" name="randomLevels" checked> {{localize "PRAZAN.RandomLevels"}}</label>
         <button type="button" data-action="createPrefab"><i class="fa-solid fa-plus"></i></button>
       </div>
       </details>
