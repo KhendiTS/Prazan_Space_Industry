@@ -2,12 +2,13 @@
 // Usage: npm install && npm run build:packs   (les sources JSON lisibles vont dans packs/_source/catalogue)
 import { createHash } from "node:crypto";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
 import { CATALOG, allItems } from "../module/logic/catalog.mjs";
 import { ENEMY_KEYS, enemyActorData } from "../module/logic/enemies.mjs";
 
-const SRC = new URL("../packs/_source/catalogue/", import.meta.url).pathname;
-const OUT = new URL("../packs/catalogue", import.meta.url).pathname;
+const SRC = fileURLToPath(new URL("../packs/_source/catalogue/", import.meta.url));
+const OUT = fileURLToPath(new URL("../packs/catalogue", import.meta.url));
 
 /** Identifiant stable de 16 caractères (les mêmes objets gardent le même id à chaque génération). */
 const idOf = (key) => createHash("sha1").update(`prazan:${key}`).digest("base64").replace(/[^A-Za-z0-9]/g, "").slice(0, 16);
@@ -41,8 +42,8 @@ await compilePack(SRC, OUT, { log: false });
 console.log(`${CATALOG.length} lignes, ${allItems().length} objets -> ${OUT}`);
 
 // Compendium d'acteurs: les ennemis du catalogue, salles embarquées et déjà placées (mêmes ids à chaque génération).
-const ENEMY_SRC = new URL("../packs/_source/ennemis/", import.meta.url).pathname;
-const ENEMY_OUT = new URL("../packs/ennemis", import.meta.url).pathname;
+const ENEMY_SRC = fileURLToPath(new URL("../packs/_source/ennemis/", import.meta.url));
+const ENEMY_OUT = fileURLToPath(new URL("../packs/ennemis", import.meta.url));
 rmSync(ENEMY_SRC, { recursive: true, force: true });
 mkdirSync(ENEMY_SRC, { recursive: true });
 ENEMY_KEYS.forEach((enemyKey, i) => {

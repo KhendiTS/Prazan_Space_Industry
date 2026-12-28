@@ -12,7 +12,16 @@ Lancer un combat (MJ): un bouton crée une scène avec des obstacles (astéroïd
 
 ## Compendium
 
-`packs/catalogue` est généré depuis `module/logic/catalog.mjs` et `packs/ennemis` depuis `module/logic/enemies.mjs` (`npm install` puis `npm run build:packs`); les sources lisibles sont dans `packs/_source/catalogue`.
+Les compendiums `packs/catalogue` et `packs/ennemis` sont générés depuis `module/logic/catalog.mjs` et `module/logic/enemies.mjs`. Ils ne sont **pas** versionnés: Foundry réécrit ces fichiers à chaque ouverture du monde, ce qui salissait git (avertissements CRLF, fichiers modifiés à commiter). Seules les sources lisibles dans `packs/_source/` sont dans git.
+
+Après un `git clone` ou quand le catalogue change, **fermer Foundry** puis lancer:
+
+```
+npm install
+npm run build:packs
+```
+
+(`npm install` seulement la première fois.) Les compendiums sont alors recréés dans `packs/`.
 
 ## Installation de dev
 
