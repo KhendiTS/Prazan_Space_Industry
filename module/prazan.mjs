@@ -4,7 +4,7 @@ import { RoomData } from "./data/room.mjs";
 import { CharacterSheet } from "./sheets/character-sheet.mjs";
 import { ShipSheet, registerShipHooks } from "./sheets/ship-sheet.mjs";
 import { RoomSheet } from "./sheets/room-sheet.mjs";
-import { openBattle, refreshBattle } from "./apps/battle-panel.mjs";
+import { openBattle, refreshBattle, setBattleTarget } from "./apps/battle-panel.mjs";
 import { openShipMap, refreshShipMap } from "./apps/ship-map.mjs";
 import { registerSocket, endTurn, resolveFire } from "./combat/actions.mjs";
 import { createPrefab } from "./prefabs.mjs";
@@ -46,6 +46,11 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => registerSocket());
+
+// Cibler un jeton ennemi sur la carte (touche T ou icône de cible) le choisit comme cible dans le panneau de combat.
+Hooks.on("targetToken", (user, token, targeted) => {
+  if (targeted && user.id === game.user.id) setBattleTarget(token.actor?.id);
+});
 
 // Tient le panneau de combat à jour quand un vaisseau, une salle ou le tour change.
 for (const hook of ["updateActor", "updateItem", "createActor", "deleteActor", "createItem", "deleteItem", "updateSetting", "updateToken", "createToken", "deleteToken"]) {

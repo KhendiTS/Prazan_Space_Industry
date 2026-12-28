@@ -208,6 +208,17 @@ export function openBattle(actor) {
   return panel;
 }
 
+/** Vise un vaisseau depuis la carte (jeton ciblé): le panneau le montre à droite. Ignoré si le vaisseau n'est pas une cible valide. */
+export function setBattleTarget(actorId) {
+  if (!panel?.rendered || !actorId || actorId === panel.attackerId || actorId === panel.targetId) return;
+  const attacker = game.actors.get(panel.attackerId);
+  const ship = game.actors.get(actorId);
+  if (!ship || ship.type !== "ship" || !shipTargetable(ship) || ship.system.side === attacker?.system.side) return;
+  panel.targetId = actorId;
+  panel.targetPlacementId = null;
+  panel.render();
+}
+
 export function refreshBattle() {
   if (panel?.rendered) panel.render();
 }
