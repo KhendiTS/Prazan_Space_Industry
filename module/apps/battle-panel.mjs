@@ -1,6 +1,6 @@
 import { buildShipView } from "../sheets/ship-view.mjs";
 import { endTurn, getRound, requestBoard, requestDrone, requestEngineer, requestFire, requestLaserEnergy, shipTargetable, DEFAULT_SKILL } from "../combat/actions.mjs";
-import { ENGINEER_ACTIONS } from "../logic/combat.mjs";
+import { ENGINEER_ACTIONS, pickWeapon } from "../logic/combat.mjs";
 import { budgetOf, distanceBetween, fireBlockedBetween, placeAllTokens, weaponInRange } from "../combat/map.mjs";
 import { crewOf, speedOf } from "../combat/crew.mjs";
 import { ENEMY_PREFABS, PREFABS, createPrefab } from "../prefabs.mjs";
@@ -16,7 +16,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     position: { width: 760, height: "auto" },
     actions: {
       targetRoom: BattlePanel.#onTargetRoom,
-      fire: BattlePanel.#onFire,
+      selectWeapon: BattlePanel.#onSelectWeapon,
       laserEnergy: BattlePanel.#onLaserEnergy,
       engineer: BattlePanel.#onEngineer,
       toggleDrone: BattlePanel.#onToggleDrone,
@@ -40,6 +40,9 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
   targetId = null;
   targetPlacementId = null;
   shooterId = null;
+  /** Arme armée: un clic sur une salle ennemie tire avec elle. */
+  weaponId = null;
+  noWeaponReason = null;
   /** Sections repliables ouvertes, gardées d'un rendu à l'autre. */
   #open = new Set();
 
@@ -62,6 +65,13 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       for (const r of targetView.rooms) r.targeted = r.id === this.targetPlacementId;
     }
     const targetRoom = targetView?.rooms.find((r) => r.targeted);
+    const weapons = (attackerView?.rooms.filter((r) => r.isWeapon) ?? []).map((r) => ({
+      ...r, inRange: weaponInRange(distance, r.weapon.range), usable: r.ready && weaponInRange(distance, r.weapon.range) && !fireBlocked
+    }));
+    this.weaponId = pickWeapon(weapons, this.weaponId);
+    for (const w of weapons) w.armed = w.id === this.weaponId;
+    const armed = weapons.find((w) => w.armed);
+    this.noWeaponReason = fireBlocked ? `PRAZAN.FireBlocked.${fireBlocked}` : weapons.length && weapons.every((w) => !w.inRange) ? "PRAZAN.OutOfRange" : "PRAZAN.NoWeaponReady";
     const me = attacker ? crewOf(attacker, this.shooterId) : null;
     const crewInfo = me
       ? { aboard: true, x: me.x + 1, y: me.y + 1, used: me.moved, speed: speedOf(me), acted: me.acted }
@@ -77,7 +87,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
       fireBlocked, fireBlockedText: fireBlocked ? game.i18n.localize(`PRAZAN.FireBlocked.${fireBlocked}`) : "",
       battleOn: !!game.settings.get("prazan", "battle"),
       move: attacker ? { used: attacker.system.moved, budget: budgetOf(attacker) } : null,
-      weapons: (attackerView?.rooms.filter((r) => r.isWeapon) ?? []).map((r) => ({ ...r, inRange: weaponInRange(distance, r.weapon.range) })),
+      weapons, armed,
       targets: others.map((a) => ({ id: a.id, name: `${a.name} (${game.i18n.localize(`PRAZAN.Side.${a.system.side}`)})`, selected: a.id === this.targetId })),
       target, targetView,
       targetRoom,
@@ -119,17 +129,25 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     });
   }
 
-  static #onTargetRoom(event, target) {
+  /** Un clic sur une salle ennemie: tire tout de suite avec l'arme armée (sinon dit pourquoi on ne peut pas). */
+  static async #onTargetRoom(event, target) {
     this.targetPlacementId = target.dataset.placementId;
+    if (!this.weaponId) {
+      this.render();
+      return ui.notifications.warn(game.i18n.localize(this.noWeaponReason ?? "PRAZAN.NoWeaponReady"));
+    }
+    const placementId = this.weaponId;
+    this.weaponId = null;
+    await requestFire({
+      attackerId: this.attackerId, placementId,
+      targetId: this.targetId, targetPlacementId: this.targetPlacementId, shooterId: this.shooterId
+    });
     this.render();
   }
 
-  static async #onFire(event, target) {
-    if (!this.targetPlacementId) return ui.notifications.warn(game.i18n.localize("PRAZAN.PickTarget"));
-    await requestFire({
-      attackerId: this.attackerId, placementId: target.dataset.placementId,
-      targetId: this.targetId, targetPlacementId: this.targetPlacementId, shooterId: this.shooterId
-    });
+  static #onSelectWeapon(event, target) {
+    this.weaponId = target.dataset.placementId;
+    this.render();
   }
 
   static async #onLaserEnergy(event, target) {
@@ -188,6 +206,17 @@ export function openBattle(actor) {
   panel.attackerId = actor.id;
   panel.render({ force: true });
   return panel;
+}
+
+/** Vise un vaisseau depuis la carte (jeton ciblé): le panneau le montre à droite. Ignoré si le vaisseau n'est pas une cible valide. */
+export function setBattleTarget(actorId) {
+  if (!panel?.rendered || !actorId || actorId === panel.attackerId || actorId === panel.targetId) return;
+  const attacker = game.actors.get(panel.attackerId);
+  const ship = game.actors.get(actorId);
+  if (!ship || ship.type !== "ship" || !shipTargetable(ship) || ship.system.side === attacker?.system.side) return;
+  panel.targetId = actorId;
+  panel.targetPlacementId = null;
+  panel.render();
 }
 
 export function refreshBattle() {

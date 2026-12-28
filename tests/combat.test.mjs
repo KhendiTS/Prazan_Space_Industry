@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shotScore, outcomeOf, damageOf, fireChance, applyDamage, tickCooldown } from "../module/logic/combat.mjs";
+import { shotScore, outcomeOf, damageOf, fireChance, applyDamage, tickCooldown, pickWeapon } from "../module/logic/combat.mjs";
 
 test("shotScore: compétence + précision - évasion", () => {
   assert.equal(shotScore({ skill: 40, accuracy: 10, evasion: 15 }), 35);
@@ -114,4 +114,13 @@ test("extinguish: une réussite éteint le feu, un échec non", () => {
   assert.equal(extinguish({ status: "feu" }, "hit").status, "ok");
   assert.equal(extinguish({ status: "feu" }, "fumble").status, "feu");
   assert.equal(extinguish({ status: "ok" }, "hit").status, "ok");
+});
+
+test("pickWeapon: garde l'arme courante si elle peut tirer, sinon la première prête", () => {
+  const ws = [{ id: "a", usable: false }, { id: "b", usable: true }, { id: "c", usable: true }];
+  assert.equal(pickWeapon(ws, "c"), "c");
+  assert.equal(pickWeapon(ws, "a"), "b");
+  assert.equal(pickWeapon(ws, null), "b");
+  assert.equal(pickWeapon([{ id: "a", usable: false }], "a"), null);
+  assert.equal(pickWeapon([], null), null);
 });
