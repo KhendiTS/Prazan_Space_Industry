@@ -88,3 +88,12 @@ export function repairRoom({ hp, status }, maxHp, outcome) {
 export function extinguish({ status }, outcome) {
   return { status: status === "feu" && succeeded(outcome) ? "ok" : status };
 }
+
+/**
+ * Arme armée pour le prochain tir: on garde la courante si elle peut encore tirer,
+ * sinon la première qui le peut (null s'il n'y en a aucune).
+ */
+export function pickWeapon(weapons, currentId) {
+  const usable = weapons.filter((w) => w.usable);
+  return (usable.find((w) => w.id === currentId) ?? usable[0])?.id ?? null;
+}

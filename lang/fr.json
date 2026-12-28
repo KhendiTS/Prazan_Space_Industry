@@ -74,6 +74,8 @@
   "PRAZAN.NoWeapons": "Aucune arme posée.",
   "PRAZAN.Prefabs": "Vaisseaux prêts à l'emploi",
   "PRAZAN.PickTarget": "Clique une salle du vaisseau cible pour la viser.",
+  "PRAZAN.ClickToFire": "Clique une salle ennemie pour tirer avec {weapon}.",
+  "PRAZAN.NoWeaponReady": "Aucune arme prête à tirer.",
   "PRAZAN.Targeting": "Visée",
   "PRAZAN.Outcome.crit": "RÉUSSITE CRITIQUE",
   "PRAZAN.Outcome.hit": "Touché",

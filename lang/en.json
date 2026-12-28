@@ -74,6 +74,8 @@
   "PRAZAN.NoWeapons": "No weapon placed.",
   "PRAZAN.Prefabs": "Ready-made ships",
   "PRAZAN.PickTarget": "Click a room on the target ship to aim at it.",
+  "PRAZAN.ClickToFire": "Click an enemy room to fire {weapon}.",
+  "PRAZAN.NoWeaponReady": "No weapon ready to fire.",
   "PRAZAN.Targeting": "Aiming at",
   "PRAZAN.Outcome.crit": "CRITICAL HIT",
   "PRAZAN.Outcome.hit": "Hit",
