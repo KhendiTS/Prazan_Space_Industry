@@ -1,0 +1,47 @@
+<section class="prazan-sheet ship-map-body">
+  {{#if ship}}
+  <div class="ship-map-bar">
+    <strong>{{ship.name}}</strong>
+    <span class="chip">{{localize "PRAZAN.Hull"}} {{ship.system.hull.value}}/{{ship.system.hull.max}}</span>
+    {{#if hasBridge}}<span class="chip {{#if noPilot}}warn{{/if}}"><i class="fa-solid fa-tower-observation"></i> {{#if pilot}}{{localize "PRAZAN.Pilot"}}: {{pilot}}{{else}}{{localize "PRAZAN.PilotNone"}}{{/if}}</span>{{/if}}
+    {{#if info}}<span class="chip"><i class="fa-solid fa-shoe-prints"></i> {{info.name}}: {{info.used}}/{{info.speed}}</span>{{/if}}
+  </div>
+  <p class="hint">{{#if info}}{{localize "PRAZAN.MapHint"}}{{else}}{{localize "PRAZAN.MapEmbarkHint"}}{{/if}}</p>
+  <div class="ship-grid map-grid" style="--cols: {{view.cols}}; --rows: {{view.rows}};">
+    {{#each cells}}
+    <div class="ship-cell {{#if void}}void{{/if}} {{#if reach}}reach{{/if}}" {{#unless void}}data-cell data-action="selectCell"{{/unless}} data-reach="{{reach}}" data-x="{{x}}" data-y="{{y}}" style="grid-column: {{col}}; grid-row: {{row}};"></div>
+    {{/each}}
+    {{#each view.rooms}}
+    {{#each cells}}
+    <div class="ship-room-cell {{#if reach}}reach{{/if}} {{#if ../disabled}}inactive status-{{../status}}{{/if}} {{#if top}}b-top{{/if}} {{#if bottom}}b-bottom{{/if}} {{#if left}}b-left{{/if}} {{#if right}}b-right{{/if}}"
+         data-cell data-action="selectCell" data-reach="{{reach}}" data-x="{{x}}" data-y="{{y}}" data-tooltip="{{../tooltip}}" style="grid-column: {{col}}; grid-row: {{row}};">
+      {{#if anchor}}<div class="room-name"><i class="fa-solid {{../icon}}"></i> {{../name}}</div><div class="room-hp">{{../hp}}/{{../maxHp}}</div>{{#if ../disabled}}<span class="status-badge">{{../statusLabel}}</span>{{/if}}{{/if}}
+    </div>
+    {{/each}}
+    {{/each}}
+    {{#each crew}}
+    <div class="map-token {{#if boarder}}boarder{{/if}} {{#if selected}}selected{{/if}} {{#if acted}}acted{{/if}} {{#if mine}}mine{{/if}}"
+         data-action="selectCrew" data-crew-id="{{id}}" data-actor-id="{{actorId}}" data-boarder="{{boarder}}" data-mine="{{mine}}"
+         {{#if mine}}draggable="true" data-drag-actor="{{actorId}}"{{/if}} data-cell data-x="{{x}}" data-y="{{y}}"
+         data-tooltip="{{name}}{{#if post}} — {{post.name}}{{/if}}" style="grid-column: {{col}}; grid-row: {{row}};">
+      <div class="portrait">{{#if img}}<img src="{{img}}" alt="" draggable="false">{{else}}<span>{{initial}}</span>{{/if}}</div>
+      {{#if post}}<i class="post fa-solid {{post.icon}}"></i>{{/if}}
+      {{#if boarder}}<i class="foe fa-solid fa-skull-crossbones"></i>{{/if}}
+      {{#if (ne hpPct null)}}<div class="hp-bar {{#if low}}low{{/if}}"><div style="width: {{hpPct}}%;"></div></div>{{/if}}
+      <div class="token-name">{{name}}</div>
+    </div>
+    {{/each}}
+  </div>
+  {{#if newcomers.length}}
+  <h4>{{localize "PRAZAN.MapNewcomers"}}</h4>
+  <div class="map-tray">
+    {{#each newcomers}}
+    <div class="map-token tray {{#if selected}}selected{{/if}}" data-action="selectNewcomer" data-actor-id="{{id}}" draggable="true" data-drag-actor="{{id}}" data-tooltip="{{name}}">
+      <div class="portrait">{{#if img}}<img src="{{img}}" alt="" draggable="false">{{/if}}</div>
+      <div class="token-name">{{name}}</div>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+  {{else}}<p class="hint">{{localize "PRAZAN.PickTarget"}}</p>{{/if}}
+</section>

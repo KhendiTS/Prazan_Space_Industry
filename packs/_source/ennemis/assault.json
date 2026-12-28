@@ -1,0 +1,437 @@
+{
+  "_id": "zshlzE4DpJ5upnK4",
+  "name": "Chasseur d'assaut",
+  "type": "ship",
+  "img": "icons/svg/downgrade.svg",
+  "prototypeToken": {
+    "actorLink": true,
+    "displayName": 50,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/downgrade.svg"
+    }
+  },
+  "ownership": {
+    "default": 2
+  },
+  "system": {
+    "side": "enemy",
+    "evasion": 12,
+    "speed": 5,
+    "hull": {
+      "value": 12,
+      "max": 12
+    },
+    "grid": {
+      "width": 4,
+      "height": 3,
+      "hull": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ]
+    },
+    "placements": [
+      {
+        "id": "FHBjerFA3TvvxqKl",
+        "roomId": "n9cSPQRKOUbdZT4u",
+        "x": 2,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      },
+      {
+        "id": "qZu9F6aXnrni4VPQ",
+        "roomId": "HZvurmte3U4tSWi8",
+        "x": 1,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      },
+      {
+        "id": "dW07euqhRgYcvxVH",
+        "roomId": "WWr09LgkuAIJOfLS",
+        "x": 3,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      },
+      {
+        "id": "YVw6U1dfSFOsp6UK",
+        "roomId": "6RUbP8zKsQjhKBew",
+        "x": 1,
+        "y": 0,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      },
+      {
+        "id": "O1kwCzygNhBRuQYk",
+        "roomId": "kLe5bV6L0uOIoNvz",
+        "x": 0,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      },
+      {
+        "id": "rk85w6HlbcTPmHGb",
+        "roomId": "K1SfMlvz8cxszVPh",
+        "x": 0,
+        "y": 0,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 3
+      }
+    ]
+  },
+  "folder": null,
+  "sort": 400,
+  "flags": {},
+  "items": [
+    {
+      "_id": "n9cSPQRKOUbdZT4u",
+      "name": "Cockpit Mk II",
+      "type": "room",
+      "system": {
+        "role": "bridge",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 0,
+        "output": 0,
+        "evasion": 3,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "bridge-fighter",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!zshlzE4DpJ5upnK4.n9cSPQRKOUbdZT4u"
+    },
+    {
+      "_id": "HZvurmte3U4tSWi8",
+      "name": "Réacteur de chasse Mk II",
+      "type": "room",
+      "system": {
+        "role": "reactor",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 0,
+        "output": 4,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "reactor-fighter",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!zshlzE4DpJ5upnK4.HZvurmte3U4tSWi8"
+    },
+    {
+      "_id": "WWr09LgkuAIJOfLS",
+      "name": "Moteur de chasse Mk II",
+      "type": "room",
+      "system": {
+        "role": "engine",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 1,
+        "output": 0,
+        "evasion": 14,
+        "speed": 3,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "engine-fighter",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!zshlzE4DpJ5upnK4.WWr09LgkuAIJOfLS"
+    },
+    {
+      "_id": "6RUbP8zKsQjhKBew",
+      "name": "Bouclier de chasse Mk II",
+      "type": "room",
+      "system": {
+        "role": "shield",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": true,
+          "stat": "shield",
+          "value": 2
+        },
+        "catalog": {
+          "id": "shield-fighter",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!zshlzE4DpJ5upnK4.6RUbP8zKsQjhKBew"
+    },
+    {
+      "_id": "kLe5bV6L0uOIoNvz",
+      "name": "Laser léger Mk II",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "laser-light",
+          "level": 2
+        },
+        "weapon": {
+          "type": "laser",
+          "damage": 3,
+          "accuracy": 5,
+          "range": 5,
+          "cooldown": 0
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 500,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!zshlzE4DpJ5upnK4.kLe5bV6L0uOIoNvz"
+    },
+    {
+      "_id": "K1SfMlvz8cxszVPh",
+      "name": "Lance-missiles léger Mk II",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 3,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "missile-light",
+          "level": 2
+        },
+        "weapon": {
+          "type": "missile",
+          "damage": 4,
+          "accuracy": 5,
+          "range": 9,
+          "cooldown": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 600,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!zshlzE4DpJ5upnK4.K1SfMlvz8cxszVPh"
+    }
+  ],
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!actors!zshlzE4DpJ5upnK4"
+}

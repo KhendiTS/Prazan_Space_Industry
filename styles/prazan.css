@@ -1,5 +1,236 @@
+/* Police Celestial Modern: titres et libellés seulement. Les chiffres (U+0030-0039) sont exclus
+   car glyphes trop décoratifs: ils restent dans la police de Foundry pour rester lisibles. */
+@font-face {
+  font-family: "Celestial";
+  src: url("../fonts/CelestialModern.otf") format("opentype");
+  font-display: swap;
+  unicode-range: U+0020-002F, U+003A-007E, U+00A0-024F;
+}
+
+.prazan {
+  --prazan-font: "Celestial", var(--font-primary, sans-serif);
+  --prazan-line: #3f6f8f;
+  --prazan-accent: #7fd4ff;
+  --prazan-warm: #ffb347;
+  --prazan-panel: rgba(8, 18, 32, 0.55);
+}
+
 .prazan-sheet { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.5rem; }
 .prazan-sheet header input { width: 100%; font-size: 1.5rem; }
 .prazan-sheet .stat { display: flex; align-items: center; gap: 0.5rem; }
 .prazan-sheet .stat label { font-weight: bold; flex: 1; }
 .prazan-sheet .stat input { width: 4rem; text-align: center; }
+
+/* Fiche de salle */
+.prazan-sheet select { flex: 0 0 auto; }
+.prazan-sheet fieldset { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* Fiche de vaisseau */
+.ship-layout { display: flex; gap: 0.75rem; align-items: flex-start; }
+.ship-grid { position: relative; flex: 1; display: grid; gap: 2px;
+  grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 7.5rem);
+  padding: 4px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--prazan-line); border-radius: 4px; }
+.ship-cell { background: rgba(255, 255, 255, 0.06); border: 1px dashed rgba(255, 255, 255, 0.18); }
+.ship-room-cell { z-index: 1; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 4px;
+  background: #3b4a5c; color: #fff; font-size: 0.8rem; overflow: visible; cursor: grab; margin: -1px; border: 0 solid #8fb4d9; }
+.ship-room-cell.b-top { border-top-width: 2px; border-top-left-radius: 4px; border-top-right-radius: 4px; }
+.ship-room-cell.b-bottom { border-bottom-width: 2px; }
+.ship-room-cell.b-left { border-left-width: 2px; }
+.ship-room-cell.b-right { border-right-width: 2px; }
+.ship-room-cell.inactive { filter: grayscale(0.8); border-color: #c0562f; }
+.ship-room-cell.status-feu { border-color: #ff7a1a; }
+.ship-room-cell .room-name { font-weight: bold; line-height: 1.1; }
+.ship-room-cell .effect-badge { align-self: flex-start; background: #2e7d32; border-radius: 8px; padding: 0 6px; font-size: 0.7rem; }
+.ship-room-cell .status-badge { align-self: flex-start; background: #c0562f; border-radius: 8px; padding: 0 6px; font-size: 0.7rem; }
+.ship-room-cell .room-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.ship-room-cell .room-actions select { height: 1.4rem; font-size: 0.7rem; max-width: 100%; }
+.ship-cell.void { background: transparent; border-color: transparent; }
+.ship-grid.editing .ship-cell { cursor: pointer; }
+.ship-grid.editing .ship-cell.void { background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.12); }
+.stat button { flex: 0 0 auto; width: auto; padding: 0 8px; }
+.stat button.active { background: rgba(240, 160, 50, 0.45); }
+.room-entry a { margin-left: 4px; }
+.shape-canvas { display: grid; grid-template-columns: repeat(var(--n), 2rem); gap: 2px; width: max-content; margin: 4px 0; }
+.shape-cell { width: 2rem; height: 2rem; border: 1px dashed rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.05); cursor: pointer; }
+.shape-cell.on { background: #3b4a5c; border: 2px solid #8fb4d9; }
+.prazan-sheet .hint { font-size: 0.75rem; opacity: 0.7; margin: 0; }
+.room-list { width: 11rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.room-list h3 { margin: 0; font-size: 1.1rem; border: none; }
+.room-entry { display: flex; align-items: center; gap: 0.4rem; padding: 3px 6px; border: 1px solid var(--prazan-line); border-radius: 4px; cursor: pointer; }
+.room-entry.selected { background: rgba(240, 160, 50, 0.35); border-color: #f0a032; }
+.room-entry img { width: 24px; height: 24px; border: none; }
+.room-entry small { margin-left: auto; opacity: 0.7; }
+.room-list .hint { font-size: 0.75rem; opacity: 0.7; margin: 0; }
+
+/* Combat */
+.energy.over { color: #ff6b4a; font-weight: bold; }
+.ship-room-cell .weapon-line { font-size: 0.7rem; opacity: 0.9; }
+.ship-room-cell .room-actions a.power { opacity: 0.5; }
+.ship-room-cell .room-actions a.power.on { opacity: 1; color: #ffd24a; }
+.battle-bar { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.battle-columns { display: flex; gap: 1rem; align-items: flex-start; }
+.battle-side { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.battle-side h3, .battle-side h4 { margin: 0; border: none; }
+.weapon-row { display: flex; align-items: center; gap: 0.6rem; padding: 3px 6px; border: 1px solid var(--prazan-line); border-radius: 4px; }
+.weapon-row.off { opacity: 0.5; }
+.weapon-row[data-action="selectWeapon"] { cursor: pointer; }
+.weapon-row.armed { border-color: #ffb347; box-shadow: inset 0 0 0 1px #ffb347; background: rgba(255, 179, 71, 0.12); }
+.battle-side .aim-hint { color: #ffb347; font-weight: bold; }
+.weapon-row .weapon-name { flex: 1; font-weight: bold; }
+.weapon-row button { width: auto; padding: 0 8px; }
+.target-grid { flex: none; grid-template-rows: repeat(var(--rows), 4.5rem); }
+.target-grid .ship-room-cell { cursor: crosshair; }
+.target-grid .ship-room-cell.targeted { background: #7a3b2e; box-shadow: inset 0 0 0 2px #ffb347; }
+
+.ship-room-cell .room-actions { gap: 4px; }
+.ship-room-cell .room-hp { font-size: 0.7rem; }
+.battle-side .stat select { flex: 1; min-width: 0; width: auto; }
+.battle-side .stat button { flex: 0 0 auto; }
+
+.crew-grid .ship-cell:not(.void), .crew-grid .ship-room-cell { cursor: pointer; }
+.crew-token { z-index: 3; align-self: center; justify-self: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; font-weight: bold; background: #2b6cb0; border: 2px solid #fff; cursor: pointer; }
+.crew-token.boarder { background: #c0392b; }
+.crew-token.passive { pointer-events: none; }
+
+/* Carte du vaisseau: grande vue intérieure avec jetons d'équipage */
+.ship-map-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.ship-map-bar .chip { background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 0 8px; font-size: 0.85rem; }
+.ship-map-bar .chip.warn { background: #8a3a1f; }
+button.inline { width: auto; padding: 0 8px; margin-left: 0.5rem; font-size: 0.8rem; line-height: 1.4rem; }
+.map-grid { flex: none; grid-template-rows: repeat(var(--rows), 5.5rem); }
+.map-grid .ship-cell.reach, .map-grid .ship-room-cell.reach { cursor: pointer; box-shadow: inset 0 0 0 2px #6fcf97; background-color: rgba(111, 207, 151, 0.25); }
+.map-grid .ship-room-cell { cursor: default; }
+.map-grid .ship-room-cell.reach { cursor: pointer; }
+.map-grid .ship-room-cell .room-name { font-size: 0.7rem; }
+.map-token { z-index: 3; position: relative; align-self: end; justify-self: center; width: 4.6rem; height: 4.3rem; display: flex; flex-direction: column;
+  align-items: center; gap: 1px; cursor: default; pointer-events: auto; }
+.map-token.mine { cursor: grab; }
+.map-token .portrait { width: 2.6rem; height: 2.6rem; border-radius: 50%; overflow: hidden; background: #2b6cb0; border: 3px solid #4aa3ff;
+  display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.4rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); }
+.map-token .portrait img { width: 100%; height: 100%; object-fit: cover; border: 0; }
+.map-token.boarder .portrait { border-color: #e04b3a; background: #8a2a20; cursor: crosshair; }
+.map-token.selected .portrait { border-color: #ffd24a; box-shadow: 0 0 0 3px rgba(255, 210, 74, 0.5), 0 2px 6px rgba(0, 0, 0, 0.7); }
+.map-token.acted { opacity: 0.7; }
+.map-token .post { position: absolute; top: -0.2rem; right: 0.3rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #1c2733; border: 1px solid #ffd24a;
+  color: #ffd24a; font-size: 0.65rem; display: flex; align-items: center; justify-content: center; }
+.map-token .foe { position: absolute; top: 0; left: 0.3rem; color: #ff8a7a; text-shadow: 0 0 3px #000; }
+.map-token .hp-bar { width: 3.4rem; height: 0.45rem; background: #111; border: 1px solid #000; border-radius: 3px; overflow: hidden; }
+.map-token .hp-bar div { height: 100%; background: #3fb950; }
+.map-token .hp-bar.low div { background: #e04b3a; }
+.map-token .token-name { font-size: 0.65rem; line-height: 1; text-shadow: 0 0 3px #000, 0 0 3px #000; max-width: 4.6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-tray { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.map-tray .map-token { cursor: grab; height: 4.4rem; }
+
+.weapon-row .weapon-type { font-size: 0.75rem; padding: 0 6px; border-radius: 8px; border: 1px solid currentColor; white-space: nowrap; }
+.weapon-row .weapon-laser { color: #6ec6ff; }
+.weapon-row .weapon-torpedo { color: #ff9a5c; }
+.weapon-row .weapon-missile { color: #e8d36a; }
+.weapon-row .laser-energy { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.weapon-row .laser-energy button { display: inline-block; flex: none; width: 1.5rem; padding: 0; line-height: 1.3rem; }
+
+/* Interface allégée: sections repliables, lignes compactes */
+.battle-side details { border: 1px solid var(--prazan-line); border-radius: 4px; padding: 2px 6px; }
+.battle-side details > summary { cursor: pointer; font-weight: bold; }
+.battle-side details[open] > summary { margin-bottom: 0.3rem; }
+.battle-side details[open] { display: flex; flex-direction: column; gap: 0.4rem; }
+.battle-side .attention { color: #ffb347; }
+.crew-line { justify-content: space-between; }
+.crew-line .hint { flex: 1; }
+
+/* Style SF: police Celestial sur titres et libellés, cadres bleu acier, sans nouvel élément */
+.prazan .window-title, .prazan.window-app .window-header .window-title { font-family: var(--prazan-font); letter-spacing: 0.12em; text-transform: uppercase; }
+.prazan .window-content { background: radial-gradient(ellipse at top, rgba(30, 60, 95, 0.45), rgba(6, 12, 22, 0.92) 70%); }
+.prazan h3, .prazan h4, .prazan summary, .prazan .stat label, .prazan fieldset legend, .prazan .room-name,
+.prazan .weapon-name, .prazan .chip, .prazan .battle-bar strong, .prazan .ship-map-bar strong, .prazan .window-content button:not(.crew-token),
+.prazan .token-name, .prazan .weapon-type, .prazan .status-badge, .prazan .effect-badge, .prazan .battle-bar label {
+  font-family: var(--prazan-font); letter-spacing: 0.08em; text-transform: uppercase; }
+.prazan h3, .prazan h4 { color: var(--prazan-accent); letter-spacing: 0.14em; }
+.prazan summary { color: var(--prazan-accent); }
+.prazan .prazan-sheet header input { font-family: var(--prazan-font); letter-spacing: 0.14em; text-transform: uppercase; text-align: center;
+  background: transparent; border: 0; border-bottom: 1px solid var(--prazan-line); border-radius: 0; color: #fff; }
+.prazan .stat label { color: var(--prazan-accent); font-weight: normal; font-size: 0.85rem; }
+.prazan .stat input[type="number"] { background: var(--prazan-panel); border-color: var(--prazan-line); color: #fff; }
+.prazan .window-content button { background: var(--prazan-panel); border: 1px solid var(--prazan-line); color: #dff3ff; font-size: 0.75rem; }
+.prazan .window-content button:hover:not(:disabled) { border-color: var(--prazan-accent); box-shadow: 0 0 8px rgba(127, 212, 255, 0.45); }
+.prazan .window-content button.active { border-color: var(--prazan-warm); }
+.prazan .ship-grid { border-color: var(--prazan-line); box-shadow: inset 0 0 18px rgba(63, 111, 143, 0.35); }
+.prazan .ship-room-cell { background: linear-gradient(160deg, #3d5670, #2a3c50); border-color: var(--prazan-accent); }
+.prazan .ship-room-cell .room-name { font-size: 0.72rem; }
+.prazan .weapon-row, .prazan .room-entry, .prazan .battle-side details { background: var(--prazan-panel); }
+.prazan .chip { background: var(--prazan-panel); border: 1px solid var(--prazan-line); font-size: 0.72rem; }
+.prazan .map-token .token-name { font-size: 0.6rem; }
+.prazan .hint { font-family: var(--font-primary, sans-serif); }
+.prazan h3 { font-size: 1.15rem; }
+.prazan h4 { font-size: 0.95rem; }
+
+/* Icônes: la police Celestial ne s'applique qu'au texte, jamais aux icônes Font Awesome
+   (boutons de la barre de titre, liens d'action). Foundry v14 expose --font-awesome (FA 7). */
+.prazan .window-header button,
+.prazan .header-control,
+.prazan .fa-solid, .prazan .fas, .prazan .fa-regular, .prazan .far, .prazan .fa-light, .prazan .fal,
+.prazan [class*="fa-"]:not([class*="fa-brands"]) {
+  font-family: var(--font-awesome, "Font Awesome 7 Pro", "Font Awesome 6 Pro", "Font Awesome 6 Free") !important;
+  letter-spacing: normal !important; text-transform: none !important; }
+.prazan .fa-brands, .prazan .fab { font-family: var(--font-awesome-brands, "Font Awesome 7 Brands"); }
+
+/* Fiches d'objet et de personnage: libellé à gauche, champ à droite, sans débordement */
+.prazan.room .prazan-sheet, .prazan.character .prazan-sheet { box-sizing: border-box; width: 100%; gap: 0.6rem; padding: 0.75rem 1rem; }
+.prazan.room .stat, .prazan.character .stat { display: grid; grid-template-columns: minmax(8rem, 40%) minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.prazan.room .stat > label, .prazan.character .stat > label { line-height: 1.2; overflow-wrap: anywhere; }
+.prazan.room .stat input[type="number"], .prazan.character .stat input[type="number"] { width: 100%; min-width: 0; box-sizing: border-box; justify-self: stretch; }
+.prazan.room .stat input[type="checkbox"] { justify-self: start; margin: 0; }
+.prazan.room .stat select, .prazan.character .stat select { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.prazan.character .stat { grid-template-columns: minmax(8rem, 40%) minmax(0, 1fr) auto minmax(0, 1fr); }
+.prazan.character .stat:has(> input:only-of-type) { grid-template-columns: minmax(8rem, 40%) minmax(0, 1fr); }
+.prazan.room fieldset { border: 1px solid var(--prazan-line); border-radius: 4px; padding: 0.5rem 0.75rem 0.75rem; margin: 0; min-width: 0; }
+.prazan.room fieldset legend { padding: 0 0.5rem; color: var(--prazan-accent); font-size: 0.85rem; }
+.prazan.room .shape-editor { display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start; }
+.prazan.room .shape-editor > label { color: var(--prazan-accent); font-family: var(--prazan-font); text-transform: uppercase; letter-spacing: 0.08em; }
+.prazan .window-content select { background: var(--prazan-panel); border: 1px solid var(--prazan-line); color: #fff; border-radius: 4px; }
+.prazan .window-content select option { background: #0b1626; color: #fff; }
+
+/* Défilement: Foundry masque le débordement du contenu des fenêtres; on le rend défilable. */
+.application.prazan .window-content { overflow-x: hidden; overflow-y: auto; min-height: 0; }
+.application.prazan .window-content > form, .application.prazan .window-content > section { min-height: min-content; }
+
+/* Fiche de vaisseau: rangées de champs (libellé + contrôle), qui passent à la ligne sans déborder */
+.ship-sheet .ship-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.ship-sheet .field { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+.ship-sheet .field.grow { flex: 1 1 12rem; }
+.ship-sheet .field.grow select { flex: 1; min-width: 0; }
+.ship-sheet .field > label { color: var(--prazan-accent); font-family: var(--prazan-font); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; white-space: nowrap; }
+.ship-sheet .field input[type="number"] { width: 4rem; text-align: center; background: var(--prazan-panel); border-color: var(--prazan-line); color: #fff; }
+.ship-sheet .field select { width: auto; max-width: 100%; }
+.ship-sheet .field input[type="checkbox"] { margin: 0; }
+.ship-sheet .ship-actions button { width: auto; padding: 0 10px; }
+.ship-sheet fieldset.ship-setup { display: flex; flex-direction: column; gap: 0.6rem; border: 1px solid var(--prazan-line); border-radius: 4px; padding: 0.6rem 0.75rem; margin: 0; min-width: 0; }
+.ship-sheet .ship-layout { min-width: 0; }
+.prazan .ship-room-cell .room-actions select { min-width: 0; width: auto; max-width: 100%; padding: 0 2px; }
+.prazan .ship-room-cell .room-actions a { color: #dff3ff; }
+
+.room-entry .room-delete { margin-left: 4px; opacity: 0.6; color: #ff8a7a; }
+.room-entry .room-delete:hover { opacity: 1; }
+.room-entry .room-fuse { margin-left: 4px; font-size: 0.8em; color: #8fd6ff; white-space: nowrap; }
+.room-entry .room-fuse.disabled { opacity: 0.4; cursor: default; }
+
+/* Case « Niveaux aléatoires » du panneau de combat: sur une ligne, à côté du bouton + */
+.prazan .battle-panel .random-levels { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 0.8em; }
+.prazan .battle-panel .random-levels input { margin: 0; }
+
+/* Dialogue « Lancer un combat » */
+.prazan .launch-dialog .launch-controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 8px; }
+.prazan .launch-dialog .launch-controls label { display: flex; flex-direction: column; gap: 2px; font-size: 0.85em; }
+.prazan .launch-dialog .seed-field { display: flex; gap: 4px; }
+.prazan .launch-dialog .seed-field input { width: 90px; }
+.prazan .launch-dialog .launch-map { width: 100%; height: auto; border: 1px solid #556; border-radius: 4px; display: block; }
+.prazan .launch-dialog .launch-legend { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; font-size: 0.8em; }
+.prazan .launch-dialog .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.prazan .launch-dialog .launch-enemies { margin: 0; padding-left: 18px; }
+.prazan .launch-dialog .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 2px 0 6px; }
+.prazan .launch-dialog .dot.player { background: #3b82f6; }
+.prazan .launch-dialog .dot.enemy { background: #ef4444; }
+.prazan .launch-dialog .launch-actions { text-align: right; margin-top: 8px; }
+
+/* Outils du MJ: lancer / terminer un combat */
+.prazan .battle-panel .gm-battle { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }

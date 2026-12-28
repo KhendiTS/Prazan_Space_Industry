@@ -1,0 +1,61 @@
+{
+  "_id": "HUfTSWubKonkVgqh",
+  "name": "Dôme de croiseur Mk II",
+  "type": "room",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "role": "shield",
+    "shape": [
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "hp": 7,
+    "power": 2,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "neighborEffect": {
+      "enabled": true,
+      "stat": "shield",
+      "value": 3
+    },
+    "catalog": {
+      "id": "shield-cruiser",
+      "level": 2
+    }
+  },
+  "folder": "f5sCzU61wB23l1Ov",
+  "sort": 5500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!HUfTSWubKonkVgqh"
+}

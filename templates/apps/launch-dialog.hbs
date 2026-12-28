@@ -1,0 +1,30 @@
+<section class="prazan-sheet launch-dialog">
+  <div class="launch-controls">
+    <label>{{localize "PRAZAN.Encounter.Difficulty"}}
+      <select name="difficulty">{{#each difficulties}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>{{localize "PRAZAN.Encounter.Size"}}
+      <select name="size">{{#each sizes}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>{{localize "PRAZAN.Encounter.Seed"}}
+      <span class="seed-field"><input type="number" name="seed" value="{{seed}}" min="0">
+        <button type="button" data-action="reroll" data-tooltip="{{localize 'PRAZAN.Encounter.Reroll'}}"><i class="fa-solid fa-dice"></i></button></span>
+    </label>
+  </div>
+
+  {{{svg}}}
+
+  <ul class="launch-legend">
+    {{#each legend}}<li data-tooltip="{{hint}}"><i class="swatch" style="background: {{color}};"></i><strong>{{label}}</strong> {{hint}}</li>{{/each}}
+  </ul>
+
+  <h4>{{localize "PRAZAN.Encounter.Enemies"}} <small>({{localize "PRAZAN.Encounter.Threat"}} {{threat}})</small></h4>
+  <ul class="launch-enemies">
+    {{#each enemies}}<li>{{n}} × {{name}} <span class="stars">{{stars}}</span></li>{{/each}}
+  </ul>
+  <p class="hint">{{localize "PRAZAN.Encounter.Players"}}: {{playerCount}} · <i class="dot player"></i> {{localize "PRAZAN.Encounter.PlayerDot"}} · <i class="dot enemy"></i> {{localize "PRAZAN.Encounter.EnemyDot"}}</p>
+
+  <div class="launch-actions">
+    <button type="button" data-action="start" {{#unless playerCount}}disabled{{/unless}}><i class="fa-solid fa-rocket"></i> {{localize "PRAZAN.Encounter.Start"}}</button>
+  </div>
+</section>

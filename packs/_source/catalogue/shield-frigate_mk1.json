@@ -1,0 +1,53 @@
+{
+  "_id": "kEbEp1WPnsiDy8Si",
+  "name": "Générateur de bouclier Mk I",
+  "type": "room",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "role": "shield",
+    "shape": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "hp": 4,
+    "power": 1,
+    "output": 0,
+    "evasion": 0,
+    "speed": 0,
+    "neighborEffect": {
+      "enabled": true,
+      "stat": "shield",
+      "value": 2
+    },
+    "catalog": {
+      "id": "shield-frigate",
+      "level": 1
+    }
+  },
+  "folder": "f5sCzU61wB23l1Ov",
+  "sort": 5100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!items!kEbEp1WPnsiDy8Si"
+}

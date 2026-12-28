@@ -1,0 +1,525 @@
+{
+  "_id": "UiA4JYEtJShTdxoX",
+  "name": "Cargo armé",
+  "type": "ship",
+  "img": "icons/svg/downgrade.svg",
+  "prototypeToken": {
+    "actorLink": true,
+    "displayName": 50,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/downgrade.svg"
+    }
+  },
+  "ownership": {
+    "default": 2
+  },
+  "system": {
+    "side": "enemy",
+    "evasion": 0,
+    "speed": 2,
+    "hull": {
+      "value": 22,
+      "max": 22
+    },
+    "grid": {
+      "width": 7,
+      "height": 4,
+      "hull": [
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        }
+      ]
+    },
+    "placements": [
+      {
+        "id": "9ZywDQhEEpC4xS9Q",
+        "roomId": "mO7eDrUkIkxu4SBL",
+        "x": 2,
+        "y": 0,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 5
+      },
+      {
+        "id": "pPPYK77thjVKBVvR",
+        "roomId": "o6TaxKplCTG5DrQ7",
+        "x": 2,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 8
+      },
+      {
+        "id": "mMHvjCEKQDQ9xBda",
+        "roomId": "lG9wkd8Xf1wiEPSA",
+        "x": 0,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 8
+      },
+      {
+        "id": "9KBowlw8UFMbSDU2",
+        "roomId": "WraoIjweVYXAFrgh",
+        "x": 2,
+        "y": 2,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 8
+      },
+      {
+        "id": "ys5c7nChiHhIE8xC",
+        "roomId": "EclMjolz5I0El5t4",
+        "x": 5,
+        "y": 1,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 4
+      },
+      {
+        "id": "f2M7JskZ4zJsm2UI",
+        "roomId": "SaTZq9AIrKz4Eg98",
+        "x": 4,
+        "y": 2,
+        "rotation": 0,
+        "status": "ok",
+        "powered": true,
+        "cooldown": 0,
+        "energy": 0,
+        "hp": 2
+      }
+    ]
+  },
+  "folder": null,
+  "sort": 300,
+  "flags": {},
+  "items": [
+    {
+      "_id": "mO7eDrUkIkxu4SBL",
+      "name": "Cabine de cargo Mk I",
+      "type": "room",
+      "system": {
+        "role": "bridge",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "hp": 5,
+        "power": 0,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "bridge-cargo",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!UiA4JYEtJShTdxoX.mO7eDrUkIkxu4SBL"
+    },
+    {
+      "_id": "o6TaxKplCTG5DrQ7",
+      "name": "Centrale de cargo Mk I",
+      "type": "room",
+      "system": {
+        "role": "reactor",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "hp": 8,
+        "power": 0,
+        "output": 6,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "reactor-cargo",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!UiA4JYEtJShTdxoX.o6TaxKplCTG5DrQ7"
+    },
+    {
+      "_id": "lG9wkd8Xf1wiEPSA",
+      "name": "Réacteur de manœuvre cargo Mk I",
+      "type": "room",
+      "system": {
+        "role": "engine",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "hp": 8,
+        "power": 2,
+        "output": 0,
+        "evasion": 2,
+        "speed": 2,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "engine-cargo",
+          "level": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!UiA4JYEtJShTdxoX.lG9wkd8Xf1wiEPSA"
+    },
+    {
+      "_id": "WraoIjweVYXAFrgh",
+      "name": "Écran de cargo Mk II",
+      "type": "room",
+      "system": {
+        "role": "shield",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "hp": 8,
+        "power": 2,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": true,
+          "stat": "shield",
+          "value": 2
+        },
+        "catalog": {
+          "id": "shield-cargo",
+          "level": 2
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!UiA4JYEtJShTdxoX.WraoIjweVYXAFrgh"
+    },
+    {
+      "_id": "EclMjolz5I0El5t4",
+      "name": "Lance-missiles Mk I",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "hp": 4,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "missile-medium",
+          "level": 1
+        },
+        "weapon": {
+          "type": "missile",
+          "damage": 5,
+          "accuracy": 0,
+          "range": 12,
+          "cooldown": 1
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 500,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!UiA4JYEtJShTdxoX.EclMjolz5I0El5t4"
+    },
+    {
+      "_id": "SaTZq9AIrKz4Eg98",
+      "name": "Laser léger Mk I",
+      "type": "room",
+      "system": {
+        "role": "weapon",
+        "shape": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "hp": 2,
+        "power": 1,
+        "output": 0,
+        "evasion": 0,
+        "speed": 0,
+        "neighborEffect": {
+          "enabled": false,
+          "stat": "shield",
+          "value": 1
+        },
+        "catalog": {
+          "id": "laser-light",
+          "level": 1
+        },
+        "weapon": {
+          "type": "laser",
+          "damage": 2,
+          "accuracy": 0,
+          "range": 4,
+          "cooldown": 0
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "folder": null,
+      "sort": 600,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "prazan",
+        "systemVersion": "0.1.0",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!actors.items!UiA4JYEtJShTdxoX.SaTZq9AIrKz4Eg98"
+    }
+  ],
+  "effects": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "prazan",
+    "systemVersion": "0.1.0",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "_key": "!actors!UiA4JYEtJShTdxoX"
+}

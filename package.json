@@ -1,0 +1,12 @@
+{
+  "name": "prazan-space-industry",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build:packs": "node tools/build-packs.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.3"
+  }
+}

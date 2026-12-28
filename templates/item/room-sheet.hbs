@@ -1,0 +1,84 @@
+<section class="prazan-sheet">
+  <header>
+    <input type="text" name="name" value="{{item.name}}" placeholder="{{localize 'PRAZAN.Name'}}">
+  </header>
+  <div class="shape-editor">
+    <label>{{localize "PRAZAN.Shape"}} <small>({{shapeCount}} {{localize "PRAZAN.Cells"}})</small></label>
+    <div class="shape-canvas" style="--n: {{canvas}};">
+      {{#each shapeCells}}<div class="shape-cell {{#if on}}on{{/if}}" data-action="toggleShapeCell" data-x="{{x}}" data-y="{{y}}"></div>{{/each}}
+    </div>
+    <p class="hint">{{localize "PRAZAN.ShapeHint"}}</p>
+  </div>
+  {{#if catalog}}
+  <fieldset class="catalog-box">
+    <legend>{{localize "PRAZAN.Catalog"}} · {{localize "PRAZAN.Level"}} {{catalog.level}}/{{catalog.max}}</legend>
+    <p class="hint">{{localize "PRAZAN.SuitedFor"}}: {{catalog.classes}}</p>
+    {{#if catalog.canUpgrade}}
+    <button type="button" data-action="upgradeRoom"><i class="fa-solid fa-arrow-up"></i> {{localize "PRAZAN.UpgradeAction"}}</button>
+    <p class="hint">{{catalog.diff}}</p>
+    {{/if}}
+    {{#if catalog.canFuse}}
+    <button type="button" {{#if catalog.canFuseNow}}data-action="fuseRoom"{{else}}disabled{{/if}}><i class="fa-solid fa-code-merge"></i> {{localize "PRAZAN.FuseAction"}} ({{catalog.fuseHave}}/{{catalog.fuseCount}})</button>
+    <p class="hint">{{localize "PRAZAN.FuseHint"}}</p>
+    {{else if catalog.maxed}}<p class="hint">{{localize "PRAZAN.LevelMax"}}</p>{{/if}}
+  </fieldset>
+  {{/if}}
+  <div class="stat">
+    <label>{{localize "PRAZAN.HPRoom"}}</label>
+    <input type="number" name="system.hp" value="{{system.hp}}" min="1">
+  </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.Power"}}</label>
+    <input type="number" name="system.power" value="{{system.power}}" min="0">
+  </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.Output"}}</label>
+    <input type="number" name="system.output" value="{{system.output}}" min="0">
+  </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.EvasionBonus"}}</label>
+    <input type="number" name="system.evasion" value="{{system.evasion}}" min="0">
+  </div>
+  <div class="stat">
+    <label>{{localize "PRAZAN.SpeedBonus"}}</label>
+    <input type="number" name="system.speed" value="{{system.speed}}" min="0">
+  </div>
+  <fieldset>
+    <legend>{{localize "PRAZAN.Weapon"}}</legend>
+    <div class="stat"><label>{{localize "PRAZAN.WeaponTypeLabel"}}</label>
+      <select name="system.weapon.type">
+        {{#each weaponTypes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select></div>
+    <div class="stat"><label>{{localize "PRAZAN.Damage"}}</label>
+      <input type="number" name="system.weapon.damage" value="{{system.weapon.damage}}" min="0"></div>
+    <div class="stat"><label>{{localize "PRAZAN.Accuracy"}}</label>
+      <input type="number" name="system.weapon.accuracy" value="{{system.weapon.accuracy}}"></div>
+    <div class="stat"><label>{{localize "PRAZAN.Range"}}</label>
+      <input type="number" name="system.weapon.range" value="{{system.weapon.range}}" min="1"></div>
+    <div class="stat"><label>{{localize "PRAZAN.Cooldown"}}</label>
+      <input type="number" name="system.weapon.cooldown" value="{{system.weapon.cooldown}}" min="0"></div>
+  </fieldset>
+  <div class="stat">
+    <label>{{localize "PRAZAN.RoleLabel"}}</label>
+    <select name="system.role">
+      {{#each roles}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </div>
+  <fieldset>
+    <legend>{{localize "PRAZAN.NeighborEffect"}}</legend>
+    <div class="stat">
+      <label>{{localize "PRAZAN.Enabled"}}</label>
+      <input type="checkbox" name="system.neighborEffect.enabled" {{#if system.neighborEffect.enabled}}checked{{/if}}>
+    </div>
+    <div class="stat">
+      <label>{{localize "PRAZAN.StatLabel"}}</label>
+      <select name="system.neighborEffect.stat">
+        {{#each stats}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="stat">
+      <label>{{localize "PRAZAN.Value"}}</label>
+      <input type="number" name="system.neighborEffect.value" value="{{system.neighborEffect.value}}">
+    </div>
+  </fieldset>
+</section>
